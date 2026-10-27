@@ -12,6 +12,11 @@ tts_project/.env.local
 **/__pycache__/
 *.pyc
 node_modules/
+
+# the actual Kokoro model weights, copied out of node_modules so the Drive backup (which
+# excludes node_modules/**) picks it up -- a static 88MB binary, belongs in Drive disaster-
+# recovery, not git history
+src/audio/kokoro/model_backup/
 src/audio/_tmp_assemble*/
 src/audio/output/
 tts_project/output/
