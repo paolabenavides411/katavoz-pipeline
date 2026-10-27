@@ -1,94 +1,1068 @@
 # Harvested Vocabulary Bank
 
-**Source:** real multiple-choice vocabulary/spelling/proofreading/definition-matching quiz results from the user's own court-reporting coursework (Google Drive, "TRI CLASS RECORDINGS" area → Term 1: Legal 1, English 1, Medical 1; Term 2: Advanced English 2, Medical Terminology & Anatomy 2). Harvested 2026-09-30.
+**Source:** user-compiled, fully defined vocabulary docs in Google Drive — "Katavoz Info" → *Medical Vocabulary - Defined*, *Legal Vocabulary - Defined*, *English Vocabulary - Defined*. Pulled in full 2026-10-07, replacing the original 2026-09-30 quiz-harvested word bank (deleted at the user's request; words from that original harvest already used in existing dictations were left untouched).
 
-**Why this exists:** the user's stated rationale — these are real words a court reporter will actually hear in a deposition or on the record. They are uncommon in everyday English, but common in legal/medical testimony. If a student has never encountered a word before, they can't tell whether what they heard was a real word or a mishearing/mistranscription. Dictation transcripts should draw on this bank so students meet these words in context before they meet them cold in a real deposition.
+**Definitions are condensed to one primary sense per word** (the source docs often give multiple numbered senses plus nested definitions of harder words used *within* a definition — e.g. "thorax" defined inside the entry for "abdomen"). Those nested/embedded words are deliberately NOT pulled out as their own vocabulary entries here, per the user's explicit instruction — they're just dictionary-definition support words, not real target vocabulary, and should never get their own citation-style mark in a dictation transcript. Full multi-sense definitions remain in the source Google Docs if ever needed.
 
-**Extraction rules used** (per the user's explicit instructions):
-- Plain vocabulary MC quizzes (a target word tested against multiple-choice synonyms) → the target word itself, plus non-trivial distractor words from the same question.
-- "Pick the misspelled word" / proofreading quizzes → the CORRECTLY SPELLED form only, never the misspelled form.
-- Definition/synonym-matching quizzes (e.g. medical term matched to a plain-English definition) → the actual technical term, not its plain-English definition.
+**How to use this when building a dictation transcript**: use these words as much as naturally possible — this is now the primary vocabulary source for every new dictation going forward (not just an occasional pick), per the user's explicit instruction (2026-10-07). Weave them into witness testimony and attorney questions wherever they fit the fact pattern. **Do not mark, flag, or otherwise annotate vocabulary words in the transcript or the UI** — no expandable-definition feature, no special styling. They should read as completely ordinary words in the dictation text, same as everything else. This file is for the dictation author's (Claude's) own reference while drafting, not something exposed to the student.
 
-**How to use this when building/revising a dictation**: pick words from the relevant subject section(s) that fit the scenario's fact pattern naturally (don't force-fit). A single dictation won't use more than a handful of these — this file is a reservoir to draw from across all current and future dictations, not a per-dictation checklist. Mark off or note in the per-dictation build notes which words from here were actually used, to spread coverage across dictations over time rather than reusing the same handful repeatedly.
-
-**Status**: raw harvest, not yet deduplicated across the 5 source courses (English 1 and Advanced English 2 vocabulary sections in particular overlap somewhat — e.g. "dilettante," "commiserate," "nebulous," "recidivist" appear in both). Not a blocker for use — duplication across sections just means a word is extra well-attested as something students were actually tested on.
-
----
-
-## LEGAL
-
-Source: Legal 1 (Term 1), "Checking Terminology" quizzes, chapters/weeks 1, 2, 4, 5.
-
-negotiation, maritime, alternative dispute resolution, change of venue, writ of certiorari, appeal, arbitrator, in rem action, original jurisdiction, in personam action, misnomer, motion to strike, motion for a more definite statement, motion for summary judgment, recusal, insanity (defense), common law, self-defense, alibi, felony, burglary, assault, convicted, restraining order, arson, agent, right of contribution, doctrine of sovereign immunity, immune, joint tortfeasors
-
-(See also legal-flavored words embedded in the English sections below, e.g. "certiorari," "recusal," "ordnance/ordinance," "martial/marshal," "prosecuted/persecuted," "indictments," "appellant," "supersedeas," "acquittal," "perpetrator" — these came from English-course proofreading/word-choice quizzes but are squarely legal/court vocabulary.)
-
----
-
-## ENGLISH (general vocabulary, spelling, word-choice — much of it directly court/deposition-flavored)
-
-### Word pairs / commonly confused words (know both members of the pair)
-all ready/already, aid/aide, aisle/isle, affect/effect, a hold/ahold, accede/exceed, accent/ascent/assent, accept/except, access/excess, ad/add, adapt/adept/adopt, addition/edition, adherence/adherents, ado/adieu, adverse/averse, principal/principle, it's/its, their/there/they're/theirs/there's, to/too/two, cite/sight/site/incite/in sight/insight, sometime/some time, always/all ways, anyway/any way, everyday/every day, sometimes/some times, altogether/all together, into/in to, thereon/there on, anymore/any more, vial/vile, venial/venal, urbane/urban, proscribed/prescribed, prosecuted/persecuted, ordnance/ordinance, marshal/martial, fictitious/factitious, emigrated/immigrated, discreet/discrete, ingenuous/ingenious, credible/creditable, consul/council/counsel, censored/censured/censor/censure/sensor(s)/censer(s), cannon(s)/canon(s), biannual/biennial, your/you're, sign/sine, burro/burrow, desert/dessert, descent/dissent, eminent/imminent, whether/weather, here/hear, who/whom/whoever/whomever, past/passed, advice/advise, accept/except/expect, assent/ascent, apprised/appraised, delusion/allusion/illusion, lithe/blithe, latent/blatant, attitude/altitude, aesthetic/ascetic, adjured/abjured, immunity/impunity, gorilla/guerrilla, genius/genus, further/farther, epithet/epitaph, voracity/veracity, turbid/turgid, proceedings/preceding/proceeding/proceed/precede, intercept/intersect, indigenous/indigent, compliments/complements, bimonthly/semimonthly, besides/beside, alternately/alternatively, mediums/media, bandied, matriculation/maturation, vagaries, literally/figuratively, somber/solemn, implication/inference, complaisant/complacent, gaffe/gaff, kin/ken, juggler/jugular, jam/jamb, inured/immured, interstate/intrastate, insure/ensure, insight/incite, indentation/indention, incredible/incredulous, incidents/incidence, incarnation/incarceration, imply/infer, empirical/imperial, lesser/lessor, medal/metal, predominately/predominantly, maybe/may be, effects/affects
-
-### Spelling (correct forms only)
-pleadings, announces, advise, undisputed, express, rest, adjourn, business, closing, predecessor, hereditary, sequence, problematical, deliberate, occasion, sabbatical, competition, auspicious, collapsible, irresolvable, incorrigible, ignominious, irreligious, parallel, diligent, pessimistic, iridescent, liquefy, indispensable, bailiff, imitate, omission, disappoint, incongruous, consensus, assistance, corroborate, disappear, grammar, separate, dumbfound, besiege, mischievous, advertise, jeopardy, appellant, accrual, personnel, morale, naval, ineligible, insurable, accelerator, renaissance, rarefied, ophthalmologist, interrogate, certiorari, illiterate, preferable, intercede, descendant, pastime, cartilage, fulfill, vantage, pleurisy, defendant, prerogative, liaison, regrettable, interfered, reconciliation, collision, recuperate, recitation, spacious, adjustable, obstinate, parsimonious, fervid, abhorrent, baleful, perfunctory, idiosyncrasy, excusable, irreparable, exceed, dilettante, oscillate, tyrannize, perseverance, tranquility, exhilaration, persistent, occurrence, mimicry, forcible, alleged, grandeur, putrefy, irrelevant, dexterous, leukemia, sergeant, acquittal, perpetrator, supersedeas, indictments, construing, woolgathering, predominantly
-
-### Vocabulary (word - meaning)
-abate-to lessen, aberration-irregularity, abettor-one who encourages a wrongdoer, abortive-unsuccessful, abreaction-release of repressed emotion, abrogate-to abolish, accouterment-accessory item, acute-critical, adamantly-firmly, adherent-a follower, adroit-resourceful, advocate-supporter/to support, aegis-protection/sponsorship, affluent-wealthy, alleviation-removal/easing, allegory-symbolic story, amalgamate-to merge, amenable-agreeable, ambivalent-mixed feelings, amortization-gradual debt payoff, anachronism/anachronous-out of time period, anomaly-deviation from norm, anomie-disorientation, antagonist-adversary, antediluvian-extremely old, antithesis-direct contrast, apocryphal-doubtful authenticity, appeasement-pacifying by concession, apropos-fitting/opportune, arraign-to formally charge, assimilate-to absorb, assonance-vowel-sound repetition, atrophy-waste away, audacious-bold, audiology-study of hearing, augment-expand, auspices-sponsorship, autonomy-self-governance, aversion-strong dislike, avarice-greed, acclimation-becoming accustomed,
-barrister-lawyer, bellicose-aggressively hostile, benign-harmless/kind, bifurcate-divide into two, bigotry-intolerance, blithely-carefree, bombastic-pompous, brusque-abrupt,
-calumniate-to slander, canard-unfounded rumor, canorous-melodious, canticle-hymn/chant, capitulate-surrender, capricious-impulsive, castigate-criticize severely, catharsis-emotional release, causality-cause and effect, chicanery-trickery, chimera-fantasy, chimerical-fanciful, clandestine-secret, coalesce-combine, coalition-alliance, cogent-convincing, collimate-align, commiserate-express sympathy, compliment-praise, conciliate-placate, congenital-existing from birth, construe-interpret, contingent-possible/dependent, contraband-smuggled goods, contritely-remorsefully, convivial-sociable, copious-abundant, coup-brilliant/sudden stroke, credence-belief, criterion-standard of judgment, crustacean-shellfish, curtail-cut short,
-decorously-properly, defalcation-embezzlement, defunct-obsolete, deign-condescend, deleterious-harmful, demise-death/termination, diachronic-historical development, dialectic-reasoned argument, diametrically-completely/utterly, dilettante-dabbler in the arts, discrete-separate/distinct, disseminate-spread widely, dissension-discord, dogmatic/dogmatically-asserting opinions as fact, drupe-stone fruit, dubious-doubtful, dyspepsia-indigestion,
-echelon-rank/level, ecumenical-promoting unity, efficacious-effective, egregiously-shockingly badly, egress-an exit, elicit-draw forth, eminent-distinguished, eminently-notably, emaciate-make abnormally thin, emanate-originate from, empathize-share another's feelings, empirical-based on observation, encroach-intrude/advance, enervate-weaken, engender-cause/give rise to, enigma-puzzle, epitome-perfect example, equivocal-ambiguous, eradicate-destroy completely, erudite-scholarly, espouse-support/adopt, estoppel-legal bar to a claim, euphoric-intensely happy, exemplary-worthy of imitation, exigency-urgent need, expeditiously-quickly, expunge-erase completely, expurgate-remove objectionable material, extrapolate-infer from known data,
-facade-false appearance, fallacious-based on mistaken belief, fatuous-silly, fiduciary-relating to trust, fibula-lower leg bone, frivolous-lacking seriousness, furtive-secretive,
-gaunt-thin/haggard, gauche-socially awkward, gait-manner of walking, germane-relevant, gesticulate-gesture while speaking, glycemia-blood glucose, gregarious-sociable,
-hellacious-extremely intense, heuristic-a discovery method, hiatus-a break in continuity, hyperbole-exaggeration,
-iconoclast-challenger of beliefs, ignominiously-shamefully, impeach-formally accuse an official, imperative-urgent/essential, impetus-driving force, impinge-encroach upon, implement-tool/to put into effect, in lieu (of)-instead of, inscrutably-hard to understand, incendiary-inflammatory, incessant-uninterrupted, incontrovertible-undisputable, indigent-poor/needy, indolent-lazy, indomitable-unconquerable, indubitably-undoubtedly, inherent-natural/essential part, inimical-harmful/hostile, innovative-introducing new ideas, insidious-harmful gradually, intransigent-uncompromising, intrepid-fearless, inveterate-habitual,
-junta-unofficial ruling group, juxtapose-place side by side,
-keloid-raised scar, kinesics-study of body movement,
-laconic-terse/using few words, lambaste-criticize harshly, lascivious-lustful, laudatory-expressing praise, legerdemain-sleight of hand, lethargic-sluggish, luxuriate-indulge in comfort,
-malediction-a curse, malfeasance-official misconduct, malign-speak evil of, malleable-easily shaped/influenced, manifestly-clearly, mendacious-untruthful, meretriciously-superficially attractive but worthless, mete (out)-distribute/dispense, meticulously-great attention to detail, miscreant-wrongdoer, moribundity-near-death/stagnant state, mulct-swindle, munificent-extremely generous,
-nebulous-vague, nemesis-longstanding rival, nepotism-favoritism toward relatives,
-obsequious/obsequiously-excessively eager to please, obstreperous-unruly, omnibus-covering many items, omnipotent-all-powerful, opulent-lavishly wealthy, orthography-conventional spelling system, Orphic-mystical/oracular,
-paradigm-typical example/model, pander-cater to lower desires, patronizing-apparent kindness masking superiority, pedantic-overly concerned with detail, peremptory-imperious, perfunctory-done without care/routine, pernicious-gradually harmful, pertinent-relevant, petulant-irritable/sulky, pluralism-coexistence of multiple groups, postulate-assume as true, pragmatic-practical, premonitory-serving as a warning, preposterously-absurdly, procrastinate-delay, proletariat-the working class, proliferative-growing rapidly, protocol-official procedure, prowess-exceptional skill, proselytize-convert to a belief, psychoactive-affecting the mind, pusillanimously-cowardly,
-quandary-dilemma, quash-suppress forcefully, quasi-resembling, quay-a wharf, queue-a line, querulous-complaining, quixotic-impractically idealistic,
-ramification-branching consequence, recalcitrant-stubbornly defiant, recapitulate-summarize, recede-move back, recidivist-repeat offender, recognizance-legal obligation to appear, recumbent-lying down, recuse-excuse oneself for conflict of interest, redundant-repetitious, regime-system of government, remand-send a prisoner back to custody, remedial-corrective, repudiate-reject/disown, requisite-necessary, rescission-cancellation of a contract, reticent-reserved,
-sagacious-wise/shrewd, salacious-lurid, sartorial-relating to clothing, scintilla-tiny trace, simile-figure of speech, somatic-relating to the body, spectral-ghostlike, stratification-division into layers/classes, strophe-a stanza, subterfuge-deceit to achieve a goal, succinct-concise, superficial-shallow, surfeit-excessive amount, surreptitious-secretive,
-tactile-relating to touch, teem-overflow with, temerity-reckless boldness, tenacious/tenacity-persistent, tenuous-weak/flimsy, traverse-pass across, transitory-temporary, truculent-fiercely defiant, tumultuous-noisy/disorderly,
-undulate-move in waves, unequivocally-without doubt, usurp-seize power wrongfully, uxorious-excessively fond of one's wife,
-vexatious-causing annoyance, vicariously-experienced through another, victuals-food/provisions, vigilant-watchful, vindicate-clear of blame, vociferous-loud/forceful, voracious-huge appetite,
-wane-decrease in strength, wantonly-recklessly,
-intrinsic-natural, assuage-to lessen, aural-auditory, retrospect-review the past, monolithic-massive single structure, exonerate-exculpate, diffuse-scatter, cognizant-aware, lexicography-compiling dictionaries, myriad-profusion, caisson-watertight structure, optimum-ideal, ominous-foreboding, chastisement-reprimand, altruism-unselfishness, excoriate-scold, captious-faultfinding, mundane-ordinary, rhetoric-oratory, alacrity-eagerness, albeit-despite, acquiesce-consent, extricate-free, expertise-expert opinion, colloquium-academic meeting, emission-discharge, commodious-roomy, flagrant-glaring, solicitude-concern, presage-portend, dearth-scarcity, pompous-self-important, peruse-study, axiom-principle, extant-existing, deliberation-careful consideration, amiable-agreeable, discernible-distinguishable, contamination-pollution, accolade-praise, verbose-wordy, euphemism-polite wording, guise-costume, naive-inexperienced, truckle-be servile, machination-detailed plot, perfidy/perfidious-treachery/treacherous, modicum-small amount, efface-obliterate, prattle-talk meaninglessly, lout-boorish person, archetype-original model, grovel-behave obsequiously, charlatan-conniving fraud, ploy-strategic maneuver, urbane-socially polished, lurid-sensational/illicit, equestrian-rider, feat-achievement, untoward-unfavorable, nub-heart of the matter, commensurate-proportionate, congruous-in agreement, dolorous-grieving, benevolent-kind, reverie-daydream, chronic-constant, preclude-prevent, cloister-seclude, conciliatory-pacific, felicitous-appropriate, phalanx-organized group, svelte-slender, iconic-revered, stiletto-high-heeled shoe, nefarious-wicked, blandishment-flattery, dissemble-feign, ingenuous-naive, facile-uncomplicated, vacillate-waver, pittance-small amount
-
-### Word roots / prefixes / suffixes (useful for recognizing unfamiliar words phonetically, not for direct dictation use)
-Prefixes: macro-, locus-, ideo-, ego-, dia-, demos-, contra-, audio-, anthro-, agere-, micr(o)-, inter-, geo-, frater-, aqua-, homo-, exo-, dis-, di-
-Suffixes: -ment, -ism, -dom, -scope, -cide, -esque, -ify/-fy, -er/-or, -al, -acy, -icule, -y, -able/-ible, -ate, -sion/-tion, -vious/-vous, -metry, -ance/-ence
-Roots: man(u)-, luc-, log-/logue-, jur-/jus-, graph-, geo-, gen-, duc-, dict-, chrono-, phil-, path-, omni-, mis-/mit-, mand-/mend-, vid-/vis-, vac-, terr-, tele-, sens-/sent-, scrib-/script-, qui-, port-, photo-, phon-
-
-### Abbreviations
-Ave.->Avenue, M.B.A./MBA, W.P.M./wpm, I.D./ID, St.->Street, Pt.->Port, Sr., Ph.D., No. 5
+**Per the existing project policy**, vocabulary from this file applies only to dictations built from now on — never retrofitted into the wording of already-built dictations (that would require re-citing and regenerating audio for every changed line).
 
 ---
 
 ## MEDICAL
 
-Source: Medical 1 (Term 1, chapters 1-10) and Medical Terminology & Anatomy 2 (Term 2, chapters 11-18 + final exam review).
+239 terms with definitions, 10 without.
 
-### Full clinical terms (the most directly usable for dictation dialogue)
-dental caries, nausea, diarrhea, constipation, ascites, steatorrhea, anorexia, jaundice, melena, dysphagia, craniotomy, supine, prone, percutaneous, tachycardia, prodrome, exophthalmos, hypertrophy, contralateral, ipsilateral, unilateral, intercostal, amylase, lipase, periodontist, orthodontist, common bile duct, peristalsis, mastication, regurgitation, celiac, splenorrhagia, palatoplasty, esophageal atresia, choledocholithiasis, lymphocytosis, dyspepsia, polyphagia, aphagia, hemoptysis, hyperemesis, hematemesis, tonsillitis, otalgia, otitis, arteriole, myelogram, myosarcoma, adenocarcinoma, malignant myeloma, angioplasty, glomerular capsule, electrolyte, meatus, creatinine, hilum, catheter, oliguria, anuria, nocturia, meatal stenosis, trigone, fallopian tube, puberty, testosterone, sterilization, estrogen, gestation, prostate gland, syncope, anesthesia, anencephaly, aphasia, dysplasia, quadriplegia, paraplegia, hemiplegia, medulla oblongata, causalgia, analgesia, dendrite, acetylcholine, myoneural, polyneuritis, central nervous system (CNS), arachnoid membrane, hypothalamus, brainstem, cerebrospinal fluid (CSF), meninges, ganglion,
-ventricles (heart), diastole, systole, sphygmomanometer, capillary, artery, aorta, myocardium, normal sinus rhythm, vein, vena cava, phlebitis, cardiomyopathy, coronary arteries, sinoatrial (SA) node, pericardium, aneurysm, pulmonary artery,
-nares, pharynx, larynx, mediastinum, bronchioles, erythrocytes, diaphragm, cilia, pleura, pyothorax, hypoxemia, laryngectomy, bronchi,
-plasma, hemophilia, hemochromatosis, reticulocyte, stem cell, heparin, antigens, fibrin, eosinophil, coagulation, lymphocyte, monocyte, platelet,
-antibody, axillary nodes, antigen, helper T cell, immunity, lymph, macrophage, spleen, tonsils, cervical nodes, thymoma, anaphylaxis, splenectomy, immunoglobulins,
-acetabulum, collagen, ligament, ossification, tendon, orthopedist, condyle,
-adipocyte, albinism, dermis, epidermis, keratin, lunula, sebaceous gland, subcutaneous layer, psoriasis, malignant melanoma, systemic lupus erythematosus, impetigo, gangrene, decubitus ulcer, scleroderma, tinea, acne,
-tympanic membrane, pinna, ossicles, eustachian tube, auditory canal, astigmatism, hyperopia, myopia, presbyopia, tinnitus, presbycusis, otoscopy, cochlea, optic chiasma, lens, cornea, macula lutea,
-adrenal cortex, pancreas, androgen, cortisol, estradiol, insulin, oxytocin, homeostasis, pituitary gland, polydipsia, parathyroid hormone, thyroxine,
-arrhythmia, bradycardia, septal defects, congestive heart failure, simple fracture, compound fracture, Hodgkin lymphoma, opportunistic infection, osteomalacia
+- **abdomen** — the part of the body between the thorax and the pelvis with the exception of the back
+- **acromegaly** — a disorder caused by excessive production of growth hormone by the pituitary gland and marked especially by progressive enlargement of hands, feet, and face
+- **acrophobia** — Excessive fear of high places.
+- **acute** — characterized by sharpness or severity of sudden onset
+- **albumin** — any of numerous simple heat-coagulable water-soluble proteins that occur in blood plasma or serum, muscle, the whites of eggs, milk, and other animal substances and in many plant tissues and fluids
+- **anastomosis** — the union of parts or branches (as of streams, blood vessels, or leaf veins) so as to intercommunicate or interconnect
+- **anemia** — a condition in which the blood is deficient in red blood cells, in hemoglobin, or in total volume
+- **angiogram** — An x-ray of one or more blood vessels following the injection of a radiopaque substance.
+- **angioplasty** — surgical repair or recanalization of a blood vessel
+- **anorexia** — loss of appetite especially when prolonged
+- **antepartum** — relating to the period before parturition
+- **anterior** — situated before or toward the front
+- **anteroom** — a small outer room that leads to another room and that is often used as a waiting room
+- **antibiotic** — a substance able to inhibit or kill microorganisms
+- **anuria** — absence or defective excretion of urine
+- **aorta** — the great arterial trunk that carries blood from the heart to be distributed by branch arteries through the body
+- **apnea** — transient cessation of respiration
+- **appendectomy** — surgical removal of the vermiform appendix
+- **appendix** — supplementary material usually attached at the end of a piece of writing
+- **Ascites** — abnormal accumulation of serous fluid in the spaces between tissues and organs in the cavity of the abdomen
+- **atlas** — a Titan who for his part in the Titans' revolt against the gods is forced by Zeus to support the heavens on his shoulders
+- **awake** — To rouse from sleep; waken
+- **axis** — a straight line about which a body or a geometric figure rotates or may be supposed to rotate
+- **bifurcation** — the point or area at which something divides into two branches or parts: the point at which bifurcating occurs
+- **bilateral** — affecting reciprocally two nations or parties
+- **bile** — a yellow or greenish alkaline fluid that is secreted by the liver, stored and concentrated in the gallbladder, and passed into the intestinal duodenum where it aids especially in the breakdown and absorption of fats
+- **bilirubin** — a reddish-yellow water-insoluble pigment C33H36N4O6 that is formed by the breakdown of heme, is excreted in a water-soluble form by liver cells into bile, and occurs in blood and urine especially in diseased states
+- **bladder** — a membranous sac in animals that serves as the receptacle of a liquid or contains gas
+- **Blood pressure** — The pressure exerted by the blood against the walls of the blood vessels, especially the arteries. It varies with the strength of the heartbeat, the elasticity of the arterial walls, the volume and viscosity of the blood, and a person's health, age, and physical condition.
+- **bloodstream** — the flowing blood in a circulatory system
+- **bone marrow** — The soft tissue that fills most bone cavities and consists of yellowish fatty tissue or reddish vascular tissue. In adult mammals, the bone marrow of certain bones is the location of stem cells that give rise to the red blood cells, white blood cells, and platelets.
+- **bradycardia** — Slowness of the heart rate, usually fewer than 60 beats per minute in an adult human.
+- **branching** — To put forth a branch or branches; spread by dividing.
+- **burning** — being on fire
+- **calcium** — a metallic chemical element of the alkaline-earth group that occurs naturally only in combination and is essential to cellular functions in all known organisms
+- **Cardiopulmonary resuscitation** — An emergency procedure, often employed after cardiac arrest, in which cardiac massage, artificial respiration, and drugs are used to maintain the circulation of oxygenated blood to the brain.
+- **Cardiovascular** — of, relating to, or involving the heart and blood vessels
+- **carpals** — a carpal element or bone
+- **carry** — to move (a person or thing) while holding or supporting: transport
+- **Cavity** — an unfilled space within a mass
+- **celiac** — of or relating to the abdominal cavity
+- **cervical** — of or relating to a neck or cervix
+- **cervix** — neck
+- **cheek** — the fleshy side of the face below the eye and above and to the side of the mouth
+- **cheiloplasty** — plastic surgery to repair lip defects
+- **cholecystectomy** — surgical excision of the gallbladder
+- **chondrocyte** — A cartilage cell located in a lacuna of the cartilage matrix.
+- **chromatic** — characterized by frequent use of accidentals
+- **chromosomes** — any of the rod-shaped or threadlike DNA-containing structures of cellular organisms that are located in the nucleus of eukaryotes, are usually ring-shaped in prokaryotes (such as bacteria), and contain all or most of the genes of the organism
+- **coccygeal** — of or relating to the coccyx
+- **colectomy** — excision of a portion or all of the colon
+- **colon** — the part of the large intestine that extends from the cecum to the rectum
+- **colonoscopy** — endoscopic examination of the colon
+- **Constipation** — abnormally delayed or infrequent passage of usually dry hardened feces
+- **contralateral** — Taking place or originating in a corresponding part on an opposite side.
+- **craniotomy** — surgical opening of the skull
+- **creatinine** — a white crystalline strongly basic compound C4H7N3O formed from creatine and found especially in muscle, blood, and urine
+- **Cystitis** — inflammation of the urinary bladder
+- **cytotoxic** — toxic to cells
+- **dark** — devoid or partially devoid of light: not receiving, reflecting, transmitting, or radiating light
+- **deep** — extending far from some surface or area
+- **dental** — articulated with the tip or blade of the tongue against or near the upper front teeth
+- **dental caries** — The formation of cavities in the teeth by the action of bacteria; tooth decay.
+- **deoxyribonucleic acid** — A nucleic acid that carries the genetic information in cells and some viruses, consisting of two long chains of nucleotides twisted into a double helix and joined by hydrogen bonds between the complementary bases adenine and thymine or cytosine and guanine. DNA sequences are replicated by the cell prior to cell division and may include genes, intergenic spacers, and regions that bind to regulatory proteins.
+- **digestion** — the action, process, or power of digesting
+- **dorsal** — an ornamental cloth hung behind and above an altar
+- **dorsum** — The back.
+- **dream** — a series of thoughts, images, or emotions occurring during sleep
+- **drome** — racecourse
+- **duodenum** — the first part of the small intestine extending from the pylorus to the jejunum
+- **ear** — the characteristic vertebrate organ of hearing and equilibrium consisting in the typical mammal of a sound-collecting outer ear separated by the tympanic membrane from a sound-transmitting middle ear that in turn is separated from a sensory inner ear by membranous fenestrae
+- **Emergency room** — The section of a health care facility for providing rapid treatment to victims of sudden illness or trauma.
+- **epidermis** — the outer epithelial layer of the external integument of the animal body that is derived from the embryonic epiblast
+- **epiglottis** — a thin plate of flexible cartilage in front of the glottis that folds back over and protects the glottis during swallowing
+- **Evisceration** — protrusion of viscera through the body wall especially through a surgical incision
+- **exhalation** — The act or an instance of exhaling.
+- **exophthalmos** — abnormal protrusion of the eyeball
+- **False** — not genuine
+- **femur** — the proximal bone of the hind or lower limb that extends from the hip to the knee
+- **flesh** — the soft parts of the body of an animal and especially of a vertebrate
+- **fracture** — the breaking of hard tissue (such as bone)
+- **freezing** — very cold
+- **gallbladder** — a membranous muscular sac in which bile from the liver is concentrated and stored before being passed to the intestinal duodenum
+- **Gastroenteritis** — inflammation of the lining membrane of the stomach and the intestines characterized especially by nausea, vomiting, diarrhea, and cramps
+- **gastroenterologist** — a specialist in gastroenterology
+- **glomerular** — of, relating to, or produced by a glomerulus
+- **Glossitis** — Inflammation of the tongue.
+- **glucose** — a crystalline sugar C6H12O6
+- **glycemia** — the presence of glucose in the blood
+- **gum** — the tissue that surrounds the necks of teeth and covers the alveolar parts of the jaws
+- **gums** — the tissue that surrounds the necks of teeth and covers the alveolar parts of the jaws
+- **Heart rate** — The number of heartbeats per unit of time, usually expressed as beats per minute.
+- **hemangioma** — a usually benign tumor made up of blood vessels that typically occurs as a purplish or reddish slightly elevated area of skin
+- **hematocrit** — The percentage by volume of packed red blood cells in a given sample of blood after centrifugation.
+- **hemodialysis** — A dialysis technique in which blood is removed from the body, filtered through a dialyzer that removes waste products and excess fluid, and then returned to the body.
+- **Hepatitis** — inflammation of the liver
+- **hepatomegaly** — enlargement of the liver
+- **hilum** — the depression in the medial surface of a lung that forms the opening through which the bronchus, blood vessels, and nerves pass
+- **homeostasis** — a relatively stable state of equilibrium or a tendency toward such a state between the different but interdependent elements or groups of elements of an organism, population, or group
+- **Hydrocephalus** — an abnormal increase in the amount of cerebrospinal fluid within the cranial cavity (as from obstructed flow, excess production, or defective absorption) that is accompanied by expansion of the cerebral ventricles and often increased intracranial pressure, skull enlargement, and cognitive decline
+- **Hyperglycemia** — excess of sugar in the blood
+- **hypertension** — abnormally high blood pressure and especially arterial blood pressure
+- **hypertrophy** — excessive development of an organ or part
+- **hypochondriac** — of, relating to, or being the two regions of the abdomen lying on either side of the epigastric region and above the lumbar regions
+- **hypoglossal** — of or relating to the hypoglossal nerves
+- **ileum** — the last division of the small intestine extending between the jejunum and large intestine
+- **ilium** — the broad, dorsal, upper, and largest of the three principal bones composing either half of the pelvis
+- **infection** — the state produced by the establishment of one or more pathogenic agents (such as bacteria, protozoans, or viruses) in or on the body of a suitable host
+- **insomnia** — prolonged and usually abnormal inability to get enough sleep especially due to trouble falling asleep or staying asleep
+- **intercostal** — situated or extending between the ribs
+- **intestines** — The portion of the digestive tract extending from the stomach to the anus and, in humans and other mammals, consisting of two segments, the small intestine and the large intestine.
+- **ischemia** — deficient supply of blood to a body part (such as the heart or brain) that is due to obstruction of the inflow of arterial blood
+- **Jaundice** — yellowish pigmentation of the skin, tissues, and body fluids caused by the deposition of bile pigments
+- **jejunum** — the section of the small intestine that comprises the first two fifths beyond the duodenum and that is larger, thicker-walled, and more vascular and has more circular folds than the ileum
+- **kidney** — one of a pair of vertebrate organs situated in the body cavity near the spinal column that excrete waste products of metabolism, in humans are bean-shaped organs about 4½ inches (11½ centimeters) long lying behind the peritoneum in a mass of fatty tissue, and consist chiefly of nephrons by which urine is secreted, collected, and discharged into a main cavity from which it is conveyed by the ureter to the bladder
+- **kidneys** — one of a pair of vertebrate organs situated in the body cavity near the spinal column that excrete waste products of metabolism, in humans are bean-shaped organs about 4½ inches (11½ centimeters) long lying behind the peritoneum in a mass of fatty tissue, and consist chiefly of nephrons by which urine is secreted, collected, and discharged into a main cavity from which it is conveyed by the ureter to the bladder
+- **kneecap** — a thick flat triangular movable bone that forms the anterior point of the knee and protects the front of the joint: patella
+- **Laparoscopy** — visual examination of the abdomen by means of a laparoscope
+- **lateral** — of or relating to the side
+- **leukemia** — an acute or chronic disease in humans and other warm-blooded animals characterized by an abnormal increase in the number of white blood cells in the tissues and often in the blood
+- **lip** — either of two fleshy folds that surround the mouth in humans and many other vertebrates and are organs of human speech essential to certain articulations
+- **liver** — a large very vascular glandular organ of vertebrates that secretes bile and causes important changes in many of the substances contained in the blood (as by converting sugars into glycogen which it stores up until required and by forming urea)
+- **magnesium** — a silver-white malleable ductile light metallic element that occurs abundantly in nature and is used in metallurgical and chemical processes, in photography, signaling, and pyrotechnics because of the intense white light it produces on burning, and in construction especially in the form of light alloys
+- **mandible** — either of two complex cartilaginous or bony structures in most vertebrates that border the mouth, support the soft parts enclosing it, usually bear teeth on their oral margin, and are an upper that is more or less firmly fused with the skull and a lower that is hinged, movable, and articulated with the temporal bone of either side
+- **measurement** — a figure, extent, or amount obtained by measuring: dimension
+- **Melena** — the passage of dark tarry stools containing decomposing blood that is usually an indication of bleeding in the upper part of the digestive tract and especially the esophagus, stomach, and duodenum
+- **metamorphosis** — change of physical form, structure, or substance especially by supernatural means
+- **microscopic** — resembling a microscope especially in perception
+- **Morphology** — a branch of biology that deals with the form and structure of animals and plants
+- **mouth** — the natural opening through which food passes into the body of an animal and which in vertebrates is typically bounded externally by the lips and internally by the pharynx and encloses the tongue, gums, and teeth
+- **Nausea** — a stomach distress with distaste for food and an urge to vomit
+- **nipple** — the protuberance of a mammary gland upon which in the female the lactiferous ducts open and from which milk is drawn
+- **nocturia** — urination at night especially when excessive
+- **olecranon** — the process of the ulna projecting behind the elbow joint
+- **orthodontist** — a specialist in orthodontics
+- **otalgia** — earache
+- **otologist** — a specialist in otology
+- **Overeating** — To eat to excess, especially when habitual.
+- **pancreas** — a large lobulated gland of vertebrates that secretes digestive enzymes and the hormones insulin and glucagon
+- **pelvis** — a basin-shaped structure in the skeleton of many vertebrates that is formed by the pelvic girdle and adjoining bones of the spine
+- **percutaneous** — Passed, done, or effected through the skin.
+- **periodontal** — investing or surrounding a tooth
+- **pharynx** — the muscular tubular passage of the vertebrate digestive and respiratory tracts extending from the back of the nasal cavity and mouth to the esophagus
+- **poison** — a substance that through its chemical action usually kills, injures, or impairs an organism
+- **potassium** — a silver-white soft light low-melting monovalent metallic element of the alkali metal group that occurs abundantly in nature especially combined in minerals
+- **Prescription** — a written direction for a therapeutic or corrective agent
+- **prodrome** — one or more symptoms that signal the impending onset of disease or illness and that often appear before other closely related or indicative symptoms
+- **protein** — any of various naturally occurring extremely complex substances that consist of amino-acid residues joined by peptide bonds, contain the elements carbon, hydrogen, nitrogen, oxygen, usually sulfur, and occasionally other elements (such as phosphorus or iron), and include many essential biological compounds (such as enzymes, hormones, or antibodies)
+- **proximal** — Nearest; proximate.
+- **Rare** — marked by unusual quality, merit, or appeal: distinctive
+- **Recovery** — the act, process, or an instance of recovering
+- **rectum** — the terminal part of the intestine from the sigmoid colon to the anus
+- **Reflex** — an automatic and often inborn response to a stimulus that typically involves a nerve impulse passing inward from a receptor to the spinal cord and then passing outward from the spinal cord to an effector (such as a muscle or gland) without reaching the level of consciousness and often without passing to the brain
+- **rib** — any of the paired curved bony or partly cartilaginous rods that stiffen the walls of the body of most vertebrates and protect the viscera
+- **sarcoma** — A malignant tumor arising from bone or from soft tissues such as muscle, cartilage, fat, or blood or lymph vessels.
+- **sarcophagus** — a stone coffin
+- **Sepsis** — a potentially life-threatening, systemic response of the immune system that results from the spread of pathogenic agents (such as bacteria or viruses) and their toxins to the bloodstream from a localized infection (as of the lungs), that involves both inflammatory and immunosuppressive activity, that is marked especially by fever, chills, rapid heart rate and breathing, fatigue, confusion, increased blood coagulation, hypotension, impaired microcirculation, and organ dysfunction, and that may progress to septic shock
+- **sigmoid colon** — An S-shaped section of the colon between the descending section and the rectum. Also called sigmoid flexure.
+- **sleep** — the natural, easily reversible periodic state of many living things that is marked by the absence of wakefulness and by the loss of consciousness of one's surroundings, is accompanied by a typical body posture (such as lying down with the eyes closed), the occurrence of dreaming, and changes in brain activity and physiological functioning, is made up of cycles of non-REM sleep and REM sleep, and is usually considered essential to the restoration and recovery of vital bodily and mental functions
+- **small intestine** — The narrow, winding, upper part of the intestine where digestion is completed and nutrients are absorbed by the blood. It extends from the pylorus to the cecum and consists of the duodenum, the jejunum, and the ileum. Also called small bowel.
+- **sodium** — a silver-white soft waxy ductile element of the alkali metal group with atomic number 11 that occurs abundantly in nature in combined form and is very active chemically
+- **somnambulism** — an abnormal condition of sleep in which motor acts (such as walking) are performed
+- **spinal** — of, relating to, or situated near the spinal column
+- **spinal cord** — The thick, whitish cord of nerve tissue that extends from the medulla oblongata down through the spinal column and from which the spinal nerves branch off to various parts of the body.
+- **spleen** — a highly vascular ductless organ that is located in the left abdominal region near the stomach or intestine of most vertebrates and is concerned with final destruction of red blood cells, filtration and storage of blood, and production of lymphocytes
+- **stomach** — a saclike expansion of the digestive tract of a vertebrate that is located between the esophagus and duodenum and typically consists of a simple often curved sac with an outer serous covering, a strong muscular wall that contracts rhythmically, and an inner mucous membrane lining that contains gastric glands
+- **Stomatitis** — Inflammation of the mucous tissue of the mouth.
+- **stone** — a concretion of earthy or mineral matter
+- **subcostal** — situated or performed below a rib
+- **sugar** — a sweet crystallizable material that consists wholly or essentially of sucrose, is colorless or white when pure tending to brown when less refined, is obtained commercially from sugarcane or sugar beet and less extensively from sorghum, maples, and palms, and is important as a source of dietary carbohydrate and as a sweetener and preservative of other foods
+- **supine** — Lying on the back or having the face upward.
+- **suprarenal** — situated above or anterior to the kidneys
+- **tachycardia** — relatively rapid heart action whether physiological (as after exercise) or pathological
+- **tailbone** — a caudal vertebra
+- **teeth** — plural of tooth
+- **Temporomandibular joint** — the modified hinge joint formed by the lower jaw and the temporal bone of the skull.
+- **throat** — the part of the neck in front of the spinal column
+- **tongue** — a fleshy movable muscular process of the floor of the mouths of most vertebrates that bears sensory end organs and small glands and functions especially in taking and swallowing food and in humans as a speech organ
+- **tonsils** — either of a pair of prominent masses of lymphoid tissue that lie one on each side of the throat between two folds of soft tissue that bound the fauces
+- **tooth** — one of the hard bony appendages that are borne on the jaws or in many of the lower vertebrates on other bones in the walls of the mouth or pharynx and serve especially for the prehension and mastication of food and as weapons of offense and defense
+- **Topical** — referring to the topics of the day or place: of local or temporary interest
+- **toxicology** — a science that deals with poisons and their effect and with the problems involved (such as clinical, industrial, or legal problems)
+- **tracheotomy** — the surgical operation of cutting into the trachea especially through the skin
+- **treatment** — the action or way of treating a patient or a condition medically or surgically: management and care to prevent, cure, ameliorate, or slow progression of a medical condition
+- **trigone** — a triangular body part
+- **trophy** — something gained or given in victory or conquest especially when preserved or mounted as a memorial
+- **True** — being in accordance with the actual state of affairs
+- **ulna** — the bone on the little-finger side of the human forearm
+- **Ultrasound** — the diagnostic or therapeutic use of ultrasound and especially a noninvasive technique involving the formation of a two-dimensional image used for the examination and measurement of internal body structures and the detection of bodily abnormalities
+- **umbilical** — of, relating to, or used at the navel
+- **ureter** — either of the paired ducts that carry away the urine from a kidney to the bladder or cloaca
+- **urethra** — the canal that in most mammals carries off the urine from the bladder and in the male serves also as a passageway for semen
+- **urinary bladder** — A saclike structure in many animals, serving for temporary storage of fluid or semifluid excretions, as urine.
+- **uterus** — a muscular organ of the female mammal for containing and usually for nourishing the young during development prior to birth
+- **ventral** — being or located near or on the anterior or lower surface of an animal opposite the back
+- **voiding** — To take out (the contents of something); empty.
+- **vomiting** — an act or instance of disgorging the contents of the stomach through the mouth
+- **windpipe** — A thin-walled, cartilaginous tube descending from the larynx to the bronchi and carrying air to the lungs.
+- **wrist** — the joint or the region of the joint between the human hand and the arm
+- **wrist bones** — a carpal bone
+- **accommodation** — The adaptation or adjustment of an organism, organ, or part.
+- **adenocarcinoma** — Any of several forms of carcinoma that originate in glandular tissue.
+- **aneurysm** — An abnormal blood-filled swelling of an artery or vein, resulting from a localized weakness in the wall of the vessel.
+- **aphagia** — The condition of difficulty in swallowing.
+- **aphasia** — A partial or total loss of language skills due to brain damage. Usually, damage to the left perisylvian region, including Broca's area and Wernicke's area, causes aphasia.
+- **arteriole** — One of the small branches of an artery, especially one that connects with capillaries.
+- **auscultation** — Diagnosis of disorders by listening to the sounds of the internal organs, usually using a stethoscope.
+- **cardiomyopathy** — The deterioration of the myocardium.
+- **causalgia** — A disorder with intense burning pain, type 2 of two types of complex regional pain syndrome.
+- **cyanosis** — A blue discolouration of the skin due to the circulation of blood low in oxygen.
+- **duodenostomy** — The operation of forming an opening into the duodenum through the abdominal walls
+- **dyspepsia** — Any mild disorder of digestion characterised by stomach pain, discomfort, heartburn, and nausea, often following a meal.
+- **endocarditis** — An inflammation of the endocardium and sometimes also the heart valves.
+- **hemorrhage** — A heavy release of blood within or from the body.
+- **herniorrhaphy** — repair of a hernia by means of sutures
+- **hypoxemia** — An abnormal deficiency in the concentration of oxygen in the blood, whether the partial pressure of oxygen (mm Hg), the content of oxygen (ml oxygen per dl of blood) or the per cent saturation of the blood's hemoglobin, singly or in combination.
+- **infarction** — The process which causes an infarct.
+- **jejunostomy** — A surgical procedure in which a tube or opening is created directly into the jejunum.
+- **leucoplakia** — Alternative form of leukoplakia.
+- **LLQ** — Initialism of left lower quadrant (of the human abdomen).
+- **LUQ** — Initialism of left upper quadrant (of the human abdomen).
+- **lymph vessel** — A thin-walled vessel that carries lymph through the lymphatic system.
+- **myosarcoma** — A malignant muscle tumor.
+- **otitis** — Inflammation of the ear.
+- **palatoplasty** — A surgical procedure used to correct or reconstruct a cleft palate
+- **palsy** — Complete or partial muscle paralysis of a body part, often accompanied by a loss of feeling and uncontrolled body movements such as shaking.
+- **percussion** — The tapping of the body as an aid to medical diagnosis.
+- **pleuritis** — Pleurisy (inflammation of the pleura).
+- **pleurodynia** — Bornholm disease.
+- **polyphagia** — An excessive appetite for food
+- **prenatal** — Being or happening before birth.
+- **presbycusis** — Inability of the ears, due to aging, to perceive and focus on high-pitched sounds.
+- **pyothorax** — pleural empyema; an accumulation of pus in the pleural cavity
+- **rhinoplasty** — A type of plastic surgery that is used to improve the function (reconstructive surgery) or appearance (cosmetic surgery) of a person's nose.
+- **RLQ** — Radio-loud quasar.
+- **RUQ** — Initialism of right upper quadrant (of the human abdomen).
+- **shingles** — Herpes zoster, caused by Human herpes virus 3, in genus Varicellovirus.
+- **syncope** — A loss of consciousness when fainting.
+- **vertigo** — A sensation of whirling and loss of balance, caused by looking down from a great height or by disease affecting the inner ear.
 
-### Word parts (combining forms, prefixes, suffixes — for word-building/recognition, draw full terms from above for actual dictation text)
-aden/o-gland, arthr/o-joint, bi/o-life, card/i-heart, carcin/o-cancerous, cephal/o-head, crin/o-to secrete, encephal/o-brain, derm/o-skin, gnos/o-knowledge, electr/o-electricity, dermat/o-skin, cyt/o-cell, cerebr/o-cerebrum, cyst/o-urinary bladder, iatr/o-treatment/physician, onc/o-tumor, radi/o-x-rays, ophthalm/o-eye, sarc/o-flesh, hemat/o-blood, psych/o-mind, path/o-disease, hepat/o-liver, gynec/o-woman, anter/o-front, cervic/o-neck, chondr/o-cartilage, dors/o-back, pharyng/o-pharynx, spin/o-spine, vertebr/o-vertebral, poster/o-back, sacr/o-sacrum, trache/o-trachea, umbilic/o-navel, angi/o-vessel, crani/o-skull, myel/o-spinal cord/bone marrow, ot/o-ear, carp/o-wrist bones, cost/o-rib, glyc/o-sugar, gloss/o-tongue, urethr/o-urethra, cheil/o-lip, cholecyst/o-gallbladder, col/o-colon, duoden/o-duodenum, enter/o-intestines, lapar/o-abdomen, odont/o-tooth, stomat/o-mouth, bucc/o-cheek, gingiv/o-gums, nephr/o-kidney, ren/o-kidney, ureter/o-ureter, vesic/o-urinary bladder, lith/o-stone, pyel/o-renal pelvis, amni/o-amnion, hyster/o-uterus, obstetr/o-pregnancy/childbirth, andr/o-male, men/o-menses, cerebell/o-cerebellum, my/o-muscle, neur/o-nerve, thalam/o-thalamus, vag/o-vagus nerve, mediastin/o-mediastinum, nas/o-nose, laryng/o-voice box, pector/o-chest, spir/o-breathing, phren/o-diaphragm, chrom/o-color, immun/o-protection, lymph/o-lymph, lymphaden/o-lymph gland, splen/o-spleen, thym/o-thymus gland, oste/o-bone, scoli/o-crooked/bent, spondyl/o-vertebra, burs/o-bursa, arthr/o-joint, ankyl/o-stiff/crooked, acetabul/o-hip socket, adip/o-fat, dermat/o-skin, hidr/o-sweat, blephar/o-eyelid, conjunctiv/o-conjunctiva, cor/o-pupil, irid/o-iris, kerat/o-cornea, cochle/o-cochlea, myring/o-eardrum, pituitar/o-pituitary gland, dips/o-thirst, estr/o-female, kal/i-potassium, natr/o-sodium, phleb/o-vein, pulmon/o-lung, xanth/o-yellow, xer/o-dry, cervic/o-neck, axill/o-armpit, crani/o-skull, thorac/o-chest, inguin/o-groin, abdomin/o-abdomen,
-Suffixes: -ectomy, -gram, -itis, -cele, -algia, -genesis, -centesis, -cyte, -dynia, -sclerosis, -therapy, -scope, -scopy, -ptosis, -rrhea, -trophy, -plasia, -pnea, -stasis, -emesis, -pepsia, -phagia, -plasty, -ptysis, -rrhaphy, -spasm, -stenosis, -rrhagia/-rrhage, -tomy, -oma, -megaly, -osis, -blast, -penia, -emia, -poiesis, -globulin, -algia, -malacia, -phobia, -opia, -plegic, -tropia
-Prefixes: retro-, a-/an-, epi-, dia-, ad-, ab-, hyper-, exo-, peri-, supra-, sym-, poly-, eu-, tri-, sub-
+**No dictionary definition found in source** (still real target vocabulary): ante cibum, general surgeon, internal organs, perivesical, Tooth decay, anti cibum, aortic stenosis, esophageal atresia, malignant myeloma, meatal stenosis
 
-### Medical abbreviations
-RUQ, RLQ, LUQ, LLQ, DNA, b.i.d., prn, qHS, t.i.d., p.o., CPR, Rx, HR, BP, TMJ, GERD, HBV, BUN, ESRD, CKD, HD, KUB, FSH, HPV, hCG, HSV, CNS, CVA, MS, CSF, AAA, CABG, DVT, ECG, SVT, ABGs, CPAP, URI, CBC, PTT, WNL, AIDS, ACL, NSAID, ABCDE, Bx, SCC, BCC, SLE, HEENT, LASIK, PERRLA, ENT, DI, DM
+## LEGAL
+
+215 terms with definitions, 41 without (mostly legal terms-of-art not in general dictionaries -- these are often the MOST useful ones for deposition practice, use freely).
+
+- **accomplice** — one associated with another especially in wrongdoing
+- **action in rem** — against a thing (such as a right, status, or property) — used especially of legal actions, judgments, or jurisdiction
+- **adjudication** — the act or process of adjudicating a dispute
+- **adultery** — voluntary sexual intercourse between a married person and someone other than that person's current spouse
+- **affirm** — to state positively
+- **agent** — one that acts or exerts power
+- **alibi** — a defense of having been at the time of the commission of an act elsewhere than at the place of commission
+- **Amendments** — the process of altering or amending a law or document (such as a constitution) by parliamentary or constitutional procedure
+- **appellant** — one that appeals; specifically : one that appeals from a judicial decision or decree
+- **Arbitration** — the action of arbitrating
+- **arbitrator** — one that arbitrates a dispute : arbiter
+- **Arraignment** — the act of arraigning or the state of being arraigned : accusation, denunciation
+- **arson** — the willful or malicious burning of property (such as a building) especially with criminal or fraudulent intent
+- **asportation** — a carrying away; specifically : the carrying away of someone else's property that is an element of larceny
+- **assailant** — a person who attacks someone violently
+- **assault** — a violent physical or verbal attack
+- **Bail** — the temporary release of a prisoner in exchange for security given for the prisoner's appearance at a later hearing
+- **bailee** — the person to whom personal property is bailed
+- **battery** — an offensive touching or use of force on a person without the person's consent
+- **binding arbitration** — An arbitration process in which the arbitrator's decision must be accepted by both parties, the arbitrator's decision being final and legally binding.
+- **burglary** — the crime of entering a structure (such as a house or commercial building) with the intent to commit a felony (such as theft)
+- **caption** — the part of a legal document that shows where, when, and by what authority it was taken, found, or executed
+- **Castle Doctrine** — a legal principle that protects a person who acts in self-defense against an intruder in their home.
+- **convicted** — a person convicted of and under sentence for a crime
+- **Corpus delicti** — the substantial and fundamental fact necessary to prove the commission of a crime
+- **Counterclaim** — an opposing claim; especially : a claim brought by a defendant against a plaintiff in a legal action
+- **Cross-complaint** — a claim brought by a defendant against another party to the lawsuit
+- **cross-examination** — the examination of a witness who has already testified in order to check or discredit the witness's testimony, knowledge, or credibility
+- **custody** — immediate charge and control (as over a ward or a suspect) exercised by a person or an authority
+- **decree** — an order usually having the force of law
+- **defense** — the denial, answer, or plea of one against whom a criminal or civil action is brought : a defendant's denial, answer, or plea
+- **deliberate** — intransitive verb : to think about or discuss issues and decisions carefully
+- **Demurrer** — a response in a court proceeding in which the defendant does not dispute the truth of the allegation but claims it is not sufficient grounds to justify legal action
+- **Deposition** — law : out-of-court testimony that is made under oath by a party or witness (as an expert) in response to oral or written questions and that is recorded by an authorized officer for later use in court; also : a meeting at which such testimony is taken
+- **direct evidence** — evidence of a witness who testifies to the truth of the fact to be proved (contrasted with circumstantial evidence).
+- **direct examination** — the first examination of a witness by the party calling the witness
+- **Discovery** — the act or process of discovering
+- **doctrine** — a principle of law established through past decisions
+- **exhibit** — to submit (something, such as a document) to a court or officer in course of proceedings; also : to present or offer officially or in legal form
+- **Federalism** — often Federalism : the distribution of power in an organization (such as a government) between a central authority and the constituent units
+- **felony** — a grave crime formerly differing from a misdemeanor under English common law by involving forfeiture in addition to any other punishment
+- **Fratricide** — the act of murdering or killing one's own brother or sister or an individual (as a countryman) having a relationship like that of a brother or sister
+- **Genocide** — the deliberate and systematic destruction of a racial, political, or cultural group
+- **Grand Jury** — a jury that examines accusations against persons charged with crime and if the evidence warrants makes formal charges (as by indictment)
+- **homicide** — a person who kills another
+- **hung jury** — law : a jury whose members cannot agree about what the verdict should be
+- **immune** — not susceptible or responsive; especially : having a high degree of resistance to a disease
+- **Indictment** — a formal written statement prepared by a prosecuting authority charging a person with a crime and returned by a jury (such as a grand jury) upon finding that sufficient evidence to support it was presented
+- **infanticide** — one who kills an infant
+- **Information** — a formal accusation of a crime made by a prosecuting officer as distinguished from an indictment presented by a grand jury
+- **insanity** — unsoundness of mind or lack of the ability to understand that prevents someone from having the mental capacity required by law to enter into a particular relationship, status, or transaction or that releases someone from criminal or civil responsibility
+- **intentional** — done by intention or design : intended
+- **Interrogatories** — adjective : Asking a question; of the nature of a question; interrogative.
+- **Joint tortfeasors** — any of two or more parties held jointly or severally liable for the same tort
+- **Jurisdiction** — the power, right, or authority to interpret and apply the law
+- **justifiable homicide** — lawful killing, as in self-defence or to prevent a crime
+- **liability** — the quality or state of being liable
+- **Malice** — desire to cause pain, injury, or distress to another
+- **matricide** — murder of a mother by her child
+- **mayhem** — needless or willful damage or violence
+- **Mediation** — intervention between conflicting parties to promote reconciliation, settlement, or compromise; specifically : a means of resolving disputes outside of the judicial system by voluntary participation in negotiations structured by agreement of the parties and usually conducted under the guidance and supervision of a trained intermediary
+- **Metadata** — data that provides information about other data
+- **Miranda Warning** — US, law : a statement telling an arrested person about his or her Miranda rights (the legal rights to have an attorney and to refuse to answer questions)
+- **negotiate** — intransitive verb : to confer with another so as to arrive at the settlement of some matter
+- **Negotiation** — the action or process of negotiating or being negotiated — often plural
+- **nighttime** — the time from dusk to dawn
+- **Nolo Contendere** — A plea made by the defendant in a criminal action that is substantially but not technically an admission of guilt and subjects the defendant to punishment but permits denial of the alleged facts in other proceedings.
+- **ordinance** — an authoritative decree or direction : order
+- **parricide** — The killing of one's father, mother, or other near relative.
+- **participation** — The act of taking part or sharing in something.
+- **Patricide** — The act of murdering one's father.
+- **possession** — formal : the act or condition of having or taking into control
+- **principal** — adjective : most important, consequential, or influential : chief
+- **principle** — a comprehensive and fundamental law, doctrine, or assumption
+- **rape** — unlawful sexual activity and usually sexual intercourse carried out forcibly or under threat of injury against a person's will or with a person who is beneath a certain age or incapable of valid consent because of mental illness, mental deficiency, intoxication, unconsciousness, or deception compare sexual assault, statutory rape
+- **representative democracy** — democracy in which the power is exercised by the people through their elected representatives : a form of government in which the people elect representatives to make decisions, policies, laws, etc.; also : a country, state, or territory whose form of government is representative democracy compare direct democracy, pure democracy
+- **respondent** — one who maintains a thesis in reply
+- **Stipulation** — something stipulated; especially : a condition, requirement, or item specified in a legal instrument
+- **subpoena duces tecum** — a writ commanding a person to produce in court certain designated documents or evidence
+- **suicide** — the act or an instance of ending one's own life voluntarily and intentionally
+- **summarily** — in a summary manner or form
+- **Summary Proceeding** — a civil or criminal proceeding conducted without formalities (such as pleadings) for the speedy disposition of a matter
+- **tort** — a wrongful act other than a breach of contract for which relief may be obtained in the form of damages or an injunction
+- **uxoricide** — murder or killing of a wife by her spouse
+- **Venue** — locale sense 1; also : a place where events of a specific type are held
+- **wrongful** — wrong, unjust
+- **acquitted** — simple past and past participle of acquit
+- **action** — The effort of performing or doing something.
+- **affiant** — An individual witness whose statement is contained in an affidavit; an individual who makes a sworn deposition; a deponent.
+- **affidavit** — A signed document wherein an affiant makes a sworn statement.
+- **affirmative defense** — A defense against a suit or criminal charge that asserts mitigating facts rather than contesting the main fact of the allegation.
+- **allegation** — An assertion, especially an accusation, not necessarily based on facts.
+- **allege** — To state under oath, to plead.
+- **announcement** — An act of announcing, or giving notice.
+- **appeal** — An application to a superior court or judge for a decision or order by an inferior court or judge to be reviewed and overturned.
+- **arrest** — A check; a stop; an act or instance of arresting something.
+- **assets** — plural of asset
+- **assignee** — One to whom a thing is assigned.
+- **assumption of risk** — An affirmative defense in tort law which bars a plaintiff's right to recovery against a tortfeasor if the defendant can demonstrate that the plaintiff assumed risks inherent to the dangerous activity in which the plaintiff was participating.
+- **attachment** — Taking a person's property to satisfy a court-ordered debt.
+- **bailment** — The handing over of control over, or possession of, personal property by one person, the bailor, to another, the bailee, for a specific purpose upon which the parties have agreed.
+- **bankruptcy** — A legally declared or recognized condition of insolvency of a person or organization.
+- **beyond a reasonable doubt** — A legal standard for deciding the outcome of a criminal charge, requiring evidence that is sufficient to eliminate any doubts that a reasonable person might entertain about whether a claim is true or false.
+- **bill of particulars** — A written statement or specification of the particulars of the demand for which an action at law is brought, or of a defendant's set-off against such demand, furnished by one of the parties to the other, either voluntarily or in compliance with a judge's order for that purpose.
+- **bill of sale** — A formal instrument for the conveyance or transfer of goods and chattels.
+- **boilerplate** — A sheet of metal.
+- **breach of contract** — A failure to meet an obligation under the terms of a contract.
+- **called** — simple past and past participle of call
+- **capacity** — Mental ability; the power to learn.
+- **causation** — The act of causing.
+- **cause of action** — A condition under which one party would be entitled to sue another.
+- **chattels** — plural of chattel
+- **citation** — An official summons or notice given to a person to appear.
+- **civil action** — In the United States, a lawsuit between private parties, including an action by a private person against a government entity, which will be treated as a private party by the court.
+- **class action** — A lawsuit brought by a single plaintiff or small group of plaintiffs as a representative of a large group of others having a common interest, with everyone in the large group eligible to receive damages if the plaintiff is successful.
+- **complaint** — In a civil action, the first pleading of the plaintiff setting out the facts on which the claim is based.
+- **contract** — An agreement between two or more parties, to perform a specific job or work order, often temporary or of fixed duration and usually governed by a written agreement.
+- **contributory negligence** — The rule of law under which an act or omission of plaintiff is a contributing cause of injury and a possible bar to a complete recovery.
+- **conversion** — Under the common law, the tort of the taking of someone's personal property with intent to permanently deprive them of it, or damaging property to the extent that the owner is deprived of the utility of that property, thus making the tortfeasor liable for the entire value of the property.
+- **convict** — To find guilty, as a result of legal proceedings, or in a moral sense.
+- **copyright** — The right by law to be the entity which determines who may publish, copy and distribute a piece of writing, music, picture or other work of authorship.
+- **counteroffer** — An offer made in reply to an unacceptable offer.
+- **crime** — A specific act committed in violation of the law, especially criminal law.
+- **damages** — third-person singular simple present indicative of damage
+- **deceit** — An act or practice intended to deceive; a trick.
+- **declaration** — In common law, the formal document specifying plaintiff's cause of action, including the facts necessary to sustain a proper cause of action, and to advise the defendant of the grounds upon which he is being sued.
+- **defamation** — The act of injuring another person's reputation by any slanderous communication, written or oral; the wrong of maliciously injuring the good name of another.
+- **defendant** — Serving, or suitable, for defense; defensive, defending.
+- **delegation** — An act of delegating.
+- **dependents** — plural of dependent
+- **deponent** — Having an active meaning, but conjugating as though it were being used with a different voice (such as the passive).
+- **disaffirm** — To deny, contradict or repudiate.
+- **dismissal** — The act of sending someone away.
+- **docket** — A summary; a brief digest.
+- **duress** — Harsh treatment.
+- **duty of care** — A legal obligation imposed on an individual requiring that they adhere to a standard of reasonable care while performing any acts that could foreseeably harm others.
+- **encumbrance** — Something that encumbers; a burden that must be carried.
+- **enjoin** — To lay upon, as an order or command; to give an injunction to; to direct with authority; to order; to charge.
+- **ex parte** — Of, relating to, or characteristic of a proceeding where one of the involved parties is not present.
+- **extradition** — A formal process by which a criminal suspect held by one government or jurisdiction is handed over to another government or jurisdiction for trial or, if the suspect has already been tried and found guilty, to serve his or her sentence.
+- **false arrest** — The act of holding someone in custody without reasonable grounds.
+- **false imprisonment** — The intentional restriction of a person's movement within any area without legal authority, justification, or the restrained person's permission.
+- **forbearance** — The action of forbearing (“abstaining or refraining from doing something”); an instance of this.
+- **foreseeable** — Able to be foreseen or anticipated.
+- **fraud** — The crime of stealing or otherwise illegally obtaining money by use of deception tactics.
+- **garnishment** — A judgment that a third party should pay money owing to a defendant directly to a plaintiff.
+- **gravamen** — A grievance complained of.
+- **guilty** — Responsible for a dishonest act.
+- **impeach** — To hinder, impede, or prevent.
+- **inadmissible** — Not admissible.
+- **infant** — A very young human being, from birth to somewhere between six months and two years of age after birth, needing almost constant care and attention.
+- **injunction** — The act of enjoining; the act of directing, commanding, or prohibiting.
+- **intellectual property** — A kind of property that includes intangible creations of the human intellect, such as patents, copyrights, and trademarks.
+- **invasion of privacy** — A transgression into one's personal or private matters.
+- **justice** — The state or characteristic of being just or fair.
+- **legal tender** — Any form of currency that, by law, cannot be refused as payment to extinguish a debt equal to the amount offered.
+- **libel** — A written or pictorial false statement which unjustly seeks to damage someone's reputation.
+- **lien** — tendon
+- **liquidate** — Synonym of liquefy (“to make (something) into a liquid”); to liquidize.
+- **litigant** — A party suing or being sued in a lawsuit, or otherwise calling upon the judicial process to determine the outcome of a suit.
+- **malicious prosecution** — The wrongful initiation or continuation of criminal or civil proceedings against an individual without reasonable grounds and with improper motives.
+- **malpractice** — Improper or unethical conduct by a professional or official person.
+- **maritime** — Relating to or connected with the sea or its uses (as navigation, commerce, etc.).
+- **misnomer** — A mistake in the naming of a person or place; a misidentification.
+- **misrepresentation** — Erroneous or false representation; an unfair or dishonest account or exposition; a false statement.
+- **mitigate** — To reduce, lessen, or decrease and thereby to make less severe or easier to bear.
+- **negligence** — The state of being negligent.
+- **notary public** — An officer who can administer oaths and statutory declarations, witness and authenticate documents and perform certain other acts varying from jurisdiction to jurisdiction.
+- **novation** — Replacement of a contract with one or more new contracts, in particular in financial markets the replacement of a contract between a particular buyer and seller with contracts between the clearing house and each party.
+- **nuisance** — A minor annoyance or inconvenience.
+- **nullity** — The state of being null, or void, or invalid.
+- **overrule** — To rule over; to govern or determine by superior authority.
+- **pain and suffering** — A species of damages that one may recover for physical or mental pain that results from a wrong done.
+- **parole** — Originally, one's oath or word of honour, given as a condition of release from custody; now specifically, describing the release of a former prisoner under certain conditions, especially the promise of good behaviour.
+- **per se** — Without determination by or involvement of extraneous factors; by its very nature.
+- **perjury** — The deliberate giving of false or misleading testimony under oath.
+- **personalty** — Any property that is movable; that is, not real estate.
+- **petition** — A formal written request made by an individual or a group of people to a sovereign or political authority, often containing many signatures, soliciting some grace, right, mercy, or the redress of some wrong or grievance.
+- **plaintiff** — A party bringing a suit in civil law against a defendant; accuser.
+- **plea bargaining** — The process of negotiating a verdict and sentence without a complete trial.
+- **pleadings** — plural of pleading
+- **process server** — A deliverer of processes or summonses, the formal announcements of the beginning of a legal action; a huissier de justice or other equivalent position in other legal systems.
+- **prosecute** — To start criminal proceedings against.
+- **prudent** — Sagacious in adapting means to ends; circumspect in action, or in determining any line of conduct.
+- **puffing** — present participle and gerund of puff
+- **quasi** — Resembling or having a likeness to the named thing.
+- **quid pro quo** — Something which is understood as something else; an equivocation.
+- **ratify** — To give formal consent to; make officially valid, to sign off on.
+- **recuse** — To reject or repudiate (an authority, a person, a court judgment, etc.).
+- **rendition** — An interpretation or performance of an artwork, especially a musical score or musical work.
+- **res ipsa loquitur** — The import of a thing or situation is obvious.
+- **rescind** — To repeal, annul, or declare void; to take (something such as a rule or contract) out of effect.
+- **restitution** — A process of compensation for losses.
+- **scienter** — deliberately, knowingly
+- **seizure** — The act of taking possession, as by force or right of law.
+- **slander** — A false or unsupported, malicious statement (spoken, not written), especially one which is injurious to a person's reputation; the making of such a statement.
+- **statute** — A written law or ordinance passed by a legislative body.
+- **statute of limitations** — A law passed by a legislative body that sets a maximum time limit after an incident, in which legal proceedings may be initiated.
+- **strict liability** — A standard of legal liability by which a person can be found liable regardless of intent, fault or negligence.
+- **summons** — A call to do something, especially to come.
+- **supervening cause** — Synonym of superseding cause.
+- **suspended sentence** — A sentence which the offender serves in probation unless he/she commits another crime during the period the sentence is in force.
+- **sustain** — To maintain, or keep in existence.
+- **title** — Legal right to ownership of a property; a deed or other certificate proving this.
+- **tortious** — Wrongful; harmful.
+- **trespass** — An intentional interference with another's property or person.
+- **trustee** — A person to whom property is legally committed in trust, to be applied either for the benefit of specified individuals (beneficiaries), or for public uses; one who is intrusted with property for the benefit of another.
+- **unconscionable** — Not conscionable; unscrupulous and lacking principles or conscience.
+- **unilateral contract** — An agreement in which an offeror's offer can be accepted only by the performance of an act by the offeree; a "promise for a performance".
+- **usury** — An exorbitant rate of interest, in excess of any legal rates or at least immorally.
+- **valid** — Well-grounded or justifiable, pertinent.
+- **verbatim** — Word for word; in exactly the same words as were used originally.
+- **void** — Containing nothing; empty; not occupied or filled.
+- **writ of attachment** — Synonym of attachment.
+- **writ of execution** — a court order authorising an officer to carry a judgment into execution.
+
+**No dictionary definition found in source** (still real target vocabulary): computer fraud, Default Judgment, first-degree murder, mail fraud, Plenary Jurisdiction, Proximate cause, attractive nuisance doctrine, bifurcated trial, bilateral contract, commutation of sentence, comparative negligence, destination contract, Doe defendants, exemplary damages, express contract, fact finder, failure to warn, fungible goods, gratuitous guest, humanitarian doctrine, implied contract, in personam action, in rem action, incidental damages, motion for recusal, motion to strike, nominal damages, personal recognizance, preponderance of the evidence, privity of contract, product liability, public nuisance, reasonable care, recross questions, redirect questions, tangible personal property, third-party beneficiaries, trial docket, undue influence, willful torts, writ of certiorari
+
+## ENGLISH
+
+582 terms with definitions, 4 without.
+
+- **Abate** — to decrease in force or intensity
+- **abreaction** — the expression and emotional discharge of unconscious material (such as a repressed idea or emotion) by verbalization especially in the presence of a therapist
+- **abrogate** — To cancel or repeal by authority; annul.
+- **accessible** — capable of being reached
+- **accessory** — an object or device that is not essential in itself but adds to the beauty, convenience, or effectiveness of something else
+- **accidentally** — in an accidental or unintended manner : by accident
+- **accouterment** — equipment, trappings; specifically : a soldier's outfit usually not including clothes and weapons
+- **accumulate** — to increase gradually in quantity or number
+- **acoustical** — of or relating to the sense or organs of hearing, to sound, or to the science of sounds
+- **acute** — characterized by sharpness or severity of sudden onset
+- **adamantly** — in an adamant manner : with great insistence or determination
+- **adherent** — one who adheres to something
+- **adjective** — Any of a class of words used to modify a noun or other substantive, as by describing qualities of the entity denoted, stating its limits or quantity, or distinguishing it from others (Ex.: good, every, Aegean)
+- **adjustment** — a settlement of a claim or debt in a case in which the amount involved is uncertain or full payment is not made
+- **adverb** — Any of a class of words used generally to modify a verb, an adjective, another adverb, a phrase, or a clause, by expressing time, place, manner, degree, cause, etc.: English adverbs often end in -ly (Ex.: fast, carefully, then)
+- **advocate** — one who defends or maintains a cause or proposal
+- **aegis** — a shield or breastplate emblematic of majesty that was associated with Zeus and Athena
+- **affiliate** — to bring or receive into close connection as a member or branch
+- **affluent** — having an abundance of goods or riches : wealthy
+- **agencies** — the relationship between a principal and that person's agent
+- **aggregate** — formed by the collection of units or particles into a body, mass, or amount : collective
+- **aggressively** — in an aggressive, militant, or menacing manner.
+- **allege** — to assert without proof or before proving
+- **alleged** — accused but not proven or convicted
+- **allegory** — the expression of truths or generalizations about human existence by means of symbolic figures and actions
+- **alleviation** — the action of alleviating or of being alleviated
+- **alliteration** — The repetition of consonants at the beginning of two or more words immediately succeeding each other, or at short intervals.
+- **allotment** — the act of allotting something : apportionment
+- **altercation** — a noisy, heated, angry dispute
+- **although** — in spite of the fact that : even though
+- **amalgamate** — to unite in or as if in an amalgam
+- **ambitious** — having or controlled by ambition : having a desire to be successful, powerful, or famous
+- **ambivalent** — having or showing simultaneous and contradictory attitudes or feelings toward something or someone : characterized by ambivalence
+- **amenable** — having or showing willingness to agree or to accept something that is wanted or asked for
+- **Amortization** — the result of amortizing
+- **Anachronism** — an error in chronology; especially : a chronological misplacing of persons, events, objects, or customs in regard to each other
+- **anachronous** — misplaced in time; anachronistic.
+- **anomaly** — something different, abnormal, peculiar, or not easily classified : something anomalous
+- **antediluvian** — of or relating to the period before the flood described in the Bible
+- **antithesis** — the direct opposite
+- **Apocryphal** — of doubtful authenticity : spurious
+- **appeasement** — the act or action of appeasing someone or something
+- **aptly** — in an apt manner : in a way that is fitting or appropriate
+- **arraign** — To bring before a law court to hear and answer charges.
+- **assimilate** — to take into the mind and thoroughly understand
+- **atrophy** — decrease in size or wasting away of a body part or tissue
+- **attorneys** — one who is legally appointed to transact business on another's behalf
+- **audacious** — intrepidly daring : adventurous
+- **audiology** — a branch of science dealing with hearing
+- **auspices** — auspices plural : kindly patronage and guidance
+- **Autonomy** — The fact or condition of being autonomous; self-government; independence.
+- **avarice** — excessive or insatiable desire for wealth or profit : greediness, cupidity
+- **averse** — having an active feeling of repugnance, dislike, or distaste — usually used with to
+- **aversion** — a feeling of repugnance toward something with a desire to avoid or turn from it
+- **awhile** — for a while
+- **balance** — physical equilibrium
+- **because** — for the reason that : since
+- **believe** — to consider to be true or honest
+- **bellicose** — favoring or inclined to start quarrels or wars
+- **beneficially** — a word derived from beneficial
+- **bifurcate** — to cause to divide into two branches or parts
+- **blithely** — In a joyful, carefree manner.
+- **Bombastic** — marked by or given to speech or writing that is given exaggerated importance by artificial or empty means : marked by or given to bombast : pompous, overblown
+- **boundaries** — something that indicates or fixes a limit or extent
+- **break** — \[transitive verb\] 1. To cause to separate into pieces suddenly or violently; smash.
+- **brief** — short in duration, extent, or length
+- **Brusque** — markedly short and abrupt
+- **calendar** — \[noun\] a system for fixing the beginning, length, and divisions of the civil year and arranging days and longer divisions of time (such as weeks and months) in a definite order
+- **Calumniate** — to utter maliciously false statements, charges, or imputations about
+- **canard** — a false or unfounded report or story; especially: a fabricated report
+- **canorous** — pleasant sounding : melodious
+- **capitulate** — to surrender often after negotiation of terms
+- **capricious** — governed or characterized by sudden irrational and unpredictable impulses or whims : impulsive; broadly : unpredictable, erratic
+- **carries** — \[transitive verb\] 1: to move (a person or thing) while holding or supporting : transport
+- **carry** — \[transitive verb\] 1: to move (a person or thing) while holding or supporting : transport
+- **castigate** — to subject to severe punishment, reproof, or criticism
+- **category** — any of several fundamental and distinct classes to which entities or concepts belong
+- **catharsis** — purification or purgation of the emotions (such as pity and fear) primarily through art
+- **changeable** — able or apt to vary
+- **cheerfully** — In a cheerful manner.
+- **chicanery** — deception by artful subterfuge or sophistry : trickery
+- **chimera** — Chimera: a fire-breathing female monster in Greek mythology having a lion's head, a goat's body, and a serpent's tail
+- **Chimerical** — existing only as the product of unchecked imagination : fantastically visionary or improbable
+- **clandestine** — Kept or done in secret, often to conceal an illicit or improper purpose.
+- **cleverness** — The property of being clever.
+- **coalition** — the act of coalescing : union
+- **cogent** — Appealing to the intellect or powers of reasoning; convincing
+- **collimate** — To make (light rays, etc.) parallel.
+- **commiserate** — To feel or show sorrow or pity for.
+- **complex** — a whole made up of complicated or interrelated parts
+- **compliment** — an expression of esteem, respect, affection, or admiration
+- **compound** — something formed by a union of elements or parts
+- **compound-complex** — of a sentence : having two or more main clauses and one or more subordinate clauses
+- **concede** — to acknowledge grudgingly or hesitantly
+- **conciliate** — To win over; soothe the anger of; make friendly; placate.
+- **conclusively** — a word derived from conclusive
+- **Conflict** — fight, battle, war
+- **consequently** — as a result : in view of the foregoing : accordingly
+- **construe** — to understand or explain the sense or intention of usually in a particular way or with respect to a given set of circumstances
+- **contingent** — dependent on or conditioned by something else
+- **convivial** — relating to, occupied with, or fond of feasting, drinking, and good company
+- **cordially** — in a cordial manner : with sincere good will
+- **correct** — to make or set right : amend
+- **coup** — a sudden decisive exercise of force in politics and especially the violent overthrow or alteration of an existing government by a small group : coup d'état
+- **credence** — mental acceptance as true or real
+- **criterion** — a standard on which a judgment or decision may be based
+- **critical** — inclined to criticize severely and unfavorably
+- **cruelly** — so as to pain : mercilessly : so as to cause pain or hurt
+- **culpable** — meriting condemnation or blame especially as wrong or harmful
+- **Curtail** — to make less by or as if by cutting off or away some part
+- **daring** — venturesomely bold in action or thought
+- **deceptively** — tending or having power to cause someone to accept as true or valid what is false or invalid : tending or having power to deceive
+- **declarative** — Serving to declare or state.
+- **decorously** — in a decorous manner
+- **defalcation** — law : an intentional or reckless misuse of funds (as in a trust) in violation of a fiduciary duty
+- **defunct** — no longer living, existing, or functioning
+- **deign** — to condescend reluctantly and with a strong sense of the affront to one's superiority that is involved : stoop
+- **Deleterious** — harmful often in a subtle or unexpected way
+- **desertion** — an act of deserting; especially : the abandonment without consent or legal justification of a person, post, or relationship and the associated duties and obligations
+- **deserve** — to be worthy of : merit
+- **deserves** — to be worthy of : merit
+- **desperately** — in a way that involves despair, extreme measures, or rashness : in a desperate manner
+- **despite** — in spite of
+- **dialectic** — The art or practice of examining opinions or ideas logically, often by the method of question and answer, so as to determine their validity.
+- **diametrically** — as if at opposite ends of a diameter
+- **differing** — to be unlike or distinct in nature, form, or characteristics
+- **dishonorably** — a word derived from dishonorable
+- **disseminate** — To scatter far and wide; spread abroad, as if sowing; promulgate widely.
+- **Dissension** — disagreement
+- **dissident** — disagreeing especially with an established religious or political system, organization, or belief
+- **dogmatic** — characterized by or given to the expression of opinions very strongly or positively as if they were facts
+- **dogmatically** — characterized by or given to the expression of opinions very strongly or positively as if they were facts
+- **drily** — in a dry manner
+- **dubious** — unsettled in opinion : doubtful
+- **dyspepsia** — Disturbed digestion; indigestion.
+- **eagerly** — in a way that shows keen interest or fervent, often impatient desire or feeling
+- **easily** — in an easy manner : without difficulty
+- **Echelon** — an arrangement of a body of troops with its units each somewhat to the left or right of the one in the rear like a series of steps
+- **Ecumenical** — of, relating to, or representing the whole of a body of churches
+- **effect** — an event, condition, or state of affairs that is produced by a cause : result, outcome
+- **effective** — producing a decided, decisive, or desired effect
+- **efficacious** — having the power to produce a desired effect
+- **emaciate** — To cause to become abnormally lean; cause to lose much flesh or weight, as by starvation or disease.
+- **embarrass** — to cause confusion and shame to; make uncomfortably self-conscious; disconcert; abash.
+- **embellish** — to make beautiful with ornamentation : decorate
+- **Eminent** — exhibiting eminence especially in standing above others in some quality or position : prominent
+- **eminently** — to a high degree : very
+- **empathize** — To feel or experience empathy
+- **encroach** — to enter by gradual steps or by stealth into the possessions or rights of another
+- **Enervate** — lacking physical, mental, or moral vigor : enervated
+- **engender** — To beget.
+- **enigma** — something hard to understand or explain
+- **envelope** — a flat usually paper container (as for a letter)
+- **epitome** — a typical or ideal example : an example that represents or expresses something very well : embodiment
+- **equanimity** — evenness of mind especially under stress
+- **equipped** — to furnish for service or action by appropriate provisioning
+- **equivocal** — subject to two or more interpretations and usually used to mislead or confuse
+- **eradicate** — to do away with as completely as if by pulling up by the roots
+- **erroneous** — containing or characterized by error : mistaken
+- **Essential** — constituting the basic nature of a thing : inherent
+- **esteem** — the regard in which one is held
+- **estoppel** — a legal bar to alleging or denying a fact because of one's own previous actions or words to the contrary
+- **euphoric** — marked by a feeling of great happiness and excitement : characterized by, based on, or producing euphoria
+- **everyday** — encountered or used routinely or typically : ordinary
+- **everyone** — every person : everybody
+- **exacerbate** — to make (something bad or unpleasant) worse
+- **except** — with the exclusion or exception of
+- **exclamatory** — containing, expressing, using, or relating to exclamation
+- **exclusionary** — tending to or so as to exclude
+- **exemplary** — deserving imitation : commendable
+- **exigency** — that which is required in a particular situation — usually plural
+- **existence** — the state or fact of having being especially independently of human consciousness and as contrasted with nonexistence
+- **expected** — \[transitive\] to consider probable or certain
+- **expeditiously** — promptly and quickly
+- **expunge** — to strike out, obliterate, or mark for deletion
+- **extension** — the action of extending : state of being extended
+- **extrapolate** — to predict by projecting past experience or known data
+- **extremely** — to an extreme extent
+- **fallacious** — Containing or based on a fallacy
+- **fallacy** — a false or mistaken idea
+- **Fatuous** — complacently or inanely foolish : silly
+- **feature** — the structure, form, or appearance especially of a person
+- **fibula** — the outer and usually smaller of the two bones between the knee and ankle in the hind or lower limbs of vertebrates
+- **fiduciary** — of, relating to, or involving a confidence or trust: such as
+- **flexible** — capable of being flexed : pliant
+- **fluctuate** — to shift back and forth uncertainly
+- **forcible** — effected by force used against opposition or resistance
+- **forgive** — to cease to feel resentment against (an offender) : pardon
+- **formally** — with respect to or according to form
+- **forty** — forties plural : the numbers 40 to 49
+- **fragment** — a part broken off, detached, or incomplete
+- **furthermore** — in addition to what precedes : besides
+- **gardener** — one employed to care for the gardens or grounds of a home, business concern, or other property
+- **gauche** — lacking social experience or grace; also : not tactful : crude
+- **Gaunt** — excessively thin and angular
+- **germane** — relating to a subject in an appropriate way: fitting
+- **gesticulate** — To make or use gestures, esp. with the hands and arms, as in adding nuances or force to one's speech, or as a substitute for speech.
+- **glycemia** — the presence of glucose in the blood
+- **grateful** — appreciative of benefits received : feeling or showing thanks
+- **gregarious** — enjoying the company of others : marked by or showing a liking for companionship : sociable
+- **harass** — exhaust, fatigue
+- **harden** — \[transitive\] to confirm in disposition, feelings, or action; especially: to make callous
+- **harmlessly** — in a harmless manner
+- **heavily** — to a great degree : severely
+- **Hence** — from this place: away
+- **Hiatus** — a break in or as if in a material object : gap
+- **hoard** — a supply or fund stored up and often hidden away
+- **hole** — an opening through something: perforation
+- **hopeless** — not susceptible to remedy or cure
+- **hopelessly** — in a hopeless manner
+- **However** — in whatever manner or way that
+- **huh** — used to express surprise, disbelief, or confusion, or as an inquiry inviting affirmative reply
+- **humbly** — with humility : with a humble aspect or bearing
+- **hyperbole** — Exaggeration for effect and not meant to be taken literally
+- **hypocrisy** — a feigning to be what one is not or to believe what one does not : behavior that contradicts what one claims to believe or feel
+- **iconoclast** — a person who attacks settled beliefs or institutions
+- **illustrations** — a picture or diagram that helps make something clear or attractive
+- **immigrants** — a person who comes to a country to take up permanent residence
+- **impeach** — to charge with a crime or misdemeanor
+- **impede** — To bar or hinder the progress of; obstruct or delay.
+- **Imperative** — not to be avoided or evaded : necessary
+- **Impetus** — a driving force : impulse
+- **Impinge** — to have an effect : make an impression
+- **implement** — a device used in the performance of a task : tool, utensil
+- **Incendiary** — igniting combustible materials spontaneously
+- **incessant** — continuing or following without interruption : unceasing
+- **Incontrovertible** — not open to question : indisputable
+- **indispensable** — absolutely necessary : essential
+- **indolent** — averse to activity, effort, or movement : habitually lazy
+- **indubitably** — without any doubt : unquestionably
+- **ineligible** — not eligible: such as
+- **inflexible** — not flexible
+- **infraction** — The act or an instance of infringing, as of a law or rule; a violation.
+- **Inimical** — being adverse often by reason of hostility or malevolence
+- **innocuous** — not likely to bother or offend : inoffensive
+- **innovative** — characterized by, tending to, or introducing innovations
+- **inscrutably** — Difficult to understand or interpret; impenetrable
+- **inside** — an interior or internal part or place : the part within
+- **insidious** — Working or spreading harmfully in a subtle or stealthy manner
+- **interjection** — an ejaculatory utterance usually lacking grammatical connection
+- **interrogative** — Asking a question or being of the nature of a question
+- **interrogatory** — Asking a question; of the nature of a question; interrogative.
+- **into** — used as a function word to indicate entry, introduction, insertion, superposition, or inclusion
+- **intransigent** — characterized by refusal to compromise or to abandon an often extreme position or attitude : uncompromising
+- **irrational** — not rational
+- **joyfully** — Feeling, causing, or exhibiting joy.
+- **juxtapose** — to place (different things) side by side (as to compare them or contrast them or to create an interesting effect)
+- **keloid** — a thick scar resulting from excessive growth of fibrous tissue
+- **knew** — past tense of know
+- **know** — to perceive directly : have direct cognition of
+- **laboriously** — involving, requiring, or characterized by hard and sustained effort : arduous
+- **Laconic** — using or involving the use of a minimum of words : concise to the point of seeming rude or mysterious
+- **Lambaste** — To give a thrashing to; beat.
+- **lazy** — disinclined to activity or exertion : not energetic or vigorous
+- **Legerdemain** — sleight of hand
+- **Lest** — for fear that — often used after an expression denoting fear or apprehension
+- **liaison** — communication for establishing and maintaining mutual understanding and cooperation (as between parts of a business or an armed force)
+- **likelihood** — the chance that something will happen : probability
+- **Link** — a single ring or division of a chain
+- **livelihood** — means of support or subsistence (see subsistence sense 2)
+- **loudly** — in a loud, noisy, or emphatic manner
+- **lustful** — Excited or driven by lust.
+- **Luxuriate** — To take luxurious pleasure; indulge oneself.
+- **malediction** — The calling down of a curse.
+- **malfeasance** — wrongdoing or misconduct especially by a public official
+- **Malign** — evil in nature, influence, or effect : injurious
+- **marshal** — a high official in the household of a medieval king, prince, or noble originally having charge of the cavalry but later usually in command of the military forces
+- **martial** — of, relating to, or suited for war or a warrior
+- **Match** — to encounter successfully as an antagonist
+- **meticulously** — in a meticulous manner : with painstaking care
+- **mimicry** — the action, practice, or art of mimicking
+- **mischievous** — able or tending to cause annoyance, trouble, or minor injury
+- **miscreant** — One who behaves badly, often by breaking rules of conduct or the law.
+- **misspelled** — to spell incorrectly
+- **morale** — moral principles, teachings, or conduct
+- **Moreover** — in addition to what has been said : besides
+- **Moribundity** — being in the state of dying : approaching death
+- **mysteriously** — in a mysterious manner : in a way that is difficult to explain or comprehend
+- **naval** — obsolete : of or relating to ships or shipping
+- **neatly** — Orderly and clean; tidy
+- **nebulous** — indistinct, vague
+- **needless** — Not needed or wished for; unnecessary.
+- **Nemesis** — the Greek goddess of retributive justice
+- **Nonessential** — not essential
+- **nonetheless** — in spite of what has just been said : nevertheless
+- **notwithstanding** — despite
+- **obscenely** — Offensive to accepted standards of decency.
+- **obscure** — dark, dim
+- **obstreperous** — marked by unruly or aggressive noisiness : clamorous
+- **occasion** — a special event or ceremony : celebration
+- **occurred** — to be found or met with : appear
+- **occurrence** — something that occurs
+- **offense** — something that outrages the moral or physical senses
+- **omitted** — to leave out or leave unmentioned
+- **omnipotent** — having virtually unlimited authority or influence
+- **oncoming** — coming nearer in time or space
+- **onto** — to a position on
+- **option** — an act of choosing
+- **Opulent** — exhibiting or characterized by opulence: such as
+- **ordinance** — an authoritative decree or direction : order
+- **ordnance** — military supplies including weapons, ammunition, combat vehicles, and maintenance tools and equipment
+- **Orphic** — of or relating to Orpheus or the rites or doctrines ascribed to him
+- **orthography** — The art or study of correct spelling according to established usage.
+- **otherwise** — something or anything else : something to the contrary
+- **Pairs** — two corresponding things designed for use together
+- **pander** — to say, do, or provide what someone (such as an audience) wants or demands even though it is not good, proper, reasonable, etc.
+- **panicky** — characterized by or resulting from panic
+- **paradigm** — a model for something that may be copied : example, pattern
+- **patronizing** — showing or characterized by a superior attitude towards others : marked by condescension
+- **peculiarly** — uniquely, exclusively
+- **perceptive** — responsive to sensory stimuli : discerning
+- **Peremptory** — putting an end to or precluding a right of action, debate, or delay
+- **perforate** — to make a hole through
+- **Perfunctory** — lacking in interest or enthusiasm
+- **permissible** — Permitted; allowable
+- **persecuted** — to harass or punish in a manner designed to injure, grieve, or afflict
+- **personnel** — a body of persons usually employed (as in a factory or organization)
+- **persuade** — to move by argument, entreaty, or expostulation to a belief, position, or course of action
+- **plainly** — Free from obstructions; open; clear
+- **pluralism** — the holding of two or more offices or positions (such as benefices) at the same time
+- **politely** — obsolete : smoothly
+- **pollster** — one that conducts a poll or compiles data obtained by a poll
+- **pomposity** — pompous demeanor, speech, or behavior
+- **pompously** — in a pompous manner
+- **pragmatic** — dealing with the problems that exist in a specific situation in a reasonable and logical way instead of depending on ideas and theories : practical as opposed to idealistic
+- **preposition** — A word or phrase placed typically before a substantive and indicating the relation of that substantive to a verb, an adjective, or another substantive, as English at, by, with, from, and in regard to.
+- **prescribed** — to claim a title to something by right of prescription
+- **principal** — most important, consequential, or influential : chief
+- **principally** — First or highest in rank or importance.
+- **principals** — a person who has controlling authority or is in a leading position: such as
+- **principle** — a comprehensive and fundamental law, doctrine, or assumption
+- **principled** — exhibiting, based on, or characterized by principle
+- **principles** — a comprehensive and fundamental law, doctrine, or assumption
+- **priviledge** — a right, exemption, or immunity granted as a particular benefit, advantage, or favor : prerogative
+- **probity** — adherence to the highest principles and ideals : uprightness
+- **procrastinate** — to put off intentionally the doing of something that should be done
+- **proliferative** — to grow by rapid production of new parts, cells, buds, or offspring
+- **proscribed** — to publish the name of as condemned to death with the property of the condemned forfeited to the state
+- **prosecuted** — to follow to the end : pursue until finished
+- **proselytize** — to induce someone to convert to one's faith
+- **protuberant** — Swelling outward; bulging.
+- **proudly** — in a proud manner : with elation
+- **psychedelics** — of, relating to, or being drugs (such as LSD) capable of producing abnormal psychic effects (such as hallucinations) and sometimes psychotic states
+- **psychoactive** — affecting the mind or behavior
+- **quandary** — A state of uncertainty or perplexity.
+- **quash** — to suppress or extinguish summarily and completely
+- **quasi** — having some resemblance usually by possession of certain attributes
+- **querulous** — habitually complaining
+- **questionnaire** — a set of questions for obtaining statistically useful or personal information from individuals
+- **quietly** — Making or characterized by little or no noise
+- **quixotic** — foolishly impractical especially in the pursuit of ideals
+- **ramification** — A development or consequence growing out of and sometimes complicating a problem, plan, or statement
+- **Reading** — the act of reading
+- **recalcitrant** — obstinately defiant of authority or restraint : stubbornly uncooperative or disobedient
+- **recapitulate** — to retell or restate briefly : summarize
+- **recidivist** — one who relapses
+- **recognizance** — an obligation of record entered into before a court or magistrate requiring the performance of an act (such as appearance in court) usually under penalty of a money forfeiture
+- **referring** — to think of, regard, or classify within a general category or group
+- **refuge** — shelter or protection from danger or distress
+- **regime** — A government, especially an oppressive or undemocratic one
+- **regularly** — on a regular basis : at regular intervals
+- **religiously** — Having or showing belief in and reverence for God or a deity.
+- **remand** — to order back: such as
+- **remote** — separated by an interval or space greater than usual
+- **repudiate** — to refuse to accept
+- **Requisite** — needed for a particular purpose : essential, necessary
+- **rescission** — The act of rescinding.
+- **respiration** — the movement of air or dissolved gases into and out of the lungs
+- **Riding** — the action or state of one that rides
+- **rudely** — Ill-mannered, discourteous, or insulting
+- **sadly** — in a sad manner : in a way that shows sadness or unhappiness
+- **sagacious** — having or showing an ability to understand difficult ideas and situations and to make good decisions : marked by keen and farsighted understanding and judgment : discerning, wise
+- **salacious** — arousing or appealing to sexual desire or imagination
+- **Sartorial** — of or relating to a tailor or tailored clothes
+- **scheme** — a plan or program of action
+- **Scintilla** — A minute amount; an iota or trace.
+- **seize** — often seise : to put in possession of something
+- **selfishly** — in a selfish way
+- **sentence** — a word, clause, or phrase or a group of clauses or phrases forming a syntactic unit which expresses an assertion, a question, a command, a wish, an exclamation, or the performance of an action, that in writing usually begins with a capital letter and concludes with appropriate end punctuation, and that in speaking is distinguished by characteristic patterns of stress, pitch, and pauses
+- **seriously** — in a sincere manner : earnestly
+- **session** — a meeting or series of meetings of a body (such as a court or legislature) for the transaction of business
+- **shell** — a hard rigid usually largely calcareous covering or support of an animal
+- **sibilation** — To utter or pronounce with a hissing sound.
+- **Simile** — a figure of speech comparing two unlike things and often using like or as (as in cheeks like roses)
+- **simple** — free from ostentation or display
+- **since** — from a definite past time until now
+- **sole** — being the only one
+- **solemnly** — Serious and dignified
+- **somatic** — of, relating to, or affecting the body especially as distinguished from the germplasm
+- **sometime** — at some time in the future
+- **spelling** — the forming of words from letters according to accepted usage : orthography
+- **stand** — to support oneself on the feet in an erect position
+- **standard** — a conspicuous object (such as a banner) formerly carried at the top of a pole and used to mark a rallying point especially in battle or to serve as an emblem
+- **stands** — to support oneself on the feet in an erect position
+- **statue** — a three-dimensional representation usually of a person, animal, or mythical being that is produced by sculpturing, modeling, or casting
+- **steadily** — Firm in position or place; fixed.
+- **stratification** — the act or process of stratifying
+- **strophe** — a rhythmic system composed of two or more lines repeated as a unit
+- **Subterfuge** — deception by artifice or stratagem in order to conceal, escape, or evade
+- **subtly** — in a subtle manner : with subtlety : so as to be subtle
+- **succinct** — using few words to state or express something
+- **suggest** — to mention or imply as a possibility
+- **superbly** — Of unusually high quality; excellent
+- **supersede** — to cause to be set aside
+- **suppress** — to put down by authority or force : subdue
+- **surfeit** — an overabundant supply : excess
+- **Surrogate** — one appointed to act in place of another : deputy
+- **tactile** — of, relating to, or being the sense of touch
+- **tariff** — a schedule of duties imposed by a government on imported or in some countries exported goods
+- **teem** — To be full of things; abound or swarm
+- **Temerity** — a rash or reckless act
+- **tenacious** — aggressively persistent in maintaining, adhering to, or seeking something valued or desired
+- **tendency** — a proneness to a particular kind of thought or action
+- **tends** — to move, direct, or develop one's course in a particular direction
+- **tension** — inner striving, unrest, or imbalance often with physiological indication of emotion
+- **Term** — a word or expression that has a precise meaning in some uses or is peculiar to a science, art, profession, or subject
+- **testified** — to make a solemn declaration under oath for the purpose of establishing a fact (as in a court)
+- **Thereby** — by that : by that means
+- **Therefore** — for that reason : because of that : consequently
+- **though** — in spite of the fact that : while
+- **timidly** — Lacking self-confidence; shy.
+- **transferring** — to convey from one person, place, or situation to another : move, shift
+- **Transitory** — of brief duration : temporary
+- **traverse** — to go or travel across or over
+- **travesty** — a debased, distorted, or grossly inferior imitation
+- **truculent** — aggressively self-assertive : belligerent
+- **truly** — in all sincerity : sincerely — often used with yours as a complimentary close (as of a letter) or humorously to refer to oneself
+- **tumultuous** — marked by tumult : loud, excited, and emotional
+- **uncertain** — not known beyond doubt : dubious
+- **uncomfortably** — causing discomfort or annoyance
+- **underwrite** — to write under or at the end of something else
+- **undulate** — having a wavy surface, edge, or markings
+- **unjustifiably** — unable to be justified : not excusable or justifiable
+- **unless** — except on the condition that : under any other circumstance than
+- **unprincipled** — lacking moral principles : unscrupulous
+- **until** — chiefly Scotland : to
+- **urban** — of, relating to, characteristic of, or constituting a city
+- **urbane** — notably polite or polished in manner
+- **usurp** — to seize and hold (office, place, functions, powers, etc.) in possession by force or without right
+- **uxorious** — excessively fond of or submissive to a wife
+- **venal** — capable of being bought or obtained for money or other valuable consideration : purchasable
+- **venial** — Easily excused or forgiven; pardonable
+- **verbose** — containing more words than necessary : wordy
+- **vestige** — a trace, mark, or visible sign left by something (such as an ancient city or a condition or practice) vanished or lost
+- **vexatious** — intended to harass
+- **vexillology** — the study of flags
+- **vial** — a small closed or closable vessel especially for liquids
+- **vicariously** — experienced or realized through imaginative or sympathetic participation in the experience of another
+- **vigilant** — alertly watchful especially to avoid danger
+- **vigorously** — in a vigorous manner : with force and energy
+- **vile** — morally despicable or abhorrent
+- **villain** — a character in a story or play who opposes the hero
+- **vindicate** — to free from allegation or blame : to show that someone is not guilty
+- **vindictive** — intended for or involving revenge
+- **violently** — marked by the use of usually harmful or destructive physical force
+- **vociferous** — marked by or given to vehement insistent outcry
+- **voracious** — excessively eager : insatiable
+- **waiver** — the act of intentionally relinquishing or abandoning a known right, claim, or privilege
+- **Wane** — to decrease in size, extent, or degree : dwindle: such as
+- **warmly** — in a manner characterized or accompanied by warmth of emotion
+- **weird** — of strange or extraordinary character : odd, fantastic
+- **Well** — an issue of water from the earth : a pool fed by a spring
+- **whereas** — while on the contrary
+- **whoever** — whatever person : no matter who — used in any grammatical relation except that of a possessive
+- **whole** — free of wound or injury : unhurt
+- **whomever** — objective case of whoever
+- **aberration** — The act of wandering; deviation from truth, moral rectitude; abnormal; divergence from the straight, correct, proper, normal, or from the natural state.
+- **abettor** — One that abets an offender; one that incites, instigates, or encourages.
+- **abortive** — Produced by abortion; born prematurely and therefore unnatural.
+- **absorb** — To include so that it no longer has separate existence; to overwhelm; to cause to disappear as if by swallowing up; to incorporate; to assimilate; to take in and use up.
+- **accede** — To agree or assent \[with to ‘a proposal, a request’\]; to give way.
+- **accuracy** — The state of being accurate; being free from error; exactness; correctness
+- **adroit** — deft, dexterous, or skillful in handling challenges.
+- **adulate** — To flatter effusively.
+- **ameliorate** — To make better, or improve, something perceived to be in a negative condition.
+- **anomie** — Alienation or social instability caused by erosion of standards and values.
+- **antagonist** — An opponent or enemy.
+- **apropos** — Of an appropriate or pertinent nature.
+- **assonance** — The repetition of similar or identical vowel sounds (though with different consonants), usually in literature or poetry.
+- **augment** — To increase; to make larger or supplement.
+- **barrister** — A lawyer with the right to speak and argue as an advocate in higher lawcourts.
+- **benign** — Kind; gentle; mild.
+- **bigotry** — The condition or the characteristic quality of a bigot, especially religious, anti-religious or racial intolerant prejudice; opinionatedness; fanaticism; fanatic intolerance.
+- **brilliant** — Shining brightly.
+- **canticle** — A chant, hymn or song, especially a nonmetrical one, with words from a biblical text.
+- **causality** — The agency of a cause; the action or power of a cause, in producing its effect.
+- **coalesce** — To join into a mass or whole.
+- **cognate** — Allied by blood; kindred by birth; specifically related on the mother's side.
+- **complement** — The totality, the full amount or number which completes something.
+- **congenital** — Of a trait or a disease, present since birth.
+- **contraband** — Any goods which are illicit or illegal to possess.
+- **contritely** — In a contrite manner.
+- **controversy** — A debate or discussion of opposing opinions; strife.
+- **convert** — To transform or change (something) into another form, substance, state, or product.
+- **copious** — Vast in quantity or number, profuse, abundant; taking place on a large scale.
+- **crustacean** — Any arthropod of the subphylum Crustacea, including lobsters, crabs, shrimp, barnacles and woodlice.
+- **demise** — The conveyance or transfer of an estate, either in fee for life or for years, most commonly the latter.
+- **diachronic** — Occurring over or changing with time.
+- **dilettante** — Someone who tends to dabble in a variety of activities or interests.
+- **diligent** — Performing with industrious concentration; hard-working and focused.
+- **discrete** — Separate; distinct; individual; non-continuous.
+- **disprove** — To prove to be false or erroneous; to confute; to refute.
+- **drupe** — A kind of fruit, with a fleshy exterior, formed from the exocarp and mesocarp, surrounding a hardened endocarp which protects the seed.
+- **egress** — An exit or way out.
+- **elicit** — To evoke, educe (emotions, feelings, responses, etc.); to generate, obtain, or provoke as a response or answer.
+- **elusive** — Evading capture, comprehension or remembrance.
+- **emanate** — To come from a source; issue from.
+- **empirical** — Pertaining to or based on experience, as opposed to theory.
+- **erudite** — Learned, scholarly, with emphasis on knowledge gained from books.
+- **espouse** — To marry.
+- **expurgate** — To edit out (incorrect, offensive, or otherwise undesirable information) from a book or other publication; to cleanse; to purge.
+- **facade** — The face of a building, especially the front view or elevation.
+- **frivolous** — Silly, especially at an inappropriate time or in an inappropriate manner; lacking a good reason for being, or for doing what one does; due to or moved by a caprice or whim.
+- **furtive** — Of a thing: done with evasive or guilty secrecy.
+- **gait** — A manner of walking or stepping; a bearing or carriage while moving on legs.
+- **heuristic** — That employs a practical method not guaranteed to be optimal or perfect; either not following or derived from any theory, or based on an advisedly oversimplified one.
+- **ignominiously** — In a manner which is ignominious (“especially of a person: deserving of disgrace or dishonour; contemptible, despicable; (generally) causing or marked by disgrace or dishonour; disgraceful, dishonourable; also (loosely), humiliating, shameful”).
+- **immanent** — Naturally part of something; existing throughout and within something; intrinsic.
+- **indigent** — Poor; destitute; in need.
+- **indomitable** — Incapable of being subdued, overcome, or vanquished.
+- **infirmity** — Feebleness, frailty or ailment, especially due to old age.
+- **inherent** — Naturally as part or consequence of something.
+- **intrepid** — Fearless; bold; brave.
+- **inveterate** — Firmly established from having been around for a long time; of long standing.
+- **jauntily** — In an airy, showy, or affected manner.
+- **junta** — The committee of military officers that have usurped political control.
+- **kinesics** — The study of non-verbal communication by means of gestures and/or other body movements.
+- **lascivious** — Wanton; lewd, driven by lust, lustful.
+- **laudatory** — Of or pertaining to praise, or the expression of praise.
+- **lethargic** — Sluggish, slow.
+- **malleable** — Able to be hammered into thin sheets; capable of being extended or shaped by beating with a hammer, or by the pressure of rollers.
+- **manifestly** — In a manifest manner; obviously.
+- **meretriciously** — In a meretricious manner.
+- **mete** — To dispense, measure in order to dispense, allot (especially punishment, reward etc.).
+- **mistake** — To understand wrongly, taking one thing or person for another.
+- **mulct** — A fine or penalty, especially a pecuniary one.
+- **munificent** — Very liberal in giving or bestowing.
+- **nepotism** — The favoring of relatives or also personal friends because of their relationship rather than because of their abilities.
+- **obsequious** — Excessively eager and attentive to please or to obey instructions; fawning, subservient, servile.
+- **obsequiously** — In an obsequious manner.
+- **obsolete** — No longer in use or no longer useful; now disused or neglected (often in favour of something newer, better, or more fashionable); outmoded.
+- **omnibus** — A bus (vehicle for transporting large numbers of people along roads).
+- **overflow** — The spillage resultant from overflowing.
+- **pedantic** — Being overly concerned with formal rules and trivial points of learning, like a pedant.
+- **pernicious** — Causing much harm in a subtle way.
+- **pertinent** — A right that attaches to land, in Scots law.
+- **petulant** — Childishly irritable.
+- **placate** — To calm; to bring peace to; to influence someone who was furious to the point that they become content or at least no longer irate.
+- **possible** — Able but not certain to happen; neither inevitable nor impossible.
+- **postulate** — Something assumed without proof as being self-evident or generally accepted, especially when used as a basis for an argument. Sometimes distinguished from axioms as being relevant to a particular science or context, rather than universally true, and following from other axioms rather than being an absolute assumption.
+- **premonitory** — Serving as a warning or premonition.
+- **preposterously** — In a preposterous manner.
+- **profusely** — In great quantity or abundance; in a profuse manner.
+- **proletariat** — The lowest class of society; also, the lower classes of society generally; the masses.
+- **protocol** — The minutes, or official record, of a negotiation or transaction; especially a document drawn up officially which forms the legal basis for subsequent agreements based on it.
+- **prowess** — Skillfulness or extraordinary ability in a particular area of expertise; dexterity, mastery, or proficiency.
+- **pusillanimously** — In a pusillanimous manner
+- **queue** — A line of people, vehicles or other objects, usually one to be dealt with in sequence (i.e., the one at the front end is dealt with first, the one behind is dealt with next, and so on), and which newcomers join at the opposite end (the back).
+- **rational** — Capable of reasoning.
+- **recede** — To move back; to retreat; to withdraw.
+- **recumbent** — Lying down.
+- **recuse** — To reject or repudiate (an authority, a person, a court judgment, etc.).
+- **redundant** — Superfluous; exceeding what is necessary (and therefore no longer needed because other things fulfill its task or purpose).
+- **reign** — The exercise of sovereign power.
+- **reject** — To refuse to accept; to forswear.
+- **remedial** — curative; providing a remedy
+- **reticent** — Unwilling to communicate; keeping one's thoughts and opinions to oneself; reserved or restrained.
+- **secret** — A piece of knowledge that is hidden and intended to be kept hidden.
+- **sentimental** — Characterized by sentiment, sentimentality or excess emotion; appealing to the emotions (especially tender emotions) rather than reason, morality, aesthetic taste, etc.
+- **spectral** — Of, or pertaining to, spectres; ghostly.
+- **summarize** — To prepare a summary of (something).
+- **superficial** — Existing, occurring, or located on the surface.
+- **surreptitious** — Stealthy, furtive, well hidden, covert (especially movements).
+- **tenacity** — The quality or state of being tenacious, or persistence of purpose; tenaciousness.
+- **tenuous** — Thin in substance or consistency.
+- **unequivocally** — In a way that leaves no doubt; in an unequivocal or unambiguous manner, unquestionably.
+- **uninterrupted** — Continuing with no interruption.
+- **unruly** — Wild; uncontrolled.
+- **utterly** — Completely; entirely; to the fullest extent.
+- **versatile** — Capable of doing many things competently.
+- **victuals** — plural of victual
+- **wantonly** — In a wanton manner.
+
+**No dictionary definition found in source** (still real target vocabulary): daringly, egregiously, foolishly, mendacious

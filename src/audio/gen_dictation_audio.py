@@ -58,10 +58,10 @@ def load_entries(transcript_path):
         return json.load(f)
 
 
-def generate_line(entry, wpm, api_key, out_dir, tmp_dir):
+def generate_line(entry, wpm, api_key, out_dir, tmp_dir, continuous=False):
     speaker = entry["speaker"]
     voice_name = ttsgen.VOICES[speaker]
-    rate = gen.fixed_rate_for(speaker, wpm)
+    rate = gen.fixed_rate_for(speaker, wpm, continuous=continuous)
     fname = f"line{entry['line_num']:02d}_{speaker}_{wpm}wpm.mp3"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / fname
@@ -105,6 +105,17 @@ def main():
                               "--attorney-voice achird --witness-voice aoede, or "
                               "--attorney-voice achernar --witness-voice charon, are both valid, not just the "
                               "original achird/achernar pairing or a straight swap of it.")
+    parser.add_argument("--continuous", action="store_true",
+                         help="Use each voice's continuous-narration rate overrides (Literary/Jury Charge "
+                              "single-narrator content) instead of the QA-dialogue rate table, where a "
+                              "confirmed override exists -- see generator.py VOICE_PROFILES. Falls back to "
+                              "the QA table for any wpm with no override yet, never a guessed value.")
+    parser.add_argument("--audio-base", type=str, default=None,
+                         help="Override the output base directory (default: dictation_player/audio next to "
+                              "this script's own project root). Needed when generating audio for a dictation "
+                              "being built inside a git worktree (katavoz-app/worktrees/<branch>/audio) rather "
+                              "than the main dictation_player checkout, so a parallel contributor's audio "
+                              "lands in their own worktree instead of the shared main checkout.")
     args = parser.parse_args()
 
     gen.set_voice_pair(args.attorney_voice, args.witness_voice)
@@ -114,7 +125,8 @@ def main():
     wpms = gen.TARGET_WPMS if args.wpm == "all" else [int(x) for x in args.wpm.split(",")]
     entries = sorted(load_entries(args.transcript), key=lambda e: e["line_num"])
     api_key = ttsgen.get_api_key()
-    out_base = AUDIO_BASE / args.key
+    audio_base = Path(args.audio_base) if args.audio_base else AUDIO_BASE
+    out_base = audio_base / args.key
     tmp_dir = gen.TMP_DIR / f"_{args.key}_linegen"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -124,7 +136,7 @@ def main():
         print(f"[{wpm}wpm]")
         outliers = []
         for entry in entries:
-            path, err = generate_line(entry, wpm, api_key, out_dir, tmp_dir)
+            path, err = generate_line(entry, wpm, api_key, out_dir, tmp_dir, continuous=args.continuous)
             flag = "  <-- check" if err > 0.15 else ""
             if err > 0.15:
                 outliers.append((entry["line_num"], entry["speaker"], err))

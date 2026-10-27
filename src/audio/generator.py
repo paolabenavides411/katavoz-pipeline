@@ -275,6 +275,57 @@ VOICE_PROFILES = {
         "rate_floor": 0.75,
         "rate_by_wpm": {60: 0.75, 80: 0.75, 100: 0.75, 120: 0.75,
                         140: 1.000, 160: 1.000, 180: 1.000, 200: 1.053, 225: 1.150},
+        # Continuous-narration (Literary/Jury Charge) override table -- see
+        # rate_for_voice(..., continuous=True). REVERSED 2026-10-09: this was
+        # populated with {140: 0.75, 160: 0.80, 180: 0.85} based on a test
+        # that measured raw reading duration against a merged, 100+ word
+        # multi-sentence EXCERPT read as one continuous take. But production
+        # (generate_line in gen_dictation_audio.py) never does that -- it
+        # synthesizes every transcript "line" as its own separate, isolated
+        # TTS call regardless of dictation kind, and real coral_biologist
+        # lines are ~25-43 words, nowhere near the calibration excerpt's
+        # length. Isolation inflation (shorter isolated calls read slower
+        # per word) reasserts itself at that length scale, so the override
+        # rates were systematically too slow for the real per-line unit of
+        # synthesis -- confirmed by direct measurement against real lines:
+        # avg +4.0%/+7.1%/+10.0% too-slow bias at 140/160/180 respectively,
+        # worse than any other dictation's typical residual outliers, and
+        # user-confirmed by ear as sounding unnaturally slow/stretched.
+        # Tested the plain QA-table rate (1.000, i.e. no override) against
+        # real per-line content instead, routed through the real
+        # synthesize_paused chunking path (not a raw take) -- landed within
+        # 0-6% of target on every line tested except ones with heavy
+        # internal punctuation (colon/semicolon lines run their own
+        # content-driven slow regardless of rate, a separate known issue).
+        # UPDATED 2026-10-09 (same day, later): duration accuracy at rate=1.0
+        # was fine, but a new objective tool (check_narration_pacing.py)
+        # revealed a separate, real problem the duration check alone can't
+        # see -- at 140wpm specifically, the continuous baseline reads so far
+        # short of the (long) target duration that build_adaptive_chunks()
+        # needs many more pause points than the line's real punctuation
+        # supplies, forcing it to cut inside otherwise-clean clauses at an
+        # arbitrary word-count midpoint (confirmed: e.g. a forced cut
+        # landing between "eleven" and "years", or between "even" and "to",
+        # reproducible and NOT fixed by rewriting the sentence, since even
+        # already-short clean segments get force-split once enough of them
+        # are needed). Measured on literary_coral_biologist: at rate=1.000,
+        # 15 of 31 lines severely at risk (3+ forced cuts) at 140wpm.
+        # Root cause found by comparing against Charon, who was NEVER flat
+        # rate=1.0 across 140/160/180 -- his table already had a real
+        # gradient (0.906/1.000/1.046) tuned per speed, which is why he
+        # never needed a continuous override in the first place. Borrowed
+        # his exact 140wpm value (0.906, not re-derived from scratch) and
+        # verified it closes most of the gap for Achernar too: 15 severe
+        # lines down to 9, duration still accurate (within 0.6% of target
+        # on every line tested). 160/180 left unmodified -- 160's severity
+        # was already comparable between the two voices at rate=1.0 (2
+        # severe lines each), and 180 already sounds right per direct user
+        # confirmation, so there's no evidence either needs adjustment.
+        # Lesson for future voices: check a voice's QA table for a built-in
+        # per-speed gradient before assuming rate=1.0 (flat) is the safe
+        # default for continuous narration -- a flat table across 140-180
+        # is itself a risk factor for this specific forced-cut problem.
+        "continuous_rate_overrides": {140: 0.906},
     },
     "aoede": {
         "voice_id": "en-US-Chirp3-HD-Aoede",
@@ -315,7 +366,7 @@ VOICE_PROFILES = {
 # of 60/80/100/120 for both voices via multiple rounds of specific feedback).
 
 
-def rate_for_voice(voice_key: str, wpm: int) -> float:
+def rate_for_voice(voice_key: str, wpm: int, continuous: bool = False) -> float:
     """The ONE fixed speakingRate for this (voice, wpm) pair -- the
     voice-keyed replacement for fixed_rate_for's old role-keyed lookup,
     used for every voice in VOICE_PROFILES uniformly (Achird/Achernar
@@ -323,8 +374,20 @@ def rate_for_voice(voice_key: str, wpm: int) -> float:
     voice's own confirmed rate_by_wpm table rather than recomputing a
     formula live, so there's exactly one place (the table itself) that
     needs updating if a voice's calibration ever changes, and no risk of a
-    formula edit silently drifting an already-locked voice's values."""
-    return VOICE_PROFILES[voice_key]["rate_by_wpm"][wpm]
+    formula edit silently drifting an already-locked voice's values.
+
+    continuous=True (Literary/Jury Charge content, one voice reading long
+    multi-sentence passages) checks that voice's own continuous_rate_overrides
+    table first -- see the note on Achernar's entry above for why the QA
+    table doesn't carry over to narration. Falls back to the normal QA-table
+    value for any wpm with no override yet, rather than guessing one, since
+    an unverified continuous rate is worse than a verified QA-tuned one."""
+    profile = VOICE_PROFILES[voice_key]
+    if continuous:
+        override = profile.get("continuous_rate_overrides", {}).get(wpm)
+        if override is not None:
+            return override
+    return profile["rate_by_wpm"][wpm]
 
 
 # Which voice key plays which courtroom role for the CURRENT generation run
@@ -464,7 +527,7 @@ def spoken_word_count(text: str) -> int:
     return total
 
 
-def fixed_rate_for(speaker: str, wpm: int) -> float:
+def fixed_rate_for(speaker: str, wpm: int, continuous: bool = False) -> float:
     """ONE speakingRate for this (speaker, wpm) pair, used for EVERY line at
     that speed -- never searched or re-tuned per line. Per-line rate tuning
     (tts_generate.py's synthesize_rate_calibrated) is what was making
@@ -519,9 +582,14 @@ def fixed_rate_for(speaker: str, wpm: int) -> float:
     every voice's native pace is well under 250, so ratio>=1.0 always held
     for that range; made explicit here instead of falling through unused
     NATIVE_ENOUGH_WPM/floor branches that could never actually be reached
-    once wpm<=225 is handled above."""
+    once wpm<=225 is handled above.
+
+    continuous=True passes through to rate_for_voice for Literary/Jury
+    Charge content -- see that function and Achernar's continuous_rate_overrides
+    entry. Has no effect above 225wpm (no QA-vs-continuous distinction has
+    ever been tested or needed up there)."""
     if wpm <= 225:
-        return rate_for_voice(ACTIVE_VOICE_KEY[speaker], wpm)
+        return rate_for_voice(ACTIVE_VOICE_KEY[speaker], wpm, continuous=continuous)
     return wpm / NATIVE_WPM[speaker]
 
 
@@ -756,7 +824,8 @@ COMFORTABLE_GAP = 0.65  # target pause length when sizing chunks below --
 # inserted silence once chunk sizing is already decided.)
 
 
-def build_adaptive_chunks(words: list, estimated_padding: float, min_piece: int = 2) -> list:
+def build_adaptive_chunks(words: list, estimated_padding: float, min_piece: int = 2,
+                           comfortable_gap: float = None) -> list:
     """Size chunk grouping to roughly how much pause time is actually needed
     (estimated_padding, from a continuous baseline reading measured before
     this is called), instead of a fixed word-count cap regardless of how
@@ -770,15 +839,26 @@ def build_adaptive_chunks(words: list, estimated_padding: float, min_piece: int 
     Starts from real clause breaks only (commas/periods/etc -- those always
     stay, they're genuine pause points). If that alone would already give
     roughly enough break points for the padding budget (padding /
-    COMFORTABLE_GAP), stop there. Otherwise subdivide the LONGEST
+    comfortable_gap), stop there. Otherwise subdivide the LONGEST
     unpunctuated stretches first, roughly in half each time, until there
     are enough pieces -- never shrinking a piece below min_piece words, so
-    it still doesn't degenerate into per-word chunking."""
+    it still doesn't degenerate into per-word chunking.
+
+    `comfortable_gap` defaults to the module-level COMFORTABLE_GAP (Chirp3 HD's
+    tuned value) when not given -- existing callers are unaffected. A caller
+    whose floor rate sits proportionally much faster relative to its slowest
+    target speed than Chirp3 HD's does (confirmed 2026-10-27 for Kokoro: the
+    0.5 floor is ~90wpm against a 60wpm target, a much bigger gap than Chirp3
+    HD ever has) needs a larger value here -- fewer, longer pauses instead of
+    many short forced chunks, since the alternative is over-fragmenting real
+    content just to hit a pause-count math never calibrated for that big a
+    gap in the first place."""
+    gap = comfortable_gap if comfortable_gap is not None else COMFORTABLE_GAP
     natural_chunks, _ = split_into_natural_chunks(words, max_chunk_words=len(words) + 1)
     if estimated_padding <= 0:
         return natural_chunks
 
-    desired_pauses = max(1, round(estimated_padding / COMFORTABLE_GAP))
+    desired_pauses = max(1, round(estimated_padding / gap))
     if len(natural_chunks) - 1 >= desired_pauses:
         return natural_chunks
 

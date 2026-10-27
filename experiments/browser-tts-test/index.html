@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Browser TTS feasibility test (Kokoro, in-browser, no server)</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+  h1 { font-size: 1.3rem; }
+  textarea { width: 100%; height: 100px; font-size: 1rem; padding: 8px; box-sizing: border-box; }
+  select, button { font-size: 1rem; padding: 8px 14px; margin-top: 8px; }
+  #log { white-space: pre-wrap; background: #111; color: #0f0; padding: 14px; border-radius: 6px; margin-top: 16px; font-family: Menlo, monospace; font-size: 0.85rem; min-height: 200px; }
+  .warn { color: #ff0; }
+  .good { color: #4f4; }
+  .bad { color: #f44; }
+  #status { font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>KATAVOZ — in-browser TTS feasibility test</h1>
+<p>This is a standalone experiment, not part of the real app. It loads the open-source
+<a href="https://github.com/hexgrad/kokoro" target="_blank">Kokoro-82M</a> voice model directly in this
+browser tab (via <code>kokoro-js</code>) and measures how long real synthesis actually takes on THIS
+machine/browser — not a benchmark from someone else's computer.</p>
+
+<p>First load downloads the model (~86&nbsp;MB, cached by the browser after that). This can take a
+while on a slow connection — watch the log below.</p>
+
+<label>Text to speak:</label><br>
+<textarea id="text">She has spent the better part of eleven years diving the same stretch of reef off the coast, and the change is still hard for her to put into words.</textarea><br>
+
+<label>Voice:</label>
+<select id="voice">
+  <option value="af_heart">af_heart (US female)</option>
+  <option value="am_michael">am_michael (US male)</option>
+  <option value="bf_isabella">bf_isabella (British female)</option>
+  <option value="bm_george">bm_george (British male)</option>
+</select><br>
+
+<button id="loadBtn">1. Load model</button>
+<button id="genBtn" disabled>2. Generate &amp; play</button>
+
+<div id="status">Not loaded yet.</div>
+<div id="log"></div>
+
+<audio id="player" controls style="width:100%; margin-top:10px; display:none;"></audio>
+
+<script type="module">
+  const log = (msg, cls = '') => {
+    const el = document.getElementById('log');
+    const line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    el.appendChild(line);
+    el.scrollTop = el.scrollHeight;
+  };
+  const setStatus = (msg) => { document.getElementById('status').textContent = msg; };
+
+  let tts = null;
+
+  document.getElementById('loadBtn').addEventListener('click', async () => {
+    document.getElementById('loadBtn').disabled = true;
+    setStatus('Loading library...');
+    log('Importing kokoro-js from CDN...');
+    const t0 = performance.now();
+    try {
+      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');
+      log(`Library imported in ${((performance.now() - t0) / 1000).toFixed(2)}s`);
+
+      setStatus('Downloading/loading model (q8, ~86MB)... this can take a while on first load.');
+      const t1 = performance.now();
+      tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', {
+        dtype: 'q8',
+        progress_callback: (p) => {
+          if (p.status === 'progress' && p.file) {
+            const pct = p.total ? ((p.loaded / p.total) * 100).toFixed(0) : '?';
+            setStatus(`Downloading ${p.file}: ${pct}%`);
+          }
+        },
+      });
+      const loadTime = (performance.now() - t1) / 1000;
+      log(`Model loaded in ${loadTime.toFixed(2)}s`, 'good');
+      setStatus('Model loaded. Ready to generate.');
+      document.getElementById('genBtn').disabled = false;
+    } catch (err) {
+      log(`LOAD FAILED: ${err.message}`, 'bad');
+      console.error(err);
+      setStatus('Load failed — see log.');
+      document.getElementById('loadBtn').disabled = false;
+    }
+  });
+
+  document.getElementById('genBtn').addEventListener('click', async () => {
+    const text = document.getElementById('text').value.trim();
+    const voice = document.getElementById('voice').value;
+    if (!text || !tts) return;
+    document.getElementById('genBtn').disabled = true;
+    setStatus('Generating...');
+    log(`Generating ${text.split(/\s+/).length} words with voice "${voice}"...`);
+
+    const t0 = performance.now();
+    try {
+      const audio = await tts.generate(text, { voice });
+      const genTime = (performance.now() - t0) / 1000;
+
+      const wav = audio.toWav ? audio.toWav() : audio;
+      const blob = new Blob([wav], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const player = document.getElementById('player');
+      player.src = url;
+      player.style.display = 'block';
+
+      player.onloadedmetadata = () => {
+        const audioDur = player.duration;
+        const rtf = genTime / audioDur;
+        log(`Synthesis took ${genTime.toFixed(2)}s for ${audioDur.toFixed(2)}s of audio`, 'good');
+        const rtfClass = rtf < 0.9 ? 'good' : rtf < 1.3 ? 'warn' : 'bad';
+        log(`Real-time factor (RTF): ${rtf.toFixed(2)}  ${rtf < 1 ? '(faster than real-time — good)' : '(SLOWER than real-time — would stall during playback)'}`, rtfClass);
+        setStatus('Done — see numbers above. Playing now.');
+        player.play();
+        document.getElementById('genBtn').disabled = false;
+      };
+    } catch (err) {
+      log(`GENERATE FAILED: ${err.message}`, 'bad');
+      console.error(err);
+      setStatus('Generation failed — see log.');
+      document.getElementById('genBtn').disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

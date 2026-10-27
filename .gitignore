@@ -1,6 +1,9 @@
 # dictation_player/ has its own separate git repo (github.com/paolabenavides411/KATAVOZ) -- excluded here to avoid a nested-repo conflict
 dictation_player/
 
+# worktrees/ holds git worktrees checked out from the dictation_player repo above -- same reason, excluded here
+worktrees/
+
 # secrets -- never commit
 tts_project/.env.local
 **/.env.local
@@ -8,6 +11,7 @@ tts_project/.env.local
 # regenerable scratch/working output, not final content
 **/__pycache__/
 *.pyc
+node_modules/
 src/audio/_tmp_assemble*/
 src/audio/output/
 tts_project/output/

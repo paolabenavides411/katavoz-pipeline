@@ -1,0 +1,608 @@
+{
+  "0": [
+    {
+      "tokenIndex": 14,
+      "explain": "\"On the top floor...of town\" is a long prepositional phrase opening the sentence, so it takes a comma.",
+      "rule": "SEPARATING COMMA.49",
+      "page": 211
+    },
+    {
+      "tokenIndex": 26,
+      "explain": "First item of a three-item series (\"by hand, by eye, and ... by feel\") -- each item is set off by a comma, including before the final \"and.\"",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 29,
+      "explain": "Second item of the same series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 32,
+      "explain": "Comma before the final \"and\" in the series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 38,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "1": [
+    {
+      "tokenIndex": 12,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "2": [
+    {
+      "tokenIndex": 3,
+      "explain": "Numbers 21 to 99 written in words are hyphenated.",
+      "rule": "HYPHEN.46",
+      "page": 287
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "A comma precedes \"and\" because there's an independent subject and verb (\"he has kept\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 24,
+      "explain": "\"North-facing\" is a two-word unit modifying \"window\" directly in front of it, so it's hyphenated.",
+      "rule": "HYPHEN.25",
+      "page": 279
+    },
+    {
+      "tokenIndex": 27,
+      "explain": "\"Where the light stays even and gray\" comes right after the word it modifies (\"window\") but isn't necessary to identify which window -- there's only the one -- so it takes a comma.",
+      "rule": "DEPENDENT CLAUSE.6",
+      "page": 40
+    },
+    {
+      "tokenIndex": 39,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "3": [
+    {
+      "tokenIndex": 5,
+      "explain": "A comma separates coordinate adjectives (\"cluttered,\" \"dusty\") stacked in front of the same noun.",
+      "rule": "SEPARATING COMMA.12",
+      "page": 182
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "4": [
+    {
+      "tokenIndex": 11,
+      "explain": "A colon follows a complete sentence when there's an indication that more is coming -- here, the list of what fills the room.",
+      "rule": "COLON.3",
+      "page": 130
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "First item of a three-item series (tools / loupe / silence) -- each item is set off by a comma, including before the final \"and.\"",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 25,
+      "explain": "Second item of the same series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 29,
+      "explain": "\"Near-total\" is a two-word unit modifying \"silence\" directly in front of it, so it's hyphenated.",
+      "rule": "HYPHEN.25",
+      "page": 279
+    },
+    {
+      "tokenIndex": 32,
+      "explain": "\"Broken only by the overlapping tick...\" is a nonessential participle following the noun it modifies (\"silence\").",
+      "rule": "SEPARATING COMMA.28",
+      "page": 195
+    },
+    {
+      "tokenIndex": 48,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "5": [
+    {
+      "tokenIndex": 13,
+      "explain": "\"Wrapped in newspaper...\" is a nonessential participle following the noun it modifies (\"boxes\").",
+      "rule": "SEPARATING COMMA.28",
+      "page": 195
+    },
+    {
+      "tokenIndex": 25,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "6": [
+    {
+      "tokenIndex": 2,
+      "explain": "Opens the pair of commas around the nonessential appositive \"a woman from two counties over,\" renaming \"owner\" in the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.10",
+      "page": 223
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.10",
+      "page": 223
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A comma precedes \"and\" because there's an independent subject and verb (\"she wanted\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 34,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "7": [
+    {
+      "tokenIndex": 6,
+      "explain": "\"Turning it in the gray light\" is a nonessential participle, removed down the line from the subject it modifies (\"Warren\").",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "\"Studying the gear train...\" is a second nonessential participle in the same position.",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 31,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "8": [
+    {
+      "tokenIndex": 4,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "9": [
+    {
+      "tokenIndex": 8,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "10": [
+    {
+      "tokenIndex": 5,
+      "explain": "\"Somewhere deep inside the mechanism\" is a long opening phrase, so it takes a comma.",
+      "rule": "SEPARATING COMMA.49",
+      "page": 211
+    },
+    {
+      "tokenIndex": 20,
+      "explain": "Opens the pair of commas around the parenthetical \"probably decades ago\" dropped into the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 24,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 38,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "11": [
+    {
+      "tokenIndex": 6,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "12": [
+    {
+      "tokenIndex": 1,
+      "explain": "Opens the pair of commas around \"he says,\" a subject and verb used parenthetically in the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.18",
+      "page": 227
+    },
+    {
+      "tokenIndex": 4,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.18",
+      "page": 227
+    },
+    {
+      "tokenIndex": 27,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "13": [
+    {
+      "tokenIndex": 11,
+      "explain": "Two closely related independent clauses with no conjunction between them take a semicolon.",
+      "rule": "SEMICOLON.3",
+      "page": 157
+    },
+    {
+      "tokenIndex": 16,
+      "explain": "A comma separates coordinate adjectives (\"small,\" \"continuous\") stacked in front of the same noun.",
+      "rule": "SEPARATING COMMA.12",
+      "page": 182
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A comma precedes \"and\" because there's an independent subject and verb (\"Warren takes\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 39,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "14": [
+    {
+      "tokenIndex": 4,
+      "explain": "\"Testing the escapement again and again\" is a nonessential participle, removed down the line from the subject it modifies (\"he\").",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 11,
+      "explain": "\"Adjusting by fractions...\" is a second nonessential participle in the same position.",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 35,
+      "explain": "A comma separates coordinate adjectives (\"even,\" \"unhurried\") stacked in front of the same noun.",
+      "rule": "SEPARATING COMMA.12",
+      "page": 182
+    },
+    {
+      "tokenIndex": 38,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "15": [
+    {
+      "tokenIndex": 4,
+      "explain": "Opens the pair of commas around the adverb clause \"once they get past the quiet,\" dropped into the middle of the sentence it modifies.",
+      "rule": "DEPENDENT CLAUSE.14",
+      "page": 46
+    },
+    {
+      "tokenIndex": 11,
+      "explain": "Closes that same pair.",
+      "rule": "DEPENDENT CLAUSE.14",
+      "page": 46
+    },
+    {
+      "tokenIndex": 28,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "16": [
+    {
+      "tokenIndex": 12,
+      "explain": "A comma precedes \"but\" because there's an independent subject and verb (\"there is\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 30,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "17": [
+    {
+      "tokenIndex": 5,
+      "explain": "\"Somewhere closer to muscle and memory\" is a nonessential appositive-style restatement of \"somewhere else.\"",
+      "rule": "SEPARATING COMMA.26",
+      "page": 193
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "18": [
+    {
+      "tokenIndex": 17,
+      "explain": "\"Standing at an elbow for years...\" is a nonessential participle, removed down the line from the subject it modifies (\"he\").",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 32,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "19": [
+    {
+      "tokenIndex": 2,
+      "explain": "Opens the pair of commas around the parenthetical \"by his own description\" dropped into the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 14,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "20": [
+    {
+      "tokenIndex": 9,
+      "explain": "A comma precedes \"and\" because there's an independent subject and verb (\"Warren is\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 16,
+      "explain": "\"Though he is careful not to overstate his own importance\" is a concessive adverb clause at the end that isn't directly related to the preceding content, so a comma sets it off.",
+      "rule": "DEPENDENT CLAUSE.12",
+      "page": 45
+    },
+    {
+      "tokenIndex": 27,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "21": [
+    {
+      "tokenIndex": 8,
+      "explain": "\"Single-handedly\" is hyphenated in its standard dictionary form.",
+      "rule": "HYPHEN.12",
+      "page": 272
+    },
+    {
+      "tokenIndex": 10,
+      "explain": "\"He says\" is a parenthetical tacked onto the end of the sentence.",
+      "rule": "SEPARATING COMMA.34",
+      "page": 200
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "Two closely related independent clauses with no conjunction between them take a semicolon.",
+      "rule": "SEMICOLON.3",
+      "page": 157
+    },
+    {
+      "tokenIndex": 29,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "22": [
+    {
+      "tokenIndex": 9,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "23": [
+    {
+      "tokenIndex": 12,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "24": [
+    {
+      "tokenIndex": 2,
+      "explain": "Opens the pair of commas around the nonessential appositive \"a woman in her thirties named Adaline,\" renaming \"the other\" in the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.10",
+      "page": 223
+    },
+    {
+      "tokenIndex": 10,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.10",
+      "page": 223
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "A comma precedes \"and\" because there's an independent subject and verb (\"Warren speaks\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 46,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "25": [
+    {
+      "tokenIndex": 12,
+      "explain": "\"Its case cleaned\" is a nominative absolute -- a noun plus participle construction with no \"with\" -- so a comma sets it off.",
+      "rule": "SEPARATING COMMA.33",
+      "page": 198
+    },
+    {
+      "tokenIndex": 16,
+      "explain": "\"Its hands reset\" is a second nominative absolute in the same position.",
+      "rule": "SEPARATING COMMA.33",
+      "page": 198
+    },
+    {
+      "tokenIndex": 20,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "26": [
+    {
+      "tokenIndex": 3,
+      "explain": "First verb of a three-item series (\"winds / sets / waits\") sharing the same subject -- each item is set off by a comma, including before the final \"and.\"",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "Comma before the final \"and\" in the series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 12,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "27": [
+    {
+      "tokenIndex": 5,
+      "explain": "\"For the first several minutes\" is a long opening phrase, so it takes a comma.",
+      "rule": "SEPARATING COMMA.49",
+      "page": 211
+    },
+    {
+      "tokenIndex": 11,
+      "explain": "\"Simply listening\" is a nonessential participle following the clause it modifies.",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 14,
+      "explain": "\"His head tilted very slightly to one side\" is a nominative absolute -- a noun plus participle construction with no \"with.\"",
+      "rule": "SEPARATING COMMA.33",
+      "page": 198
+    },
+    {
+      "tokenIndex": 23,
+      "explain": "\"The way a doctor might listen for an irregular heartbeat\" is a nonessential appositive-style restatement of the manner just described.",
+      "rule": "SEPARATING COMMA.26",
+      "page": 193
+    },
+    {
+      "tokenIndex": 34,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "28": [
+    {
+      "tokenIndex": 1,
+      "explain": "\"Satisfied\" is a verbal (reduced participle) opening the sentence, so it takes a comma.",
+      "rule": "SEPARATING COMMA.47",
+      "page": 210
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "A comma separates coordinate adjectives (\"short,\" \"handwritten\") stacked in front of the same noun.",
+      "rule": "SEPARATING COMMA.12",
+      "page": 182
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "\"Describing what he found and what he did...\" is a nonessential participle, removed down the line from the subject it modifies (\"he\").",
+      "rule": "SEPARATING COMMA.29",
+      "page": 195
+    },
+    {
+      "tokenIndex": 46,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "29": [
+    {
+      "tokenIndex": 8,
+      "explain": "First verb of a three-item series (\"sets / turns / reaches\") sharing the same subject -- each item is set off by a comma, including before the final \"and.\"",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 14,
+      "explain": "Comma before the final \"and\" in the series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 17,
+      "explain": "Opens the pair of commas around the parenthetical \"without needing to look\" dropped into the middle of the sentence.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "Closes that same pair.",
+      "rule": "SETTING-OFF COMMA.17",
+      "page": 227
+    },
+    {
+      "tokenIndex": 29,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ]
+}

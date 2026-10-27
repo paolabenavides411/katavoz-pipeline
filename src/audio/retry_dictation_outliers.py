@@ -35,14 +35,21 @@ parser.add_argument("--attorney-voice", type=str, default="achird", choices=sort
                           "so re-rolled attempts use the same voice/rate pairing as the originals.")
 parser.add_argument("--witness-voice", type=str, default="achernar", choices=sorted(gen.VOICE_PROFILES),
                      help="Must match whatever --witness-voice generated the existing files being retried.")
+parser.add_argument("--continuous", action="store_true",
+                     help="Must match whatever --continuous setting generated the existing files being "
+                          "retried -- re-rolling at a different rate than the original defeats the point.")
 parser.add_argument("wpms", nargs="*", type=int, help="Speeds to check (default: all TARGET_WPMS)")
+parser.add_argument("--audio-base", type=str, default=None,
+                     help="Override the output base directory (default: dictation_player/audio). Must match "
+                          "whatever --audio-base gen_dictation_audio.py used for the files being retried -- "
+                          "e.g. a git worktree's own audio/ directory.")
 args = parser.parse_args()
 
 gen.set_voice_pair(args.attorney_voice, args.witness_voice)
 
 entries = sorted(json.load(open(args.transcript)), key=lambda e: e["line_num"])
 api_key = ttsgen.get_api_key()
-out_base = AUDIO_BASE / args.key
+out_base = (Path(args.audio_base) if args.audio_base else AUDIO_BASE) / args.key
 tmp_dir = gen.TMP_DIR / f"_retry_{args.key}_outliers"
 tmp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -69,7 +76,7 @@ for wpm in wpms:
         best_bytes = existing_path.read_bytes()
         speaker = entry["speaker"]
         voice_name = ttsgen.VOICES[speaker]
-        rate = gen.fixed_rate_for(speaker, wpm)
+        rate = gen.fixed_rate_for(speaker, wpm, continuous=args.continuous)
         for i in range(EXTRA_ATTEMPTS):
             if rate > 1.0:
                 audio_bytes = gen.synthesize_at_fixed_rate(entry, rate, voice_name, api_key, tmp_dir)
