@@ -4,6 +4,10 @@ dictation_player/
 # worktrees/ holds git worktrees checked out from the dictation_player repo above -- same reason, excluded here
 worktrees/
 
+# pipeline-worktrees/ holds git worktrees checked out from THIS repo (katavoz-pipeline) itself --
+# same nested-repo reason, excluded here too (learned the hard way, 2026-10-28)
+pipeline-worktrees/
+
 # secrets -- never commit
 tts_project/.env.local
 **/.env.local

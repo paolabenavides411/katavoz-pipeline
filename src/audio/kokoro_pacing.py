@@ -258,21 +258,37 @@ def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
     return np.array(rms), np.array(times), sr, n / sr
 
 
-def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float = 2.6,
+def _detect_soft_points(wav_path: Path, hard_gaps: list, text: str, target_spacing: float = 2.6,
                          edge_margin: float = 0.35, start_margin: float = 0.5,
-                         min_window: float = 2.2) -> list:
+                         min_window: float = 2.2, boundary_margin_frac: float = 0.25) -> list:
     """Finds extra "soft" insertion points inside the long stretches BETWEEN hard gaps, for
     voices (see SOFT_POINT_VOICES) whose real comma/period pauses are too few to absorb the
-    padding a slow wpm target needs without each one dragging. Each window between two hard
-    gaps (or clip start/the first hard gap, or the last hard gap/clip end) that's at least
-    `min_window` long gets subdivided into ~`target_spacing`-second chunks, and the single
-    quietest instant (by RMS, not full silence) in each chunk becomes a soft point -- this is
-    genuinely the point where the voice is naturally quietest, not an arbitrary word-count
-    split, so it's the least-bad place to insert a small amount of extra silence.
+    padding a slow wpm target needs without each one dragging.
+
+    REAL BUG FOUND AND FIXED 2026-10-28: the original version scanned each whole sub-window
+    for the single globally quietest RMS instant, with no notion of where word BOUNDARIES
+    actually are. Confirmed by ear on literary_snowy_owl_photographer line1: this reliably
+    finds the stop-consonant closure INSIDE a word (its most literal silence) rather than a
+    gap BETWEEN words, since a plosive/affricate closure (the "t" in "re-turn-ed", the "ch" in
+    "Churchill") is often quieter than any real inter-word gap in a clean continuous reading --
+    audibly splitting the word in two once that point got stretched. Same underlying class of
+    problem as the earlier "picture" hard-gap false-positive (see GAP_THRESHOLD's comment),
+    just for soft points instead of silencedetect.
+
+    Fix: use the known word count and the clip's own total duration to estimate roughly where
+    each INTER-word boundary falls (assuming roughly uniform pacing -- an approximation, but
+    one that keeps the search away from word interiors), then only look for the locally
+    quietest RMS instant within a small window (`boundary_margin_frac` of one estimated
+    word-duration) around each candidate boundary inside the sub-window, never across the
+    whole sub-window. This can't perfectly rule out a false positive (timing estimates drift
+    for real speech), but it structurally can't land deep inside a single word's interior the
+    way the old whole-window scan could.
 
     `start_margin` keeps the very first ~0.5s of the clip off-limits (can still carry leftover
     pre-roll residue from the lead-in cut, not a real word-boundary signal)."""
     rms, times, sr, dur = _rms_envelope(wav_path)
+    n_words = len(text.split())
+    words_per_sec = n_words / dur if dur > 0 else 0
 
     edges = [0.0]
     for s, e in hard_gaps:
@@ -282,6 +298,9 @@ def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float =
     windows = [(edges[i], edges[i + 1]) for i in range(0, len(edges) - 1, 2)]
 
     soft_points = []
+    if words_per_sec <= 0:
+        return soft_points
+    margin = boundary_margin_frac / words_per_sec
     for a, b in windows:
         if b - a < min_window:
             continue
@@ -292,12 +311,23 @@ def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float =
         sub_edges = np.linspace(lo, hi, n_sub + 1)
         for i in range(n_sub):
             slo, shi = sub_edges[i], sub_edges[i + 1]
-            mask = (times >= slo) & (times <= shi)
-            if not mask.any():
+            k_lo = max(1, int(slo * words_per_sec))
+            k_hi = int(shi * words_per_sec) + 1
+            candidates = []
+            for k in range(k_lo, k_hi):
+                t_est = k / words_per_sec
+                if not (slo <= t_est <= shi):
+                    continue
+                mask = (times >= t_est - margin) & (times <= t_est + margin)
+                if not mask.any():
+                    continue
+                idx = np.where(mask)[0]
+                best_local = idx[np.argmin(rms[idx])]
+                candidates.append((float(rms[best_local]), float(times[best_local])))
+            if not candidates:
                 continue
-            idx = np.where(mask)[0]
-            best = idx[np.argmin(rms[idx])]
-            soft_points.append(float(times[best]))
+            candidates.sort(key=lambda x: x[0])
+            soft_points.append(candidates[0][1])
     return soft_points
 
 
@@ -421,7 +451,7 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
 
     stretched_path = tmp_dir / "stretched.wav"
     if voice in SOFT_POINT_VOICES:
-        soft_points = _detect_soft_points(baseline_path, gaps)
+        soft_points = _detect_soft_points(baseline_path, gaps, text)
         print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} soft points, "
               f"{padding_needed:.2f}s to distribute (weighted)")
         _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path)
