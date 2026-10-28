@@ -295,9 +295,11 @@ def _detect_internal_gaps(wav_path: Path, threshold: float = 0.15) -> list:
 
 
 def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
-    """Short-time RMS energy envelope of a mono 16-bit WAV, used by _detect_soft_points to
-    find the quietest moment inside a long unpunctuated stretch (not full silence -- just
-    locally quiet relative to its neighbors)."""
+    """Short-time RMS energy envelope of a mono 16-bit WAV. Was previously used by
+    _detect_soft_points to pick the globally quietest RMS instant in a window -- kept for any
+    future diagnostic use, but _detect_soft_points no longer calls this (see its own docstring
+    for why: picking "the quietest sample" with no silence-floor check will always find SOME
+    minimum, even one that sits inside a continuously-voiced word)."""
     with wave.open(str(wav_path), "rb") as w:
         sr = w.getframerate()
         n = w.getnframes()
@@ -312,6 +314,29 @@ def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
     return np.array(rms), np.array(times), sr, n / sr
 
 
+def _detect_micro_gaps(wav_path: Path, threshold: float = 0.02) -> list:
+    """Same silencedetect technique as _detect_internal_gaps, but at a much shorter minimum
+    duration (0.02s, the same value already proven safe at the lead-in cut) -- this catches
+    genuine tiny word-boundary breaks that are real (if brief) dips below the noise floor, as
+    opposed to _detect_soft_points' old approach of picking whatever sample is locally
+    quietest in a window regardless of whether it's an actual near-silence. A real gap
+    requires the signal to actually cross below -30dB for at least 0.02s; a word like
+    "healthy" that stays voiced throughout produces no such gap, so this correctly returns
+    nothing for it -- the bug (see _detect_soft_points) was precisely that the old RMS-argmin
+    approach had no such floor and would always find *some* minimum, word-interior or not."""
+    result = subprocess.run(
+        [ttsgen.FFMPEG_BIN, "-i", str(wav_path), "-af", f"silencedetect=noise=-30dB:d={threshold}", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    starts, ends = [], []
+    for line in result.stderr.splitlines():
+        if "silence_start:" in line:
+            starts.append(float(line.split("silence_start:")[1].strip()))
+        elif "silence_end:" in line:
+            ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
+    return [(s, e) for s, e in zip(starts, ends) if s > 0.05]
+
+
 def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float = 2.6,
                          edge_margin: float = 0.35, start_margin: float = 0.5,
                          min_window: float = 2.2) -> list:
@@ -319,14 +344,30 @@ def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float =
     voices (see SOFT_POINT_VOICES) whose real comma/period pauses are too few to absorb the
     padding a slow wpm target needs without each one dragging. Each window between two hard
     gaps (or clip start/the first hard gap, or the last hard gap/clip end) that's at least
-    `min_window` long gets subdivided into ~`target_spacing`-second chunks, and the single
-    quietest instant (by RMS, not full silence) in each chunk becomes a soft point -- this is
-    genuinely the point where the voice is naturally quietest, not an arbitrary word-count
-    split, so it's the least-bad place to insert a small amount of extra silence.
+    `min_window` long gets subdivided into ~`target_spacing`-second chunks; a soft point is
+    placed at the midpoint of a genuine MICRO-GAP (see _detect_micro_gaps) found inside that
+    chunk, and a chunk with no real micro-gap gets no soft point at all rather than a forced,
+    possibly-wrong one.
+
+    CONFIRMED BUG, 2026-10-28 (af_nova, caught by the user by ear): the original version of
+    this function picked the single globally-quietest RMS *sample* in each chunk via
+    _rms_envelope/argmin, with no check that the sample was anywhere near real silence. That
+    always finds SOME minimum, including one that happens to sit inside a continuously-voiced
+    word -- it landed inside "healthy" and audibly split it ("heath... thy"). This is the
+    SAME category of bug already found for am_fenrir on "picture" (see _detect_internal_gaps'
+    docstring), just one level up: there, a too-loose GAP_THRESHOLD let a plosive closure be
+    mistaken for a real pause; here, the soft-point search had no silence-floor check at all.
+    The fix: only place a soft point where ffmpeg's own silencedetect confirms the signal
+    actually drops below -30dB for a real (if brief) duration -- never from raw RMS comparison
+    alone. This changes the soft-point COUNT per voice/passage (expect fewer than before, since
+    not every chunk has a genuine micro-gap) -- that's fine, _stretch_gaps_weighted's total-
+    weight math adapts automatically; never re-add a fallback that forces a point into a chunk
+    with no real micro-gap just to hit a target count.
 
     `start_margin` keeps the very first ~0.5s of the clip off-limits (can still carry leftover
     pre-roll residue from the lead-in cut, not a real word-boundary signal)."""
-    rms, times, sr, dur = _rms_envelope(wav_path)
+    micro_gaps = _detect_micro_gaps(wav_path)
+    dur = ttsgen.get_duration_seconds(wav_path)
 
     edges = [0.0]
     for s, e in hard_gaps:
@@ -346,12 +387,11 @@ def _detect_soft_points(wav_path: Path, hard_gaps: list, target_spacing: float =
         sub_edges = np.linspace(lo, hi, n_sub + 1)
         for i in range(n_sub):
             slo, shi = sub_edges[i], sub_edges[i + 1]
-            mask = (times >= slo) & (times <= shi)
-            if not mask.any():
-                continue
-            idx = np.where(mask)[0]
-            best = idx[np.argmin(rms[idx])]
-            soft_points.append(float(times[best]))
+            candidates = [(s, e) for s, e in micro_gaps if s < shi and e > slo]
+            if not candidates:
+                continue  # no genuine micro-gap in this chunk -- skip rather than force one
+            s, e = max(candidates, key=lambda g: g[1] - g[0])  # longest real gap in this chunk
+            soft_points.append((s + e) / 2)
     return soft_points
 
 
