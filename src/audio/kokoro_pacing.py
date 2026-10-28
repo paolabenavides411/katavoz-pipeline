@@ -91,8 +91,22 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_sky": 0.28}
 # af_sky checked and does NOT need this (2026-10-27): 10 real gaps on its own (correctly
 # trimmed, see LEAD_IN_BASE_DURATION) floor-rate baseline -- same ballpark as af_heart's 14,
 # nowhere near fenrir's sparse 6 -- absorb 60wpm's ~21.56s of padding at a comfortable
-# ~2.16s/gap average -- no soft points added.
+# ~2.16s/gap average -- no soft points added. (It DOES need a different fix for a related but
+# separate problem -- see PROPORTIONAL_PADDING_VOICES below.)
 SOFT_POINT_VOICES = {"am_fenrir"}
+
+# Voices where the padding should be distributed proportional to each gap's own natural
+# length, not split equally across gaps (the default _stretch_gaps behavior, which af_heart
+# uses and was confirmed clean by ear). Found needed for af_sky, 2026-10-28: real user by-ear
+# feedback on the 60/80wpm padded output ("pauses less pronounced in some areas") traced to
+# equal-split padding adding the SAME flat amount to every real pause regardless of its
+# original size -- a naturally brief 0.33s comma pause and a naturally long 1.28s period pause
+# both got the same +2.16s at 60wpm, so the comma ballooned to ~7.5x its original length while
+# the period only grew ~2.7x, flattening the real comma/period pause hierarchy. See
+# _stretch_gaps_proportional, which scales every gap by the same multiplicative factor
+# instead. Only af_sky confirmed to need this so far -- don't assume it transfers to a future
+# voice without the same by-ear check.
+PROPORTIONAL_PADDING_VOICES = {"af_sky"}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
 # badly mangled rather than just accented wrong. Confirmed 2026-10-27: "Castillo" phonemized
@@ -426,6 +440,51 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
     ttsgen.concat_wav(sequence, out_path)
 
 
+def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float, out_path: Path, tmp_dir: Path):
+    """Same mechanism as _stretch_gaps (insert extra silence at each real gap's midpoint,
+    touching nothing else), but distributes the padding proportional to each gap's OWN
+    natural length instead of splitting it equally.
+
+    Found needed for af_sky, 2026-10-28, from real user by-ear feedback ("pauses less
+    pronounced in some areas") on 60/80wpm: equal-addition padding (_stretch_gaps) adds the
+    SAME flat amount to every gap regardless of its original size -- on af_sky's own 60wpm
+    case this meant a naturally short 0.33s comma pause and a naturally long 1.28s period
+    pause both got the same +2.16s added, making the comma balloon to ~7.5x its original
+    length while the period only grew ~2.7x -- flattening the natural comma/period pause
+    hierarchy the real recording already had. This function instead scales every gap by the
+    SAME multiplicative factor (new_length = old_length * (1 + padding/total_natural_gap_time)),
+    so a gap that was naturally twice as long as another stays twice as long after padding --
+    preserving relative pause weight instead of homogenizing it.
+
+    af_heart's existing equal-split path (_stretch_gaps) is untouched by this -- this is an
+    additional, opt-in method (see PROPORTIONAL_PADDING_VOICES), not a replacement."""
+    total_natural = sum(e - s for s, e in gaps)
+    factor = 1.0 + (padding_needed / total_natural) if total_natural > 0 else 1.0
+    extras = [max(0.0, (e - s) * (factor - 1.0)) for s, e in gaps]
+
+    midpoints = [(s + e) / 2 for s, e in gaps]
+    segments, prev = [], 0.0
+    for i, mid in enumerate(midpoints):
+        seg_path = tmp_dir / f"propseg_{i}.wav"
+        subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(wav_path), "-ss", str(prev), "-to", str(mid), str(seg_path)],
+                        capture_output=True, text=True)
+        segments.append(seg_path)
+        prev = mid
+    last_path = tmp_dir / f"propseg_{len(midpoints)}.wav"
+    subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(wav_path), "-ss", str(prev), str(last_path)],
+                    capture_output=True, text=True)
+    segments.append(last_path)
+
+    sequence = []
+    for i, seg in enumerate(segments):
+        sequence.append(seg)
+        if i < len(extras):
+            extra_wav = tmp_dir / f"propextra_{i}.wav"
+            ttsgen.generate_silence_wav(extras[i], extra_wav)
+            sequence.append(extra_wav)
+    ttsgen.concat_wav(sequence, out_path)
+
+
 def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, padding_needed: float,
                             out_path: Path, hard_weight: float = 1.0, soft_weight: float = 0.35,
                             fade_ms: float = 15.0):
@@ -521,6 +580,10 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
         print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} soft points, "
               f"{padding_needed:.2f}s to distribute (weighted)")
         _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path)
+    elif voice in PROPORTIONAL_PADDING_VOICES:
+        print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
+              f"{padding_needed:.2f}s to distribute proportional to each gap's own length")
+        _stretch_gaps_proportional(baseline_path, gaps, padding_needed, stretched_path, tmp_dir)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
               f"{padding_needed:.2f}s to distribute among them")
