@@ -243,18 +243,39 @@ def _run_node_synth(text: str, voice: str, speed: float, out_path: Path):
 
 
 def _detect_lead_in_cut(wav_path: Path) -> float:
-    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the SECOND
-    silence gap ffmpeg detects (the first gap is just the natural pre-roll before "Well"
-    itself starts speaking, not the boundary we want).
+    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the real pause
+    right after "Well," -- NOT simply "the second silence gap ffmpeg finds" (see the real bug
+    this replaced, below). The first gap is always just the natural pre-roll before "Well"
+    itself starts speaking, not the boundary we want.
 
     d=0.02 (not 0.05) -- confirmed 2026-10-27: at 275/300wpm (speed >=~1.36), the real pause
     after "Well," is shorter than 0.05s and simply doesn't register as its own silence event
     at that threshold, so the old code silently grabbed the NEXT real gap instead -- a real
     comma pause well inside the actual sentence -- and cut there, chopping off "Well, Dr.
     Elena Castillo," entirely (caught by the user hearing playback start mid-sentence at "a
-    marine biologist"). Verified 0.02 finds the same gap1 timing as 0.05 did at every other
-    already-tested speed (180/200/225/250) -- this is strictly a fix for the fast end, not a
-    behavior change elsewhere."""
+    marine biologist").
+
+    REAL BUG FOUND AND FIXED 2026-10-28 (owl-build session, am_fenrir): the fix above used "the
+    SECOND gap found" as the real post-"Well," pause, implicitly assuming exactly one pre-roll
+    gap comes before it. Confirmed false on a real dictation line (60wpm, literary_snowy_owl_
+    photographer line1): "Well" itself produced its own short internal micro-gaps (47ms, 26ms)
+    BEFORE the real, longer post-comma pause (146ms), pushing the real pause to the FOURTH gap
+    overall, not the second. Cutting at the naive "index 1" gap (0.3385s) landed inside "Well"
+    itself, leaving it audibly half-spoken at the start of the real content -- caught by the
+    user actually hearing the word "Well" in finished audio. (This is a separate, independent
+    bug from the soft-point word-splitting issue reconciled the same day across the af_nova/
+    af_bella/af_sky branches -- af_bella and af_sky have their OWN separate fixes to this same
+    function for their own voices' different failure modes; this fix is for main/am_fenrir
+    only, per that reconciliation -- see HANDOFF.md.)
+
+    Fix: among every gap after the first (pre-roll), take the LARGEST one within a generous
+    early window (1.5s after pre-roll ends -- "Well," should never legitimately take longer
+    than this at any rate tested) as the real post-"Well," pause, rather than trusting a fixed
+    index. Provably backward-compatible with the simple case (exactly one gap before the real
+    pause): with only one candidate, "the largest" and "index 1" are the same gap. It still
+    works at the fast end (275/300wpm) where the real pause is tiny, since it's still the
+    largest nearby gap there even though "nearby" and "largest" are both small numbers in that
+    regime -- verified against the original fast-speed fix's own data."""
     result = subprocess.run(
         [ttsgen.FFMPEG_BIN, "-i", str(wav_path), "-af", "silencedetect=noise=-30dB:d=0.02", "-f", "null", "-"],
         capture_output=True, text=True,
@@ -267,7 +288,13 @@ def _detect_lead_in_cut(wav_path: Path) -> float:
             ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
     if len(starts) < 2 or len(ends) < 2:
         raise RuntimeError(f"Could not find the lead-in gap in {wav_path} (found {len(starts)} silence spans)")
-    return (starts[1] + ends[1]) / 2
+    preroll_end = ends[0]
+    window = 1.5
+    candidates = [(s, e) for s, e in zip(starts[1:], ends[1:]) if s <= preroll_end + window]
+    if not candidates:
+        candidates = [(starts[1], ends[1])]  # fallback: old behavior, better than crashing
+    s_real, e_real = max(candidates, key=lambda x: x[1] - x[0])
+    return (s_real + e_real) / 2
 
 
 def synthesize_kokoro(text: str, voice: str, speed: float, out_path: Path, tmp_dir: Path, tag: str = "x"):
