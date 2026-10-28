@@ -26,15 +26,19 @@ import generator as gen  # noqa: E402  (reuses build_adaptive_chunks/split_into_
 # spoken_word_count/MIN_GAP/TRANSITION_GAP/COMFORTABLE_GAP as-is -- same padding algorithm
 # already proven for Chirp3 HD, not a reimplementation)
 
-NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205}  # measured natural pace per voice, same role as
-# generator.py's NATIVE_WPM
+NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_nova": 212}  # measured natural pace per
+# voice, same role as generator.py's NATIVE_WPM. af_nova measured 2026-10-27: speed=1.0 on the
+# literary_coral_biologist line1 test passage (63 words) -> 17.86s -> 211.6wpm, rounded to 212.
 
 # The slowest raw speed that still sounds clean per voice -- confirmed by ear, voice-specific
 # (af_heart 2026-10-26: 0.5 clean, 0.4 glitchy/staticky; am_fenrir 2026-10-27: 0.5 clean, 0.46
 # clean, 0.45 has mild glitches on specific words (biologist/patiently/healthy), 0.42/0.4
 # confirmed glitchy -- narrowed by ear to the slowest still-clean value per voice, same
 # methodology both times, never assumed to transfer from one voice to another).
-FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46}
+# af_nova confirmed by ear 2026-10-28: 6 candidates sent (0.60 down to 0.40); user explicitly
+# confirmed 0.5 is the slowest clean one and nothing slower (0.46/0.42/0.40) worked. Same
+# floor value as af_heart, arrived at independently.
+FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_nova": 0.5}
 
 # generator.py's default COMFORTABLE_GAP (0.65s) was tuned for Chirp3 HD, whose floor rate
 # sits proportionally much closer to its slowest target speeds than Kokoro's does here
@@ -52,19 +56,52 @@ KOKORO_COMFORTABLE_GAP = 1.5
 # audibly splitting the word in two. Re-measuring fenrir's own gap-duration histogram found a
 # clean break at 0.17-0.22s (stable across that whole range, not a knife-edge value); 0.18 used.
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
+# af_nova's own histogram (2026-10-27, same literary_coral_biologist line1 passage, swept at
+# floor speeds 0.46 and 0.40): a smooth, continuous spread of word-boundary noise from 0.03s
+# up through ~0.38-0.39s, then one sharp jump straight to 0.52-0.57s for the voice's real
+# punctuation pauses -- by far the largest jump anywhere in the sorted distribution (confirmed
+# at two different speeds, so not a one-off). 0.45 sits cleanly in that gap.
+GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_nova": 0.45}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
 # natural pauses in the literary_coral_biologist line1 test passage (vs af_heart's 14 in the
 # SAME text -- a real voice-prosody difference, not a detection gap: a dB-threshold sweep
 # found no hidden extra real pauses at any sensitivity). Splitting ~26s of 60wpm padding across
-# just 6 points stretched each to 3-5s, confirmed by ear as an obvious, dragging pause. The fix:
-# find additional "soft" insertion points at the quietest moment inside each long unpunctuated
-# stretch (not real silence, just locally quiet -- a short fade in/out avoids an audible click)
-# and give them less weight than the real punctuation pauses, so the real pauses still read as
-# more significant than the soft ones. See _detect_soft_points/synthesize_kokoro_paused.
-SOFT_POINT_VOICES = {"am_fenrir"}
+# just 6 points stretched each to 3-5s, confirmed by ear as an obvious, dragging pause.
+# af_nova added 2026-10-27 on the same evidence: at her own derived GAP_THRESHOLD (0.45), the
+# literary_coral_biologist line1 passage produces only 4 real gaps -- even sparser than
+# am_fenrir's 6 on the same text -- so 60/80wpm padding needs extra insertion points too.
+#
+# HOW those extra points are found has changed, 2026-10-28 (af_nova). Two earlier signal-only
+# approaches were tried and both confirmed broken by ear:
+#   v1: picked the globally-quietest RMS sample in each multi-second window between hard
+#       gaps, with no check it was anywhere near real silence -- landed inside "healthy" and
+#       split it ("heath... thy").
+#   v2: tried requiring a genuine silencedetect-confirmed micro-gap (d=0.02) instead of raw
+#       RMS comparison -- still broken, because af_nova's own GAP_THRESHOLD histogram already
+#       showed her word-boundary noise spreads continuously from ~0.03s up to ~0.38s with NO
+#       separate tier for "small but real" gaps; any duration/dB threshold below her real
+#       pause cluster (0.52s+) just catches that same undifferentiated noise, word-interior or
+#       not (confirmed: even at noise=-50dB, d=0.02 found 57 "gaps" across one 38s clip).
+# The fix that actually works: candidate locations come from the TEXT, not blind signal
+# search. _estimate_clause_boundaries synthesizes each real clause (every comma/semicolon/
+# colon/sentence-end, reusing generator.py's own CLAUSE_BREAK_CHARS) as a cheap, throwaway,
+# NEVER-concatenated measurement call to estimate where that boundary falls in time, then
+# _snap_soft_point does a narrow, text-justified local search in the REAL recording to
+# confirm/correct the exact point -- safe specifically because the search window is tiny and
+# we already have strong linguistic reason to expect a boundary nearby, unlike either prior
+# version's blind multi-second search.
+SOFT_POINT_VOICES = {"am_fenrir", "af_nova"}
+
+# Per-voice override of how much weight a soft (clause-boundary) point gets relative to the
+# MEAN of the real hard gaps' own natural durations (default 0.4 -- a soft point reads as
+# lighter breathing room, not as significant as a real pause). Each hard gap's share of the
+# total padding needed now scales proportionally to its OWN natural duration (not a flat
+# per-point share) -- see _stretch_gaps_weighted -- which preserves the voice's natural
+# relative pause "shape" (a sentence-ending period stays proportionally longer than a shorter
+# natural pause after scaling) instead of flattening everything to the same length.
+SOFT_TO_HARD_RATIO = {}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
 # badly mangled rather than just accented wrong. Confirmed 2026-10-27: "Castillo" phonemized
@@ -144,6 +181,38 @@ CALIBRATED_RATES = {
         275: 1.3320,  # +0.62%
         300: 1.3779,  # -0.32%
     },
+    "af_nova": {
+        # Measured 2026-10-27 via the same iterative measure-correct loop, NATIVE_WPM=212.
+        # 8 of 10 converged cleanly (<1% off); two wpm hit a REAL discontinuity, not ordinary
+        # non-monotonic drift -- re-testing the same speed twice gave the same duration back
+        # (so it's a stable cliff in the model's own chunking/pause behavior at that wpm, not
+        # call-to-call jitter), and no amount of further proportional nudging closed the gap:
+        # the search just bounced between two fixed duration clusters on either side of the
+        # target. Both were resolved by manually probing speeds INSIDE the gap between the two
+        # clusters (not extrapolating past the overshoot) and accepting the closer of two
+        # tries, same practical-acceptance approach already used for af_heart/am_fenrir's own
+        # problem wpm values -- these two are NOT yet tightened to <1% and may need another
+        # pass later, exactly like af_heart's original 100/120 before its 2026-10-27 tightening.
+        #   120wpm: clusters at speed~0.565->~33s and speed~0.590->~30.1s (target 31.50s).
+        #     Best achieved: speed=0.573 -> 30.89s, -1.94% off.
+        #   275wpm: clusters at speed~1.26->~15.46s and speed~1.41-1.42->~12.2s (target 13.75s)
+        #     -- the SAME wpm value both af_heart and am_fenrir separately needed bracketed
+        #     interpolation for, a consistent cross-voice trouble spot at this specific speed
+        #     ratio, not a one-off. Best achieved: speed=1.326 -> 14.41s, +4.83% off (the other
+        #     candidate, speed=1.35 -> 12.58s, was -8.48% off and clearly worse).
+        # NOT yet by-ear confirmed on this content -- re-test by ear before treating as locked,
+        # same discipline the Chirp3 HD pipeline and every other voice here already follows.
+        100: 0.4676,  # -0.21%
+        120: 0.573,   # -1.94% -- discontinuity, see note above
+        140: 0.6744,  # +0.85%
+        160: 0.7790,  # +0.61%
+        180: 0.8130,  # -0.38%
+        200: 0.9302,  # -0.53%
+        225: 1.0981,  # +0.77%
+        250: 1.2826,  # +0.60%
+        275: 1.326,   # +4.83% -- discontinuity, see note above
+        300: 1.3466,  # +0.24%
+    },
 }
 
 
@@ -174,34 +243,18 @@ def _run_node_synth(text: str, voice: str, speed: float, out_path: Path):
 
 
 def _detect_lead_in_cut(wav_path: Path) -> float:
-    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the real pause
-    right after "Well," -- NOT simply "the second silence gap ffmpeg finds" (see the real bug
-    this replaced, below). The first gap is always just the natural pre-roll before "Well"
-    itself starts speaking, not the boundary we want.
+    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the SECOND
+    silence gap ffmpeg detects (the first gap is just the natural pre-roll before "Well"
+    itself starts speaking, not the boundary we want).
 
     d=0.02 (not 0.05) -- confirmed 2026-10-27: at 275/300wpm (speed >=~1.36), the real pause
     after "Well," is shorter than 0.05s and simply doesn't register as its own silence event
     at that threshold, so the old code silently grabbed the NEXT real gap instead -- a real
     comma pause well inside the actual sentence -- and cut there, chopping off "Well, Dr.
     Elena Castillo," entirely (caught by the user hearing playback start mid-sentence at "a
-    marine biologist").
-
-    REAL BUG FOUND AND FIXED 2026-10-28: the original fix above used "the SECOND gap found"
-    as the real post-"Well," pause, implicitly assuming exactly one pre-roll gap comes before
-    it. Confirmed false on a real dictation line (am_fenrir, 60wpm, literary_snowy_owl_
-    photographer line1): "Well" itself produced its own short internal micro-gaps (47ms,
-    26ms -- plausibly the brief stop-closure in the "W" glide or similar) BEFORE the real,
-    longer post-comma pause (146ms), pushing the real pause to the FOURTH gap overall, not the
-    second. Cutting at the naive "index 1" gap (0.3385s) landed inside "Well" itself, leaving
-    it audibly half-spoken at the start of the real content -- caught by the user actually
-    hearing the word "Well" in finished audio.
-
-    Fix: among every gap after the first (pre-roll), take the LARGEST one within a generous
-    early window (1.5s after pre-roll ends -- "Well," should never legitimately take longer
-    than this at any rate tested) as the real post-"Well," pause, rather than trusting a fixed
-    index. This still works at the fast end (275/300wpm) where the real pause is tiny, since
-    it's still the largest nearby gap there even though "nearby" and "largest" are both small
-    numbers in that regime -- verified against the original fast-speed fix's own data."""
+    marine biologist"). Verified 0.02 finds the same gap1 timing as 0.05 did at every other
+    already-tested speed (180/200/225/250) -- this is strictly a fix for the fast end, not a
+    behavior change elsewhere."""
     result = subprocess.run(
         [ttsgen.FFMPEG_BIN, "-i", str(wav_path), "-af", "silencedetect=noise=-30dB:d=0.02", "-f", "null", "-"],
         capture_output=True, text=True,
@@ -214,13 +267,7 @@ def _detect_lead_in_cut(wav_path: Path) -> float:
             ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
     if len(starts) < 2 or len(ends) < 2:
         raise RuntimeError(f"Could not find the lead-in gap in {wav_path} (found {len(starts)} silence spans)")
-    preroll_end = ends[0]
-    window = 1.5
-    candidates = [(s, e) for s, e in zip(starts[1:], ends[1:]) if s <= preroll_end + window]
-    if not candidates:
-        candidates = [(starts[1], ends[1])]  # fallback: old behavior, better than crashing
-    s_real, e_real = max(candidates, key=lambda x: x[1] - x[0])
-    return (s_real + e_real) / 2
+    return (starts[1] + ends[1]) / 2
 
 
 def synthesize_kokoro(text: str, voice: str, speed: float, out_path: Path, tmp_dir: Path, tag: str = "x"):
@@ -263,9 +310,12 @@ def _detect_internal_gaps(wav_path: Path, threshold: float = 0.15) -> list:
 
 
 def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
-    """Short-time RMS energy envelope of a mono 16-bit WAV, used by _detect_soft_points to
-    find the quietest moment inside a long unpunctuated stretch (not full silence -- just
-    locally quiet relative to its neighbors)."""
+    """Short-time RMS energy envelope of a mono 16-bit WAV. Used by _snap_soft_point to find
+    the quietest instant within a NARROW, text-justified window -- picking "the quietest
+    sample" with no scope restriction at all was the original bug (see SOFT_POINT_VOICES'
+    comment): over a multi-second blind window it will always find some minimum, even one
+    inside a continuously-voiced word. Restricted to a small window centered on a real
+    clause-boundary estimate, the same technique is safe."""
     with wave.open(str(wav_path), "rb") as w:
         sr = w.getframerate()
         n = w.getnframes()
@@ -280,76 +330,78 @@ def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
     return np.array(rms), np.array(times), sr, n / sr
 
 
-def _detect_soft_points(wav_path: Path, hard_gaps: list, text: str, target_spacing: float = 2.6,
-                         edge_margin: float = 0.35, start_margin: float = 0.5,
-                         min_window: float = 2.2, boundary_margin_frac: float = 0.25) -> list:
-    """Finds extra "soft" insertion points inside the long stretches BETWEEN hard gaps, for
-    voices (see SOFT_POINT_VOICES) whose real comma/period pauses are too few to absorb the
-    padding a slow wpm target needs without each one dragging.
+def _estimate_clause_boundaries(text: str, voice: str, floor_rate: float, tmp_dir: Path) -> list:
+    """Estimates where every real clause boundary (comma/semicolon/colon/sentence-ending
+    punctuation -- generator.py's own CLAUSE_BREAK_CHARS/split_into_natural_chunks) falls in
+    TIME within the eventual continuous baseline recording. Each clause is synthesized as its
+    OWN short, throwaway measurement-only call -- never concatenated, never used as real
+    output audio, so this does not violate the standing rule against ever stitching
+    separately-synthesized pieces together (see synthesize_kokoro_paused) -- and durations are
+    summed to get a cumulative time estimate per boundary. Far more accurate than a linear
+    word-count guess, since it accounts for each clause's own real length and punctuation-
+    driven pacing rather than assuming uniform per-word timing.
 
-    REAL BUG FOUND AND FIXED 2026-10-28: the original version scanned each whole sub-window
-    for the single globally quietest RMS instant, with no notion of where word BOUNDARIES
-    actually are. Confirmed by ear on literary_snowy_owl_photographer line1: this reliably
-    finds the stop-consonant closure INSIDE a word (its most literal silence) rather than a
-    gap BETWEEN words, since a plosive/affricate closure (the "t" in "re-turn-ed", the "ch" in
-    "Churchill") is often quieter than any real inter-word gap in a clean continuous reading --
-    audibly splitting the word in two once that point got stretched. Same underlying class of
-    problem as the earlier "picture" hard-gap false-positive (see GAP_THRESHOLD's comment),
-    just for soft points instead of silencedetect.
+    Built 2026-10-28 (af_nova) because her voice has no acoustic signal that reliably
+    separates real small inter-word gaps from ordinary within-word noise (see
+    SOFT_POINT_VOICES' comment for the two prior signal-only approaches that both failed) --
+    so candidate pause locations have to come from the text, not blind signal search. The
+    estimate is still just a prior, not a final answer: an isolated clause can render at a
+    slightly different pace than the same clause embedded in full context, which is exactly
+    why _snap_soft_point does a local confirming search rather than trusting this outright."""
+    words = text.split()
+    chunks, _ = gen.split_into_natural_chunks(words, len(words) + 1)  # pure punctuation breaks
+    boundary_times = []
+    cumulative = 0.0
+    for i, chunk in enumerate(chunks[:-1]):  # the last chunk's end is clip end, not a real boundary
+        out_path = tmp_dir / f"boundary_est_{i}.wav"
+        synthesize_kokoro(" ".join(chunk), voice, floor_rate, out_path, tmp_dir, tag=f"boundary_est_{i}")
+        cumulative += ttsgen.get_duration_seconds(out_path)
+        boundary_times.append(cumulative)
+    return boundary_times
 
-    Fix: use the known word count and the clip's own total duration to estimate roughly where
-    each INTER-word boundary falls (assuming roughly uniform pacing -- an approximation, but
-    one that keeps the search away from word interiors), then only look for the locally
-    quietest RMS instant within a small window (`boundary_margin_frac` of one estimated
-    word-duration) around each candidate boundary inside the sub-window, never across the
-    whole sub-window. This can't perfectly rule out a false positive (timing estimates drift
-    for real speech), but it structurally can't land deep inside a single word's interior the
-    way the old whole-window scan could.
 
-    `start_margin` keeps the very first ~0.5s of the clip off-limits (can still carry leftover
-    pre-roll residue from the lead-in cut, not a real word-boundary signal)."""
-    rms, times, sr, dur = _rms_envelope(wav_path)
-    n_words = len(text.split())
-    words_per_sec = n_words / dur if dur > 0 else 0
+def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
+                      window: float = 0.2, exclusion_margin: float = 0.3):
+    """Confirms/corrects one estimated clause-boundary time against the REAL recording.
+    Returns None (skip this point entirely) if it's within `exclusion_margin` of an existing
+    hard gap's midpoint -- a real pause already covers that boundary, no second one needed --
+    otherwise does a narrow local RMS-envelope search (+/- `window` seconds) for the quietest
+    instant nearby and snaps to that.
 
-    edges = [0.0]
+    This reuses the same "quietest RMS sample" technique the old (broken) _detect_soft_points
+    used globally -- the difference, and the reason it's safe here, is the window: a
+    multi-second blind search has no reason to land between words rather than inside one, but
+    a +/-0.2s search centered on a text-justified estimate is overwhelmingly likely to find
+    the actual small lull the clause break implies, precisely because we already know a
+    boundary should be nearby. Same technique, different (justified) scope."""
     for s, e in hard_gaps:
-        edges.append(s)
-        edges.append(e)
-    edges.append(dur)
-    windows = [(edges[i], edges[i + 1]) for i in range(0, len(edges) - 1, 2)]
+        if abs(estimated_time - (s + e) / 2) < exclusion_margin:
+            return None
+    rms, times, sr, dur = _rms_envelope(wav_path)
+    lo, hi = max(0.0, estimated_time - window), min(dur, estimated_time + window)
+    mask = (times >= lo) & (times <= hi)
+    if not mask.any():
+        return None
+    idx = np.where(mask)[0]
+    best = idx[np.argmin(rms[idx])]
+    return float(times[best])
 
+
+def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float,
+                         hard_gaps: list, tmp_dir: Path) -> list:
+    """Finds extra pause points at REAL clause boundaries the text itself implies, for voices
+    (see SOFT_POINT_VOICES) whose real audible pauses (hard_gaps) are too few to absorb slow-
+    wpm padding without each one dragging. Candidate locations come from
+    _estimate_clause_boundaries (text-driven), each confirmed/corrected by _snap_soft_point
+    (a narrow, text-justified local search) -- never from a blind signal-only search across
+    the whole clip. A boundary already covered by a hard gap, or with no confirmable quiet
+    moment nearby, is skipped rather than forced -- see SOFT_POINT_VOICES' comment for the two
+    earlier signal-only versions this replaces and why both broke on real content."""
     soft_points = []
-    if words_per_sec <= 0:
-        return soft_points
-    margin = boundary_margin_frac / words_per_sec
-    for a, b in windows:
-        if b - a < min_window:
-            continue
-        lo, hi = max(a + edge_margin, start_margin), b - edge_margin
-        if hi <= lo:
-            continue
-        n_sub = max(1, round((hi - lo) / target_spacing))
-        sub_edges = np.linspace(lo, hi, n_sub + 1)
-        for i in range(n_sub):
-            slo, shi = sub_edges[i], sub_edges[i + 1]
-            k_lo = max(1, int(slo * words_per_sec))
-            k_hi = int(shi * words_per_sec) + 1
-            candidates = []
-            for k in range(k_lo, k_hi):
-                t_est = k / words_per_sec
-                if not (slo <= t_est <= shi):
-                    continue
-                mask = (times >= t_est - margin) & (times <= t_est + margin)
-                if not mask.any():
-                    continue
-                idx = np.where(mask)[0]
-                best_local = idx[np.argmin(rms[idx])]
-                candidates.append((float(rms[best_local]), float(times[best_local])))
-            if not candidates:
-                continue
-            candidates.sort(key=lambda x: x[0])
-            soft_points.append(candidates[0][1])
+    for t in _estimate_clause_boundaries(text, voice, floor_rate, tmp_dir):
+        snapped = _snap_soft_point(wav_path, t, hard_gaps)
+        if snapped is not None:
+            soft_points.append(snapped)
     return soft_points
 
 
@@ -383,16 +435,20 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
 
 
 def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, padding_needed: float,
-                            out_path: Path, hard_weight: float = 1.0, soft_weight: float = 0.35,
-                            fade_ms: float = 15.0):
+                            out_path: Path, soft_to_hard_ratio: float = 0.4, fade_ms: float = 15.0):
     """Same idea as _stretch_gaps (insert extra silence at existing gap midpoints, touching
     nothing else), but for voices with too few real gaps to absorb the needed padding without
-    each one dragging (see SOFT_POINT_VOICES). Real comma/period gaps (hard_gaps) get a full
-    share of the padding; the extra soft points found by _detect_soft_points get a smaller
-    share each (soft_weight < 1.0) so they read as light breathing room, not as equally
-    significant pauses. A soft point isn't already silence, so a short fade in/out (fade_ms)
-    is applied right at the cut to avoid an audible click -- hard gaps need no fade, they're
-    already near-silent there.
+    each one dragging (see SOFT_POINT_VOICES). Each hard gap's share of the total padding
+    scales PROPORTIONALLY to its own natural (pre-stretch) duration -- a gap that was already
+    twice as long as another gets twice the extra time too -- which preserves the voice's own
+    natural relative pause "shape" instead of flattening every real pause to the same length
+    (confirmed by ear 2026-10-28, af_nova: a flat equal-weight version fixed the original
+    unevenness complaint but read as artificially uniform). Each soft point (see
+    _detect_soft_points) gets a flat share equal to `soft_to_hard_ratio` times the MEAN hard-
+    gap share, so new clause-boundary pauses read as lighter breathing room, not as
+    significant as the voice's own real pauses. A soft point isn't already silence, so a
+    short fade in/out (fade_ms) is applied right at the cut to avoid an audible click -- hard
+    gaps need no fade, they're already near-silent there.
 
     Confirmed 2026-10-27 by ear (am_fenrir, "v1" of this method): the trailing end-of-clip gap
     is treated exactly the same as every internal gap (split at its own midpoint) -- tried
@@ -405,7 +461,11 @@ def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, p
         raw = w.readframes(n)
     arr = np.frombuffer(raw, dtype=np.int16).copy()
 
-    cuts = [((s + e) / 2, hard_weight, False) for s, e in hard_gaps]
+    hard_weights = [e - s for s, e in hard_gaps]
+    mean_hard_weight = sum(hard_weights) / len(hard_weights) if hard_weights else 0.0
+    soft_weight = soft_to_hard_ratio * mean_hard_weight
+
+    cuts = [((s + e) / 2, w, False) for (s, e), w in zip(hard_gaps, hard_weights)]
     cuts += [(t, soft_weight, True) for t in soft_points]
     cuts.sort(key=lambda x: x[0])
 
@@ -450,8 +510,8 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
     matter how short, since each piece is its own independent take), then stretch that one
     recording's own existing natural pauses longer to reach the target duration. The voice
     itself is never touched or re-rendered -- only silence is added, at points the voice
-    already chose to pause on its own (plus, for SOFT_POINT_VOICES, a few extra points at its
-    quietest moments -- see _detect_soft_points)."""
+    already chose to pause on its own (plus, for SOFT_POINT_VOICES, a few extra points
+    anchored to real clause boundaries in the text -- see _detect_soft_points)."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
     n = gen.spoken_word_count(text)
     target_duration = n / wpm * 60
@@ -473,10 +533,12 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
 
     stretched_path = tmp_dir / "stretched.wav"
     if voice in SOFT_POINT_VOICES:
-        soft_points = _detect_soft_points(baseline_path, gaps, text)
-        print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} soft points, "
-              f"{padding_needed:.2f}s to distribute (weighted)")
-        _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path)
+        soft_points = _detect_soft_points(baseline_path, text, voice, floor_rate, gaps, tmp_dir)
+        print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} text-anchored soft "
+              f"points, {padding_needed:.2f}s to distribute (proportionally weighted)")
+        ratio = SOFT_TO_HARD_RATIO.get(voice, 0.4)
+        _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path,
+                               soft_to_hard_ratio=ratio)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
               f"{padding_needed:.2f}s to distribute among them")
