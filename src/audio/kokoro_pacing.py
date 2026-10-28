@@ -76,9 +76,17 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_nova": 0.45}
 # af_nova added 2026-10-27 on the same evidence: at her own derived GAP_THRESHOLD (0.45), the
 # literary_coral_biologist line1 passage produces only 4 real gaps -- even sparser than
 # am_fenrir's 6 on the same text -- so 60/80wpm padding needs the soft-point treatment too.
-# Not yet confirmed by ear on the actual padded 60/80wpm output; re-check before treating as
-# final, same discipline as every other finding in this file.
 SOFT_POINT_VOICES = {"am_fenrir", "af_nova"}
+
+# Per-voice override of _stretch_gaps_weighted's soft_weight (default 0.35, tuned for
+# am_fenrir's 6 hard gaps). Confirmed by ear 2026-10-28: with af_nova's sparser 4 hard gaps,
+# the default 0.35 concentrates too much of the total padding onto just those 4 points --
+# at 60wpm this produced two ~4s pauses at hard gaps plus ~1s pauses at every soft point
+# (confirmed by the math: hard_weight=1.0 over only 4 points absorbs a disproportionate share
+# of the total). Raising af_nova's soft_weight to 1.0 (i.e. no hard/soft distinction at all)
+# spreads the same total padding evenly across all ~15 points instead -- NOT yet re-confirmed
+# by ear; this is a first corrective pass, re-test before treating as final.
+SOFT_WEIGHT_OVERRIDE = {"af_nova": 1.0}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
 # badly mangled rather than just accented wrong. Confirmed 2026-10-27: "Castillo" phonemized
@@ -470,7 +478,9 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
         soft_points = _detect_soft_points(baseline_path, gaps)
         print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} soft points, "
               f"{padding_needed:.2f}s to distribute (weighted)")
-        _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path)
+        soft_weight = SOFT_WEIGHT_OVERRIDE.get(voice, 0.35)
+        _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path,
+                               soft_weight=soft_weight)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
               f"{padding_needed:.2f}s to distribute among them")
