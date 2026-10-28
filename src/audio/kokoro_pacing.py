@@ -35,7 +35,10 @@ NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_nova": 212}  # measured nat
 # clean, 0.45 has mild glitches on specific words (biologist/patiently/healthy), 0.42/0.4
 # confirmed glitchy -- narrowed by ear to the slowest still-clean value per voice, same
 # methodology both times, never assumed to transfer from one voice to another).
-FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46}
+# af_nova confirmed by ear 2026-10-28: 6 candidates sent (0.60 down to 0.40), user reported
+# 0.5 is "where the improvement start[s]" -- i.e. below 0.5 the samples read as glitchy, 0.5
+# itself is clean. Same floor value as af_heart, arrived at independently.
+FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_nova": 0.5}
 
 # generator.py's default COMFORTABLE_GAP (0.65s) was tuned for Chirp3 HD, whose floor rate
 # sits proportionally much closer to its slowest target speeds than Kokoro's does here
