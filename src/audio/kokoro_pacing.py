@@ -440,7 +440,8 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
     ttsgen.concat_wav(sequence, out_path)
 
 
-def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float, out_path: Path, tmp_dir: Path):
+def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float, out_path: Path,
+                                tmp_dir: Path, fade_ms: float = 15.0):
     """Same mechanism as _stretch_gaps (insert extra silence at each real gap's midpoint,
     touching nothing else), but distributes the padding proportional to each gap's OWN
     natural length instead of splitting it equally.
@@ -456,33 +457,65 @@ def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float
     so a gap that was naturally twice as long as another stays twice as long after padding --
     preserving relative pause weight instead of homogenizing it.
 
+    A second real finding, same by-ear round: at 80wpm specifically, the user reported a new
+    glitch right around "healthy" that was NOT present in any of the earlier unpadded
+    floor-rate candidate samples -- unlike "biologist" (a known, pre-existing voice-level
+    quirk present at every tested speed, unpadded included). Measured each gap's own mean RMS
+    (the project's standard objective-before-by-ear diagnostic method): every gap on af_sky's
+    baseline has some non-trivial residual low-level content (RMS ~40-130, not true digital
+    silence -- likely faint breath/consonant-tail noise), so splicing in pure zero-amplitude
+    silence right at a gap's midpoint creates an abrupt "quiet noise -> true zero -> quiet
+    noise" transition that can read as a small click/warp, worse the more padding is inserted
+    there. Fix: apply a short linear fade-out/fade-in (`fade_ms`, matching the technique
+    already proven for am_fenrir's soft points in _stretch_gaps_weighted) at the edge of every
+    segment adjacent to inserted silence, so the transition into/out of true silence is never
+    abrupt. This is a pure smoothing measure -- harmless where a gap was already clean, and
+    specifically targets gaps (like the one before "healthy") that carry low-level residual
+    content. Does NOT address "biologist" itself -- that quirk predates any padding (present
+    in the unpadded continuous recording too, see FLOOR_RATE's af_sky comment) and isn't
+    something a pause-insertion fix can touch.
+
     af_heart's existing equal-split path (_stretch_gaps) is untouched by this -- this is an
     additional, opt-in method (see PROPORTIONAL_PADDING_VOICES), not a replacement."""
     total_natural = sum(e - s for s, e in gaps)
     factor = 1.0 + (padding_needed / total_natural) if total_natural > 0 else 1.0
     extras = [max(0.0, (e - s) * (factor - 1.0)) for s, e in gaps]
 
-    midpoints = [(s + e) / 2 for s, e in gaps]
-    segments, prev = [], 0.0
-    for i, mid in enumerate(midpoints):
-        seg_path = tmp_dir / f"propseg_{i}.wav"
-        subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(wav_path), "-ss", str(prev), "-to", str(mid), str(seg_path)],
-                        capture_output=True, text=True)
-        segments.append(seg_path)
-        prev = mid
-    last_path = tmp_dir / f"propseg_{len(midpoints)}.wav"
-    subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(wav_path), "-ss", str(prev), str(last_path)],
-                    capture_output=True, text=True)
-    segments.append(last_path)
+    with wave.open(str(wav_path), "rb") as w:
+        sr = w.getframerate()
+        n = w.getnframes()
+        raw = w.readframes(n)
+    arr = np.frombuffer(raw, dtype=np.int16).copy()
+    fade_n = int(fade_ms / 1000 * sr)
 
-    sequence = []
+    midpoints = [(s + e) / 2 for s, e in gaps]
+    segments, prev_sample = [], 0
+    for mid in midpoints:
+        cut_sample = int(mid * sr)
+        seg = arr[prev_sample:cut_sample].astype(np.float64)
+        if fade_n > 0 and len(seg) > fade_n:
+            seg[-fade_n:] *= np.linspace(1, 0, fade_n)
+        segments.append(seg)
+        prev_sample = cut_sample
+    last_seg = arr[prev_sample:].astype(np.float64)
+    segments.append(last_seg)
+    # Fade in the start of every segment AFTER the first (each one follows inserted silence).
+    for seg in segments[1:]:
+        if fade_n > 0 and len(seg) > fade_n:
+            seg[:fade_n] *= np.linspace(0, 1, fade_n)
+
+    out_chunks = []
     for i, seg in enumerate(segments):
-        sequence.append(seg)
+        out_chunks.append(seg)
         if i < len(extras):
-            extra_wav = tmp_dir / f"propextra_{i}.wav"
-            ttsgen.generate_silence_wav(extras[i], extra_wav)
-            sequence.append(extra_wav)
-    ttsgen.concat_wav(sequence, out_path)
+            out_chunks.append(np.zeros(int(extras[i] * sr)))
+    out = np.concatenate(out_chunks).astype(np.int16)
+
+    with wave.open(str(out_path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(out.tobytes())
 
 
 def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, padding_needed: float,
