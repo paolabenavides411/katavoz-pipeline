@@ -155,6 +155,38 @@ CALIBRATED_RATES = {
         275: 1.3320,  # +0.62%
         300: 1.3779,  # -0.32%
     },
+    "af_nova": {
+        # Measured 2026-10-27 via the same iterative measure-correct loop, NATIVE_WPM=212.
+        # 8 of 10 converged cleanly (<1% off); two wpm hit a REAL discontinuity, not ordinary
+        # non-monotonic drift -- re-testing the same speed twice gave the same duration back
+        # (so it's a stable cliff in the model's own chunking/pause behavior at that wpm, not
+        # call-to-call jitter), and no amount of further proportional nudging closed the gap:
+        # the search just bounced between two fixed duration clusters on either side of the
+        # target. Both were resolved by manually probing speeds INSIDE the gap between the two
+        # clusters (not extrapolating past the overshoot) and accepting the closer of two
+        # tries, same practical-acceptance approach already used for af_heart/am_fenrir's own
+        # problem wpm values -- these two are NOT yet tightened to <1% and may need another
+        # pass later, exactly like af_heart's original 100/120 before its 2026-10-27 tightening.
+        #   120wpm: clusters at speed~0.565->~33s and speed~0.590->~30.1s (target 31.50s).
+        #     Best achieved: speed=0.573 -> 30.89s, -1.94% off.
+        #   275wpm: clusters at speed~1.26->~15.46s and speed~1.41-1.42->~12.2s (target 13.75s)
+        #     -- the SAME wpm value both af_heart and am_fenrir separately needed bracketed
+        #     interpolation for, a consistent cross-voice trouble spot at this specific speed
+        #     ratio, not a one-off. Best achieved: speed=1.326 -> 14.41s, +4.83% off (the other
+        #     candidate, speed=1.35 -> 12.58s, was -8.48% off and clearly worse).
+        # NOT yet by-ear confirmed on this content -- re-test by ear before treating as locked,
+        # same discipline the Chirp3 HD pipeline and every other voice here already follows.
+        100: 0.4676,  # -0.21%
+        120: 0.573,   # -1.94% -- discontinuity, see note above
+        140: 0.6744,  # +0.85%
+        160: 0.7790,  # +0.61%
+        180: 0.8130,  # -0.38%
+        200: 0.9302,  # -0.53%
+        225: 1.0981,  # +0.77%
+        250: 1.2826,  # +0.60%
+        275: 1.326,   # +4.83% -- discontinuity, see note above
+        300: 1.3466,  # +0.24%
+    },
 }
 
 
