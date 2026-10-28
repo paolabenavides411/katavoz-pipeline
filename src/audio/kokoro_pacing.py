@@ -26,15 +26,25 @@ import generator as gen  # noqa: E402  (reuses build_adaptive_chunks/split_into_
 # spoken_word_count/MIN_GAP/TRANSITION_GAP/COMFORTABLE_GAP as-is -- same padding algorithm
 # already proven for Chirp3 HD, not a reimplementation)
 
-NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205}  # measured natural pace per voice, same role as
-# generator.py's NATIVE_WPM
+NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_bella": 172}  # measured natural pace per
+# voice, same role as generator.py's NATIVE_WPM. af_bella measured 2026-10-27 from a
+# speed=1.0 synthesis of the literary_coral_biologist line1 test passage (63 words / 21.93s).
 
 # The slowest raw speed that still sounds clean per voice -- confirmed by ear, voice-specific
 # (af_heart 2026-10-26: 0.5 clean, 0.4 glitchy/staticky; am_fenrir 2026-10-27: 0.5 clean, 0.46
 # clean, 0.45 has mild glitches on specific words (biologist/patiently/healthy), 0.42/0.4
 # confirmed glitchy -- narrowed by ear to the slowest still-clean value per voice, same
 # methodology both times, never assumed to transfer from one voice to another).
-FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46}
+FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_bella": 0.55}
+# af_bella: confirmed by ear 2026-10-27 against the SAME literary_coral_biologist line1 test
+# passage used for af_heart/am_fenrir, AFTER the lead-in cut bug (see LEAD_IN_MIN_GAP) was
+# fixed -- the first by-ear pass (0.4-0.7) was run on partly-corrupted audio (0.6/0.65/0.7 had
+# the broken cut, landing cuts mid-word) and gave a misleading "0.65 cleanest" result. Redone
+# with the fix: 0.40 terrible/robotic/glitchy, 0.45 same but less bad, 0.46 glitchy specifically
+# on "biologist"/"patiently" plus general dragging, 0.50 "starts to sound acceptable", 0.55
+# the first genuinely clean one and the slowest of the 8 tested that is -- 0.60/0.65/0.70 sound
+# even better (unsurprising, closer to native pace) but 0.55 is the floor per the user's own
+# explicit "slowest that's good" framing.
 
 # generator.py's default COMFORTABLE_GAP (0.65s) was tuned for Chirp3 HD, whose floor rate
 # sits proportionally much closer to its slowest target speeds than Kokoro's does here
@@ -52,7 +62,11 @@ KOKORO_COMFORTABLE_GAP = 1.5
 # audibly splitting the word in two. Re-measuring fenrir's own gap-duration histogram found a
 # clean break at 0.17-0.22s (stable across that whole range, not a knife-edge value); 0.18 used.
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
+GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_bella": 0.2}
+# af_bella: measured 2026-10-27 on the same literary_coral_biologist line1 passage (speed=1.0
+# baseline) -- real gap-duration histogram showed a clean break between ~0.12s (word-boundary
+# noise, nothing above that up to 0.12) and ~0.315s+ (9 real punctuation-level pauses), wider
+# margin than af_heart's 0.15/fenrir's 0.18 breaks but same "read it off the real data" method.
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
@@ -143,6 +157,31 @@ CALIBRATED_RATES = {
         250: 1.2966,  # +0.40%
         275: 1.3320,  # +0.62%
         300: 1.3779,  # -0.32%
+    },
+    "af_bella": {
+        # Measured 2026-10-27, same iterative measure-correct loop, AFTER the lead-in-cut
+        # fix (see LEAD_IN_MIN_GAP) -- the first rate-search pass used the broken "Well,"
+        # lead-in and was discarded entirely, not just re-measured.
+        100: 0.5741,  # -0.58%
+        120: 0.6977,  # +0.16%
+        140: 0.7994,  # +0.30%
+        160: 0.9056,  # -0.87%
+        180: 1.062,   # +0.10%
+        200: 1.2059,  # 0.00%
+        225: 1.3273,  # +0.71%
+        250: 1.3657,  # +0.07%
+        275: 1.5988,  # +0.83%
+        # 300wpm is NOT duration-tuned to <1% like every other speed -- confirmed 2026-10-27
+        # that af_bella has a hard cliff around speed~1.78-1.79 where actual spoken content
+        # (not just pauses) gets dropped: voiced-speech time measured 10.93s at speed=1.77
+        # vs only 7.71s at speed=1.80 on the same test passage (a ~30% real content loss,
+        # not a pacing change), and every speed from 1.79-1.83 lands at nearly identical
+        # ~9.45-9.47s regardless of further speed increases -- consistent with a hard
+        # generation-length cutoff in the model, not normal non-monotonic jitter. Per
+        # explicit user decision, kept at speed=1.77 (+4.05% off target) rather than
+        # pushing closer to the cliff for duration accuracy -- naturalness/content
+        # integrity over exact precision, same standing project rule used everywhere else.
+        300: 1.77,  # +4.05%, deliberate -- see note above, do not "fix" this upward.
     },
 }
 
