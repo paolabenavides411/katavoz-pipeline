@@ -41,6 +41,12 @@ NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_sky": 193}  # measured natu
 # pause at 60/80wpm. See the "biologist" word-glitch note below PRONUNCIATION_OVERRIDES: it's
 # present at EVERY speed tested (0.40-0.50), including 0.50 -- a voice-level quirk independent
 # of this floor choice, not a reason to prefer a different floor rate.
+# IMPORTANT, found later the same day from the user's by-ear pass on the full 60/80wpm
+# padded output: part of "Well," and a ~2s pause were still audible in those clips. This was
+# NOT a floor-rate problem -- 0.46 itself is fine -- it was a separate bug in
+# _detect_lead_in_cut (see LEAD_IN_BASE_DURATION below) that cut too early specifically at
+# this speed, leaving "Well" in and miscounting its own trailing pause as a real punctuation
+# gap. Fixed there; FLOOR_RATE=0.46 stands unchanged.
 FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_sky": 0.46}
 
 # generator.py's default COMFORTABLE_GAP (0.65s) was tuned for Chirp3 HD, whose floor rate
@@ -61,12 +67,15 @@ KOKORO_COMFORTABLE_GAP = 1.5
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
 # af_sky 2026-10-27: measured against ITS OWN FLOOR_RATE=0.46 baseline (not an arbitrary
 # speed) -- confirmed this matters: the same sweep run on the 0.40 and 0.50 floor candidates
-# found the real/noise break shifts with raw synthesis speed (14 gaps at d=0.28 on the 0.40
-# take, 10 on the 0.50 take, vs 11 on the actual 0.46 take used for 60/80wpm), since slower
-# raw speed stretches silences generally, not just real pauses. Lesson: always measure the
-# threshold on the SAME recording that will actually feed the padding path, not a stand-in
-# speed. af_sky's own histogram has a stable break from 0.272-0.299s (11 gaps across that
-# whole range, matching the passage's real 11 comma/period pauses); 0.28 used.
+# found the real/noise break shifts with raw synthesis speed, since slower raw speed stretches
+# silences generally, not just real pauses. Lesson: always measure the threshold on the SAME
+# recording that will actually feed the padding path, not a stand-in speed. af_sky's own
+# histogram has a stable break from 0.272-0.31s; 0.28 used. IMPORTANT: this was re-measured
+# after fixing the LEAD_IN_BASE_DURATION bug below (the baseline recording used for this
+# measurement originally still had part of "Well," left in it, which inflated the gap count
+# to 11 by counting its own trailing pause as if it were a real transcript pause -- the
+# correctly-trimmed baseline has 10 real gaps, matching the passage's actual punctuation count
+# more closely once the bogus one is excluded).
 GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_sky": 0.28}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
@@ -79,9 +88,10 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_sky": 0.28}
 # stretch (not real silence, just locally quiet -- a short fade in/out avoids an audible click)
 # and give them less weight than the real punctuation pauses, so the real pauses still read as
 # more significant than the soft ones. See _detect_soft_points/synthesize_kokoro_paused.
-# af_sky checked and does NOT need this (2026-10-27): 11 real gaps on its own floor-rate
-# baseline (same ballpark as af_heart's 14, nowhere near fenrir's sparse 6) absorb 60wpm's
-# ~20.65s of padding at a comfortable ~1.88s/gap average -- no soft points added.
+# af_sky checked and does NOT need this (2026-10-27): 10 real gaps on its own (correctly
+# trimmed, see LEAD_IN_BASE_DURATION) floor-rate baseline -- same ballpark as af_heart's 14,
+# nowhere near fenrir's sparse 6 -- absorb 60wpm's ~21.56s of padding at a comfortable
+# ~2.16s/gap average -- no soft points added.
 SOFT_POINT_VOICES = {"am_fenrir"}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
@@ -190,7 +200,11 @@ CALIBRATED_RATES = {
         225: 1.2257,  # +0.00%
         250: 1.3285,  # +0.13%
         275: 1.3672,  # -0.99%
-        300: 1.5692,  # +0.71%
+        300: 1.4290,  # +0.87% -- re-measured 2026-10-27 after the lead-in-cut fix below; the
+        # original 1.5692 was tuned against a mistrimmed clip (see LEAD_IN_BASE_DURATION) that
+        # measured artificially longer than the real content, so once the trim was corrected
+        # this speed had to come down to hit the same target duration on the shorter, correct
+        # audio.
     },
 }
 
@@ -221,19 +235,46 @@ def _run_node_synth(text: str, voice: str, speed: float, out_path: Path):
         raise RuntimeError(f"kokoro synth failed: {result.stderr.strip()}")
 
 
-def _detect_lead_in_cut(wav_path: Path) -> float:
-    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the SECOND
-    silence gap ffmpeg detects (the first gap is just the natural pre-roll before "Well"
-    itself starts speaking, not the boundary we want).
+# Expected duration of the sacrificial "Well," lead-in word at normalized (1.0x) speed --
+# calibrated 2026-10-27 from af_sky's own known-good cut points (0.412s at speed 0.7243 and
+# 0.519s at speed 0.50 both imply a base of ~0.26-0.30s once scaled by speed; 0.28 used). Only
+# used to size an adaptive minimum-span sanity check in _detect_lead_in_cut below, not as a
+# cut point itself.
+LEAD_IN_BASE_DURATION = 0.28
+
+
+def _detect_lead_in_cut(wav_path: Path, speed: float) -> float:
+    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the first
+    silence gap (after the initial pre-roll) that is preceded by a plausible amount of real
+    speech -- not blindly "the second gap ffmpeg detects", see below for why that broke.
 
     d=0.02 (not 0.05) -- confirmed 2026-10-27: at 275/300wpm (speed >=~1.36), the real pause
-    after "Well," is shorter than 0.05s and simply doesn't register as its own silence event
-    at that threshold, so the old code silently grabbed the NEXT real gap instead -- a real
-    comma pause well inside the actual sentence -- and cut there, chopping off "Well, Dr.
+    after "Well," can be shorter than 0.05s and simply doesn't register as its own silence
+    event at that threshold, so the old code silently grabbed the NEXT real gap instead -- a
+    real comma pause well inside the actual sentence -- and cut there, chopping off "Well, Dr.
     Elena Castillo," entirely (caught by the user hearing playback start mid-sentence at "a
-    marine biologist"). Verified 0.02 finds the same gap1 timing as 0.05 did at every other
-    already-tested speed (180/200/225/250) -- this is strictly a fix for the fast end, not a
-    behavior change elsewhere."""
+    marine biologist", af_heart). Verified 0.02 finds the same gap1 timing as 0.05 did at
+    every other already-tested speed there -- strictly a fix for the fast end, not a behavior
+    change elsewhere, for THAT voice.
+
+    A second, different failure mode found on af_sky, 2026-10-27: at some speeds (confirmed on
+    its own FLOOR_RATE=0.46 and at 300wpm) the cold-start instability itself (see this module's
+    own docstring -- "the model's first-token prediction is measurably unstable... worse at
+    slower speeds") produces an EXTRA short spurious silence event between the real pre-roll
+    and the real post-"Well," pause -- e.g. at 0.46, gap1 is only 0.056s of real speech after
+    the pre-roll (nowhere near enough time to actually say "Well"), while the REAL boundary is
+    gap2, with 0.576s of speech before it -- almost exactly what "Well," should take at that
+    speed. Blindly using gap[1] (the old logic) cut mid-glitch, leaving "Well" audible in the
+    final output and -- worse -- making its own trailing pause get counted as a real
+    transcript punctuation gap by the padding step.
+
+    Fix: require the chosen gap's preceding speech span to be at least 60% of
+    LEAD_IN_BASE_DURATION/speed (the expected time to say "Well," at this speed) before
+    accepting it; otherwise keep walking forward to the next gap. Verified this changes
+    NOTHING for af_sky's 8 already-good speeds (100/120/160/180/200/225/250/275 -- the old
+    gap[1] choice already satisfies the new threshold at every one of them) and only kicks in
+    for the 2 speeds that were actually broken. Not reusable blindly for threshold tuning on a
+    future voice without checking its own base "Well," duration the same way."""
     result = subprocess.run(
         [ttsgen.FFMPEG_BIN, "-i", str(wav_path), "-af", "silencedetect=noise=-30dB:d=0.02", "-f", "null", "-"],
         capture_output=True, text=True,
@@ -246,6 +287,13 @@ def _detect_lead_in_cut(wav_path: Path) -> float:
             ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
     if len(starts) < 2 or len(ends) < 2:
         raise RuntimeError(f"Could not find the lead-in gap in {wav_path} (found {len(starts)} silence spans)")
+    min_span = 0.6 * (LEAD_IN_BASE_DURATION / speed)
+    for i in range(1, min(len(starts), len(ends))):
+        span = starts[i] - ends[i - 1]
+        if span >= min_span:
+            return (starts[i] + ends[i]) / 2
+    # Nothing passed the sanity check -- fall back to the original naive choice rather than
+    # raising, same as always having at least a best-effort answer.
     return (starts[1] + ends[1]) / 2
 
 
@@ -256,7 +304,7 @@ def synthesize_kokoro(text: str, voice: str, speed: float, out_path: Path, tmp_d
     tmp_dir.mkdir(parents=True, exist_ok=True)
     untrimmed = tmp_dir / f"untrimmed_{tag}.wav"
     _run_node_synth(text, voice, speed, untrimmed)
-    cut = _detect_lead_in_cut(untrimmed)
+    cut = _detect_lead_in_cut(untrimmed, speed)
     subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(untrimmed), "-ss", str(cut), str(out_path)],
                     capture_output=True, text=True)
     return cut
