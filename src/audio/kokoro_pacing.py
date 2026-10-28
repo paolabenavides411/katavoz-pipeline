@@ -26,15 +26,22 @@ import generator as gen  # noqa: E402  (reuses build_adaptive_chunks/split_into_
 # spoken_word_count/MIN_GAP/TRANSITION_GAP/COMFORTABLE_GAP as-is -- same padding algorithm
 # already proven for Chirp3 HD, not a reimplementation)
 
-NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205}  # measured natural pace per voice, same role as
-# generator.py's NATIVE_WPM
+NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_sky": 193}  # measured natural pace per
+# voice, same role as generator.py's NATIVE_WPM
 
 # The slowest raw speed that still sounds clean per voice -- confirmed by ear, voice-specific
 # (af_heart 2026-10-26: 0.5 clean, 0.4 glitchy/staticky; am_fenrir 2026-10-27: 0.5 clean, 0.46
 # clean, 0.45 has mild glitches on specific words (biologist/patiently/healthy), 0.42/0.4
 # confirmed glitchy -- narrowed by ear to the slowest still-clean value per voice, same
 # methodology both times, never assumed to transfer from one voice to another).
-FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46}
+# af_sky 2026-10-27: 0.40/0.42/0.44 confirmed by ear glitchy AND dragged; 0.46 is the slowest
+# that crosses into "acceptable"; 0.48/0.50 sound progressively clearer still (0.50 called the
+# clearest of all six). User explicitly chose 0.46 over the cleaner-sounding 0.50 for the same
+# reason am_fenrir did -- more floor-to-target headroom means less padding needed per real
+# pause at 60/80wpm. See the "biologist" word-glitch note below PRONUNCIATION_OVERRIDES: it's
+# present at EVERY speed tested (0.40-0.50), including 0.50 -- a voice-level quirk independent
+# of this floor choice, not a reason to prefer a different floor rate.
+FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_sky": 0.46}
 
 # generator.py's default COMFORTABLE_GAP (0.65s) was tuned for Chirp3 HD, whose floor rate
 # sits proportionally much closer to its slowest target speeds than Kokoro's does here
@@ -52,7 +59,15 @@ KOKORO_COMFORTABLE_GAP = 1.5
 # audibly splitting the word in two. Re-measuring fenrir's own gap-duration histogram found a
 # clean break at 0.17-0.22s (stable across that whole range, not a knife-edge value); 0.18 used.
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
+# af_sky 2026-10-27: measured against ITS OWN FLOOR_RATE=0.46 baseline (not an arbitrary
+# speed) -- confirmed this matters: the same sweep run on the 0.40 and 0.50 floor candidates
+# found the real/noise break shifts with raw synthesis speed (14 gaps at d=0.28 on the 0.40
+# take, 10 on the 0.50 take, vs 11 on the actual 0.46 take used for 60/80wpm), since slower
+# raw speed stretches silences generally, not just real pauses. Lesson: always measure the
+# threshold on the SAME recording that will actually feed the padding path, not a stand-in
+# speed. af_sky's own histogram has a stable break from 0.272-0.299s (11 gaps across that
+# whole range, matching the passage's real 11 comma/period pauses); 0.28 used.
+GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_sky": 0.28}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
@@ -64,6 +79,9 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
 # stretch (not real silence, just locally quiet -- a short fade in/out avoids an audible click)
 # and give them less weight than the real punctuation pauses, so the real pauses still read as
 # more significant than the soft ones. See _detect_soft_points/synthesize_kokoro_paused.
+# af_sky checked and does NOT need this (2026-10-27): 11 real gaps on its own floor-rate
+# baseline (same ballpark as af_heart's 14, nowhere near fenrir's sparse 6) absorb 60wpm's
+# ~20.65s of padding at a comfortable ~1.88s/gap average -- no soft points added.
 SOFT_POINT_VOICES = {"am_fenrir"}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
@@ -77,6 +95,15 @@ SOFT_POINT_VOICES = {"am_fenrir"}
 PRONUNCIATION_OVERRIDES = {
     "Castillo": "Casteeyo",  # confirmed by ear 2026-10-27: keeps the "y" sound, no glitch
 }
+
+# KNOWN NON-BLOCKING ISSUE, af_sky, 2026-10-27: the word "biologist" (same test passage) came
+# back glitchy at EVERY floor-rate candidate tested (0.40 through 0.50, by ear), including the
+# otherwise-clearest 0.50 -- unlike Castillo above, this is an ordinary English word with no
+# non-English phonemizer risk, so it's NOT added to PRONUNCIATION_OVERRIDES; more likely a
+# voice-specific prosody/stress quirk, same general category as am_fenrir's "patiently"
+# emphasis issue (CALIBRATED_RATES comment below). Not chased further per the same
+# non-blocking-edge-case precedent as Castillo -- revisit only if it actually matters for real
+# af_sky dictation content, same as that one.
 
 # SCOPE: every rate below was measured against ONE line of flowing, continuous narration
 # (literary_coral_biologist's line1 -- Literary/Jury-Charge-style content), not short QA
@@ -143,6 +170,27 @@ CALIBRATED_RATES = {
         250: 1.2966,  # +0.40%
         275: 1.3320,  # +0.62%
         300: 1.3779,  # -0.32%
+    },
+    "af_sky": {
+        # 100-300wpm measured via the same iterative measure-correct loop as af_heart's/
+        # am_fenrir's tables, 2026-10-27. 160wpm and 250wpm landed in the same kind of
+        # non-monotonic region both prior voices hit (a small speed nudge swinging duration
+        # far more than a straight-line correction predicts) and needed 2-3 rounds of
+        # bracketed interpolation between known straddling points to converge; the other 8
+        # converged in 1-2 rounds. All 10 confirmed under ~1% off target duration. By-ear
+        # confirmation of this full ladder (plus the floor-rate-confirmed 60/80wpm) sent to
+        # the user 2026-10-27 -- PENDING as of this writing, same discipline as every other
+        # rate finding in this file: treat as provisional until confirmed.
+        100: 0.5244,  # +0.19%
+        120: 0.6277,  # +0.22%
+        140: 0.7243,  # +1.00%
+        160: 0.8008,  # -0.53%
+        180: 0.9104,  # -0.90%
+        200: 1.0347,  # +0.95%
+        225: 1.2257,  # +0.00%
+        250: 1.3285,  # +0.13%
+        275: 1.3672,  # -0.99%
+        300: 1.5692,  # +0.71%
     },
 }
 
