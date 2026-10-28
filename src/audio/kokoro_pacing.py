@@ -79,6 +79,19 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_bella": 0.2}
 # and give them less weight than the real punctuation pauses, so the real pauses still read as
 # more significant than the soft ones. See _detect_soft_points/synthesize_kokoro_paused.
 SOFT_POINT_VOICES = {"am_fenrir"}
+# af_bella tried-and-reverted, 2026-10-27: 11 real pauses absorbed 60wpm's 22.08s of padding
+# at ~2.0s/gap average (noticeably long per the user, who asked for it shortened if
+# possible). Soft points DID shorten the real pauses (~1.5s/gap), but introduced a worse
+# defect: _detect_soft_points' "quietest moment in a long unpunctuated stretch" picked a
+# point INSIDE the word "healthy" (no comma/period anywhere near it in the test passage --
+# confirmed the quiet moment it found was a consonant dip within the word, not between
+# words), and stretching it there audibly split the word into "health... thy". Confirmed on
+# BOTH 60 and 80wpm (at 80wpm it read as a hesitation rather than a hard split, but was still
+# an audible artifact the user flagged as a bug). Reverted to the plain equal-distribution
+# path (real punctuation gaps only, no soft points) per explicit user preference -- the
+# 2-second pauses stand as a known, accepted limitation, not silently "fixed" by introducing
+# a worse mid-word-split bug. If this is revisited later, _detect_soft_points would need a
+# phoneme-boundary-aware check (not just RMS quietness) before it's safe for this voice.
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
 # badly mangled rather than just accented wrong. Confirmed 2026-10-27: "Castillo" phonemized
