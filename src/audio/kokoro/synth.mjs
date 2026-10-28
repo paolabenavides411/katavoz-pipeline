@@ -30,7 +30,18 @@ if (!text) {
   process.exit(1);
 }
 
-const LEAD_IN = "Well, ";
+// Per-voice override: af_bella runs "Well," straight into the real sentence with no
+// detectable pause at any speed above ~0.58 (confirmed 2026-10-27 via RMS-envelope
+// inspection -- the comma-based lead-in's "second silence gap" was landing either inside
+// "Well" itself or mid-word in the real content, depending on speed). A lead-in ending in
+// a hard sentence-final period ("This is a test.") reliably produces a genuine pause before
+// the real text starts, confirmed across the voice's actual calibration speed range
+// (0.58-1.6). Every other voice keeps the original "Well, " lead-in untouched -- this was
+// never an issue for af_heart/am_fenrir, don't change what already works for them.
+const LEAD_IN_BY_VOICE = {
+  af_bella: "Testing. ",
+};
+const LEAD_IN = LEAD_IN_BY_VOICE[voice] || "Well, ";
 
 let tts;
 try {

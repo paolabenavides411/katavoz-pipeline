@@ -173,19 +173,40 @@ def _run_node_synth(text: str, voice: str, speed: float, out_path: Path):
         raise RuntimeError(f"kokoro synth failed: {result.stderr.strip()}")
 
 
-def _detect_lead_in_cut(wav_path: Path) -> float:
-    """Finds where to cut off the sacrificial "Well," lead-in: the midpoint of the SECOND
-    silence gap ffmpeg detects (the first gap is just the natural pre-roll before "Well"
-    itself starts speaking, not the boundary we want).
+def _detect_lead_in_cut(wav_path: Path, min_real_gap: float = None) -> float:
+    """Finds where to cut off the sacrificial lead-in word/phrase: the midpoint of a
+    silence gap ffmpeg detects (the first gap is just the natural pre-roll before the
+    lead-in itself starts speaking, not the boundary we want).
 
-    d=0.02 (not 0.05) -- confirmed 2026-10-27: at 275/300wpm (speed >=~1.36), the real pause
-    after "Well," is shorter than 0.05s and simply doesn't register as its own silence event
-    at that threshold, so the old code silently grabbed the NEXT real gap instead -- a real
-    comma pause well inside the actual sentence -- and cut there, chopping off "Well, Dr.
-    Elena Castillo," entirely (caught by the user hearing playback start mid-sentence at "a
-    marine biologist"). Verified 0.02 finds the same gap1 timing as 0.05 did at every other
-    already-tested speed (180/200/225/250) -- this is strictly a fix for the fast end, not a
-    behavior change elsewhere."""
+    Default behavior (min_real_gap=None, used by every voice except af_bella -- UNCHANGED
+    since 2026-10-27's af_heart fast-end fix): always picks the midpoint of the SECOND
+    detected gap. d=0.02 (not 0.05) -- confirmed 2026-10-27: at 275/300wpm (speed >=~1.36),
+    af_heart's real pause after "Well," is shorter than 0.05s and simply doesn't register as
+    its own silence event at that threshold, so the old code silently grabbed the NEXT real
+    gap instead -- a real comma pause well inside the actual sentence -- and cut there,
+    chopping off "Well, Dr. Elena Castillo," entirely (caught by the user hearing playback
+    start mid-sentence at "a marine biologist"). Verified 0.02 finds the same gap1 timing as
+    0.05 did at every other already-tested speed (180/200/225/250) -- this is strictly a fix
+    for the fast end, not a behavior change elsewhere.
+
+    min_real_gap (af_bella only -- see LEAD_IN_MIN_GAP): picks the FIRST gap after pre-roll
+    whose duration is >= this value, instead of blindly trusting index 1. Needed because
+    af_bella's lead-in word produces extra short spurious micro-dips (consonant closures
+    inside the lead-in word itself, ~0.02-0.09s) -- which detected gap holds the REAL pause
+    shifts around, so a fixed index is not reliable for this voice.
+
+    HISTORY, 2026-10-27: the first lead-in tried for af_bella was "This is a test. " (a
+    multi-word phrase). That produced a WORSE failure mode than a wrong-sized gap: at slow
+    speeds the phrase itself got a long erratic mid-phrase pause (confirmed via RMS envelope,
+    e.g. a 0.72s gap landing between "a" and "test" at speed 0.65) that was LARGER than the
+    real end-of-phrase pause, so a naive "first big gap" rule cut BEFORE "test" was even
+    spoken -- caught by the user hearing "test... Doctor Elena Castillo" (i.e. "test" leaking
+    in front of the real content, because the cut landed earlier than intended, not later).
+    Switched to a single short word ending in a hard period ("Testing. ") specifically to
+    avoid giving the filler itself room for an internal pause. Confirmed clean across the
+    full needed speed range (0.58-1.6): exactly one real gap per sample (0.29-0.79s,
+    scaling with how slow the speed is), cleanly separated from word-internal noise
+    (<=0.09s) by a wide margin -- 0.15 sits safely in between."""
     result = subprocess.run(
         [ttsgen.FFMPEG_BIN, "-i", str(wav_path), "-af", "silencedetect=noise=-30dB:d=0.02", "-f", "null", "-"],
         capture_output=True, text=True,
@@ -198,7 +219,19 @@ def _detect_lead_in_cut(wav_path: Path) -> float:
             ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
     if len(starts) < 2 or len(ends) < 2:
         raise RuntimeError(f"Could not find the lead-in gap in {wav_path} (found {len(starts)} silence spans)")
-    return (starts[1] + ends[1]) / 2
+    if min_real_gap is None:
+        return (starts[1] + ends[1]) / 2
+    for s, e in zip(starts[1:], ends[1:]):
+        if e - s >= min_real_gap:
+            return (s + e) / 2
+    raise RuntimeError(f"No gap >= {min_real_gap}s found after pre-roll in {wav_path} "
+                        f"(gaps: {list(zip(starts[1:], ends[1:]))})")
+
+
+# Per-voice override for _detect_lead_in_cut's min_real_gap -- see that function's
+# docstring. Only af_bella needs this; every other voice keeps the default (None, original
+# index-1 behavior) untouched.
+LEAD_IN_MIN_GAP = {"af_bella": 0.15}
 
 
 def synthesize_kokoro(text: str, voice: str, speed: float, out_path: Path, tmp_dir: Path, tag: str = "x"):
@@ -208,7 +241,7 @@ def synthesize_kokoro(text: str, voice: str, speed: float, out_path: Path, tmp_d
     tmp_dir.mkdir(parents=True, exist_ok=True)
     untrimmed = tmp_dir / f"untrimmed_{tag}.wav"
     _run_node_synth(text, voice, speed, untrimmed)
-    cut = _detect_lead_in_cut(untrimmed)
+    cut = _detect_lead_in_cut(untrimmed, min_real_gap=LEAD_IN_MIN_GAP.get(voice))
     subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(untrimmed), "-ss", str(cut), str(out_path)],
                     capture_output=True, text=True)
     return cut
