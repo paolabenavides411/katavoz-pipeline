@@ -26,8 +26,9 @@ import generator as gen  # noqa: E402  (reuses build_adaptive_chunks/split_into_
 # spoken_word_count/MIN_GAP/TRANSITION_GAP/COMFORTABLE_GAP as-is -- same padding algorithm
 # already proven for Chirp3 HD, not a reimplementation)
 
-NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205}  # measured natural pace per voice, same role as
-# generator.py's NATIVE_WPM
+NATIVE_WPM = {"af_heart": 179, "am_fenrir": 205, "af_nova": 212}  # measured natural pace per
+# voice, same role as generator.py's NATIVE_WPM. af_nova measured 2026-10-27: speed=1.0 on the
+# literary_coral_biologist line1 test passage (63 words) -> 17.86s -> 211.6wpm, rounded to 212.
 
 # The slowest raw speed that still sounds clean per voice -- confirmed by ear, voice-specific
 # (af_heart 2026-10-26: 0.5 clean, 0.4 glitchy/staticky; am_fenrir 2026-10-27: 0.5 clean, 0.46
@@ -52,7 +53,12 @@ KOKORO_COMFORTABLE_GAP = 1.5
 # audibly splitting the word in two. Re-measuring fenrir's own gap-duration histogram found a
 # clean break at 0.17-0.22s (stable across that whole range, not a knife-edge value); 0.18 used.
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
+# af_nova's own histogram (2026-10-27, same literary_coral_biologist line1 passage, swept at
+# floor speeds 0.46 and 0.40): a smooth, continuous spread of word-boundary noise from 0.03s
+# up through ~0.38-0.39s, then one sharp jump straight to 0.52-0.57s for the voice's real
+# punctuation pauses -- by far the largest jump anywhere in the sorted distribution (confirmed
+# at two different speeds, so not a one-off). 0.45 sits cleanly in that gap.
+GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_nova": 0.45}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
@@ -64,7 +70,12 @@ GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18}
 # stretch (not real silence, just locally quiet -- a short fade in/out avoids an audible click)
 # and give them less weight than the real punctuation pauses, so the real pauses still read as
 # more significant than the soft ones. See _detect_soft_points/synthesize_kokoro_paused.
-SOFT_POINT_VOICES = {"am_fenrir"}
+# af_nova added 2026-10-27 on the same evidence: at her own derived GAP_THRESHOLD (0.45), the
+# literary_coral_biologist line1 passage produces only 4 real gaps -- even sparser than
+# am_fenrir's 6 on the same text -- so 60/80wpm padding needs the soft-point treatment too.
+# Not yet confirmed by ear on the actual padded 60/80wpm output; re-check before treating as
+# final, same discipline as every other finding in this file.
+SOFT_POINT_VOICES = {"am_fenrir", "af_nova"}
 
 # Kokoro's phonemizer is English-only (en-us) -- a non-English-origin name can come out
 # badly mangled rather than just accented wrong. Confirmed 2026-10-27: "Castillo" phonemized
