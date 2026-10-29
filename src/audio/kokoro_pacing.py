@@ -258,12 +258,24 @@ CALIBRATED_RATES = {
         # converged in 1-2 rounds. All 10 confirmed under ~1% off target duration.
         #
         # ALL 12 LOCKED SPEEDS (60-300wpm) NOW CONFIRMED BY EAR BY THE USER, 2026-10-28 --
-        # af_sky is FULLY CALIBRATED, same bar af_heart/am_fenrir cleared. Two real bugs were
-        # found and fixed along the way (not just confirmed clean on the first try, see HANDOFF
-        # for the full story if resuming this voice): (1) a lead-in-cut bug at 0.46/300wpm that
-        # left "Well," audible and miscounted its own pause as real (LEAD_IN_BASE_DURATION
-        # fix), (2) equal-split 60/80wpm padding flattening the comma/period pause hierarchy
-        # (PROPORTIONAL_PADDING_VOICES + the fade smoothing in _stretch_gaps_proportional).
+        # af_sky is FULLY CALIBRATED, same bar af_heart/am_fenrir/af_nova/af_bella cleared.
+        # This was declared complete once already (5b37244) and had to be reopened TWICE
+        # after that -- a real lesson in not trusting a "complete" commit without re-checking
+        # it against whatever shared-code bug gets found next, see HANDOFF.md's full 2026-10-28
+        # trail if resuming this voice. Four real bugs were found and fixed along the way (not
+        # just confirmed clean on the first try): (1) a lead-in-cut bug at 0.46/300wpm that left
+        # "Well," audible and miscounted its own pause as real (LEAD_IN_BASE_DURATION fix),
+        # (2) equal-split 60/80wpm padding flattening the comma/period pause hierarchy
+        # (PROPORTIONAL_PADDING_VOICES + the fade smoothing in _stretch_gaps_proportional),
+        # (3) a shared trailing-dead-air bug (ported from af_nova's branch, 959bdfe) -- the
+        # clip-ending silence after the last word was getting stretched like any other gap,
+        # (4) an unbounded-individual-gap bug in that same proportional function, caught by a
+        # peer coordinator session re-running silencedetect on the WHOLE clip rather than just
+        # the trailing portion (d5bff72) -- fixed with the same per-gap ceiling + water-filling
+        # approach af_nova's branch already proved. At 60wpm specifically, real padding demand
+        # forces that water-filling's overflow step to flatten all 9 non-trailing gaps to a
+        # uniform ~3.15s (the same structurally-forced outcome af_nova's branch hit at ~2.93s)
+        # -- confirmed by ear as acceptable rather than silently treated as a non-issue.
         # 300wpm's rate was re-measured after the trim fix (1.5692 -> 1.4290) since the old
         # value was tuned against mistrimmed audio. Two accepted non-blocking word-level
         # quirks, same precedent as af_heart's Castillo/am_fenrir's patiently: "biologist" at
