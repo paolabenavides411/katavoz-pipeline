@@ -497,54 +497,111 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
 
 
 def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, padding_needed: float,
-                            out_path: Path, soft_to_hard_ratio: float = 0.4, fade_ms: float = 15.0):
+                            out_path: Path, baseline_dur: float, soft_to_hard_ratio: float = 0.4,
+                            max_pause: float = KOKORO_COMFORTABLE_GAP, fade_ms: float = 15.0):
     """Same idea as _stretch_gaps (insert extra silence at existing gap midpoints, touching
     nothing else), but for voices with too few real gaps to absorb the needed padding without
-    each one dragging (see SOFT_POINT_VOICES). Each hard gap's share of the total padding
+    each one dragging (see SOFT_POINT_VOICES). Each hard gap's BASE share of the total padding
     scales PROPORTIONALLY to its own natural (pre-stretch) duration -- a gap that was already
     twice as long as another gets twice the extra time too -- which preserves the voice's own
-    natural relative pause "shape" instead of flattening every real pause to the same length
-    (confirmed by ear 2026-10-28, af_nova: a flat equal-weight version fixed the original
-    unevenness complaint but read as artificially uniform). Each soft point (see
-    _detect_soft_points) gets a flat share equal to `soft_to_hard_ratio` times the MEAN hard-
-    gap share, so new clause-boundary pauses read as lighter breathing room, not as
-    significant as the voice's own real pauses. A soft point isn't already silence, so a
-    short fade in/out (fade_ms) is applied right at the cut to avoid an audible click -- hard
+    natural relative pause "shape" instead of flattening every real pause to the same length.
+    Each soft point (see _detect_soft_points) gets a flat base share equal to
+    `soft_to_hard_ratio` times the MEAN hard-gap share. A soft point isn't already silence, so
+    a short fade in/out (fade_ms) is applied right at the cut to avoid an audible click -- hard
     gaps need no fade, they're already near-silent there.
 
-    Confirmed 2026-10-27 by ear (am_fenrir, "v1" of this method): the trailing end-of-clip gap
-    is treated exactly the same as every internal gap (split at its own midpoint) -- tried
-    adding the extra padding entirely AFTER the trailing gap instead (to avoid touching the
-    last word's decay tail) and it was NOT preferred by ear vs. this simpler uniform approach,
-    so don't special-case the trailing gap without a fresh by-ear reason to."""
+    TWO fixes on top of that base proportional scheme, both confirmed by ear 2026-10-28
+    (af_nova), after the first proportional version produced ~8s of silence after the last
+    word at 60wpm and ~4s at 80wpm, plus ~4-6s internal pauses after "years."/"words.":
+
+    1. The TRAILING gap (clip-ending silence after the last word, identified the same way
+       _estimate_clause_boundaries does: whichever hard gap's own end sits within 1.5s of
+       baseline_dur) gets ZERO extra padding, full stop. It was naturally the LARGEST of the
+       four real gaps for af_nova purely because it's dead air after the recording ends, not
+       a meaningful pause -- proportional weighting handed it the single biggest share of all
+       padding for exactly that reason, which is backwards: stretching dead air after the
+       content is over teaches nothing and reads as the recording being broken. It stays at
+       its natural, Kokoro-produced length.
+    2. Every remaining point (internal hard gaps + soft points) is capped at `max_pause`
+       seconds TOTAL (natural + extra) via water-filling: whichever points would exceed the
+       cap under plain proportional sharing get clamped to it, and the padding that would have
+       gone to them is redistributed among the still-uncapped points, repeated until stable.
+       This keeps the voice's natural relative emphasis where it fits under the cap, without
+       letting any single real pause balloon into an obvious, dragging stop just because it
+       started out as the largest natural gap. Default cap reuses KOKORO_COMFORTABLE_GAP
+       (1.5s), the project's existing "comfortable pause" constant, rather than inventing a
+       new number -- override per-voice if a different value is ever confirmed better."""
     with wave.open(str(wav_path), "rb") as w:
         sr = w.getframerate()
         n = w.getnframes()
         raw = w.readframes(n)
     arr = np.frombuffer(raw, dtype=np.int16).copy()
 
-    hard_weights = [e - s for s, e in hard_gaps]
-    mean_hard_weight = sum(hard_weights) / len(hard_weights) if hard_weights else 0.0
-    soft_weight = soft_to_hard_ratio * mean_hard_weight
+    trailing_idx = next((i for i, (s, e) in enumerate(hard_gaps) if baseline_dur - e <= 1.5), None)
 
-    cuts = [((s + e) / 2, w, False) for (s, e), w in zip(hard_gaps, hard_weights)]
-    cuts += [(t, soft_weight, True) for t in soft_points]
+    points = []
+    for i, (s, e) in enumerate(hard_gaps):
+        natural = e - s
+        is_trailing = (i == trailing_idx)
+        points.append({"t": (s + e) / 2, "natural": natural, "weight": natural,
+                        "is_soft": False, "is_trailing": is_trailing,
+                        "extra": 0.0 if is_trailing else None})
+    hard_naturals = [p["natural"] for p in points if not p["is_trailing"]]
+    mean_hard = sum(hard_naturals) / len(hard_naturals) if hard_naturals else 0.0
+    soft_weight = soft_to_hard_ratio * mean_hard
+    for t in soft_points:
+        points.append({"t": t, "natural": 0.0, "weight": soft_weight, "is_soft": True,
+                        "is_trailing": False, "extra": None})
+
+    remaining = padding_needed - sum(p["extra"] for p in points if p["extra"] is not None)
+    while True:
+        open_points = [p for p in points if p["extra"] is None]
+        if not open_points:
+            break
+        total_w = sum(p["weight"] for p in open_points) or 1.0
+        newly_capped = False
+        for p in open_points:
+            tentative = remaining * p["weight"] / total_w
+            if p["natural"] + tentative > max_pause:
+                p["extra"] = max(0.0, max_pause - p["natural"])
+                remaining -= p["extra"]
+                newly_capped = True
+        if not newly_capped:
+            for p in open_points:
+                p["extra"] = remaining * p["weight"] / total_w
+            remaining = 0.0
+            break
+
+    # The passage can have fewer real insertion points than a very slow wpm target needs to
+    # stay under `max_pause` everywhere -- confirmed 2026-10-28, af_nova: 60wpm needs the
+    # 36.25s baseline to reach 63s (+74%) through only 10 non-trailing points, which hit the
+    # 1.5s cap at just 12.42s of total capacity, leaving 14.33s with nowhere to go. Rather
+    # than silently drop it (undershooting the real wpm target) or dump it all on whichever
+    # point happens to be weighted highest, spread the unavoidable excess EVENLY (flat, not
+    # proportional) across every non-trailing point -- past this point every point is already
+    # past "comfortable," so fairness matters more than preserving relative shape. The
+    # trailing gap still gets none of it.
+    if remaining > 1e-6:
+        non_trailing = [p for p in points if not p["is_trailing"]]
+        if non_trailing:
+            share = remaining / len(non_trailing)
+            for p in non_trailing:
+                p["extra"] += share
+
+    cuts = [(p["t"], p["extra"], p["is_soft"]) for p in points]
     cuts.sort(key=lambda x: x[0])
-
-    total_weight = sum(w for _, w, _ in cuts)
-    extra_per_weight = padding_needed / total_weight if total_weight else 0.0
 
     fade_n = int(fade_ms / 1000 * sr)
     segments, silences = [], []
     prev_sample = 0
-    for t, weight, is_soft in cuts:
+    for t, extra, is_soft in cuts:
         cut_sample = int(t * sr)
         seg = arr[prev_sample:cut_sample].astype(np.float64)
         if is_soft and fade_n > 0 and len(seg) > fade_n:
             seg[-fade_n:] *= np.linspace(1, 0, fade_n)
         segments.append(seg)
         prev_sample = cut_sample
-        silences.append(extra_per_weight * weight)
+        silences.append(extra)
     last_seg = arr[prev_sample:].astype(np.float64)
     if cuts and cuts[-1][2] and fade_n > 0 and len(last_seg) > fade_n:
         last_seg[:fade_n] *= np.linspace(0, 1, fade_n)
@@ -600,7 +657,7 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
               f"points, {padding_needed:.2f}s to distribute (proportionally weighted)")
         ratio = SOFT_TO_HARD_RATIO.get(voice, 0.4)
         _stretch_gaps_weighted(baseline_path, gaps, soft_points, padding_needed, stretched_path,
-                               soft_to_hard_ratio=ratio)
+                               baseline_dur, soft_to_hard_ratio=ratio)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
               f"{padding_needed:.2f}s to distribute among them")
