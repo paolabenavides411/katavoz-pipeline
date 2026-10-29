@@ -404,7 +404,8 @@ def _estimate_clause_boundaries(text: str, voice: str, floor_rate: float, tmp_di
 
 
 def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
-                      window: float = 0.2, exclusion_margin: float = 0.3):
+                      window: float = 0.2, exclusion_margin: float = 0.3,
+                      widen_window: float = 0.5):
     """Confirms/corrects one estimated clause-boundary time against the REAL recording.
     Returns None (skip this point entirely) if it's within `exclusion_margin` of an existing
     hard gap's midpoint -- a real pause already covers that boundary, no second one needed --
@@ -416,18 +417,44 @@ def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
     multi-second blind search has no reason to land between words rather than inside one, but
     a +/-0.2s search centered on a text-justified estimate is overwhelmingly likely to find
     the actual small lull the clause break implies, precisely because we already know a
-    boundary should be nearby. Same technique, different (justified) scope."""
+    boundary should be nearby. Same technique, different (justified) scope.
+
+    CONFIRMED BUG, 2026-10-28 (af_nova, "change" split reported at both 60/80wpm): this
+    function's docstring always claimed it would skip a point with "no confirmable quiet
+    moment nearby," but the code never actually checked that -- argmin over the window always
+    returns SOME sample, even one that's solidly mid-word, if the true pause happens to fall
+    just outside the +/-0.2s window. Confirmed directly on the real af_nova baseline: the true
+    pause after "change," sat at ~17.33-17.41s (rms 4-30, genuine silence) while the narrow
+    window here only reached 17.16s, so argmin picked the locally-quietest sample IN that
+    window at t=17.15 -- rms~960, solidly voiced, splitting the word. THE FIX: gate the
+    candidate against the file's own real silence floor (measured from its actual hard_gaps,
+    so it's self-calibrating per recording/voice rather than an assumed absolute level); if
+    the narrow-window candidate isn't real quiet, retry once with a wider window before giving
+    up and returning None (matching the function's own stated -- previously unenforced --
+    intent to skip rather than force)."""
     for s, e in hard_gaps:
         if abs(estimated_time - (s + e) / 2) < exclusion_margin:
             return None
     rms, times, sr, dur = _rms_envelope(wav_path)
-    lo, hi = max(0.0, estimated_time - window), min(dur, estimated_time + window)
-    mask = (times >= lo) & (times <= hi)
-    if not mask.any():
-        return None
-    idx = np.where(mask)[0]
-    best = idx[np.argmin(rms[idx])]
-    return float(times[best])
+
+    floor_samples = []
+    for s, e in hard_gaps:
+        gap_mask = (times >= s) & (times <= e)
+        if gap_mask.any():
+            floor_samples.append(float(rms[gap_mask].min()))
+    silence_floor = float(np.median(floor_samples)) if floor_samples else 60.0
+    quality_threshold = max(silence_floor * 10.0, 80.0)
+
+    for w in (window, widen_window):
+        lo, hi = max(0.0, estimated_time - w), min(dur, estimated_time + w)
+        mask = (times >= lo) & (times <= hi)
+        if not mask.any():
+            continue
+        idx = np.where(mask)[0]
+        best = idx[np.argmin(rms[idx])]
+        if rms[best] <= quality_threshold:
+            return float(times[best])
+    return None
 
 
 def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float,
