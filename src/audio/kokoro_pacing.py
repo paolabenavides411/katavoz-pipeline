@@ -357,34 +357,68 @@ def _rms_envelope(wav_path: Path, win_s: float = 0.02, hop_s: float = 0.005):
     return np.array(rms), np.array(times), sr, n / sr
 
 
-def _estimate_clause_boundaries(text: str, voice: str, floor_rate: float, tmp_dir: Path) -> list:
+def _estimate_clause_boundaries(text: str, voice: str, floor_rate: float, tmp_dir: Path,
+                                 hard_gaps: list, baseline_dur: float) -> list:
     """Estimates where every real clause boundary (comma/semicolon/colon/sentence-ending
     punctuation -- generator.py's own CLAUSE_BREAK_CHARS/split_into_natural_chunks) falls in
-    TIME within the eventual continuous baseline recording. Each clause is synthesized as its
-    OWN short, throwaway measurement-only call -- never concatenated, never used as real
-    output audio, so this does not violate the standing rule against ever stitching
-    separately-synthesized pieces together (see synthesize_kokoro_paused) -- and durations are
-    summed to get a cumulative time estimate per boundary. Far more accurate than a linear
-    word-count guess, since it accounts for each clause's own real length and punctuation-
-    driven pacing rather than assuming uniform per-word timing.
+    TIME within the real continuous baseline recording. Each clause is synthesized as its OWN
+    short, throwaway measurement-only call -- never concatenated, never used as real output
+    audio, so this does not violate the standing rule against ever stitching separately-
+    synthesized pieces together (see synthesize_kokoro_paused).
 
-    Built 2026-10-28 (af_nova) because her voice has no acoustic signal that reliably
-    separates real small inter-word gaps from ordinary within-word noise (see
-    SOFT_POINT_VOICES' comment for the two prior signal-only approaches that both failed) --
-    so candidate pause locations have to come from the text, not blind signal search. The
-    estimate is still just a prior, not a final answer: an isolated clause can render at a
-    slightly different pace than the same clause embedded in full context, which is exactly
-    why _snap_soft_point does a local confirming search rather than trusting this outright."""
+    CONFIRMED BUG, 2026-10-28 (af_nova, caught by a peer session's by-ear review): the first
+    version of this function trusted the raw CUMULATIVE SUM of isolated-clause durations
+    directly as the time estimate. That drifts severely and IMMEDIATELY, not just late in a
+    long passage -- on the real test passage, the raw cumulative estimate had already
+    overshot the recording's first real hard gap (13.94s) by the 3rd clause (16.59s estimated
+    vs. the real passage already past its first period at 13.94s). That misplaced the local
+    search windows for "biologist" and "picture" onto the wrong spot entirely, splitting both
+    words -- not a tuning problem, a structurally wrong estimate.
+
+    THE FIX: use the real hard_gaps (ground truth, measured directly in the actual continuous
+    recording -- see _detect_internal_gaps) as anchor points, and only trust isolated-clause
+    timing for the RELATIVE position of comma/semicolon/colon boundaries WITHIN each real,
+    true segment between two anchors -- never as an absolute cumulative sum run freely from
+    t=0. Sentence-ending (./!/?) boundaries are matched, in order, to the "internal" hard gaps
+    (excluding the clip-ending trailing one, identified as whichever hard gap's own end sits
+    within 1.5s of baseline_dur) -- confirmed on the real test passage: 3 internal sentence
+    ends, 3 internal hard gaps, exact match, with the 4th hard gap correctly identified as
+    trailing silence. If the counts don't match for a new passage/voice, there's no reliable
+    anchor mapping -- fall back to the raw (drift-prone) estimate rather than guess a wrong
+    one; _snap_soft_point's exclusion margin and local search are still a safety net, just a
+    weaker one without this correction."""
     words = text.split()
     chunks, _ = gen.split_into_natural_chunks(words, len(words) + 1)  # pure punctuation breaks
-    boundary_times = []
+    sentence_end_chars = set(".!?")
+
+    raw_cum, is_sentence_end = [], []
     cumulative = 0.0
     for i, chunk in enumerate(chunks[:-1]):  # the last chunk's end is clip end, not a real boundary
         out_path = tmp_dir / f"boundary_est_{i}.wav"
         synthesize_kokoro(" ".join(chunk), voice, floor_rate, out_path, tmp_dir, tag=f"boundary_est_{i}")
         cumulative += ttsgen.get_duration_seconds(out_path)
-        boundary_times.append(cumulative)
-    return boundary_times
+        raw_cum.append(cumulative)
+        last = chunk[-1].rstrip("\"')]")
+        is_sentence_end.append(bool(last) and last[-1] in sentence_end_chars)
+
+    internal_hard_mids = [(s + e) / 2 for s, e in sorted(hard_gaps) if baseline_dur - e > 1.5]
+    sentence_end_indices = [i for i, f in enumerate(is_sentence_end) if f]
+
+    if len(sentence_end_indices) != len(internal_hard_mids):
+        return raw_cum  # no reliable anchor mapping -- see docstring
+
+    anchor_raw = [0.0] + [raw_cum[i] for i in sentence_end_indices]
+    anchor_real = [0.0] + internal_hard_mids
+
+    corrected, seg = [], 0
+    for est in raw_cum:
+        while seg < len(anchor_raw) - 2 and est > anchor_raw[seg + 1]:
+            seg += 1
+        raw_lo, raw_hi = anchor_raw[seg], anchor_raw[seg + 1]
+        real_lo, real_hi = anchor_real[seg], anchor_real[seg + 1]
+        frac = (est - raw_lo) / (raw_hi - raw_lo) if raw_hi > raw_lo else 0.0
+        corrected.append(real_lo + frac * (real_hi - real_lo))
+    return corrected
 
 
 def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
@@ -415,17 +449,18 @@ def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
 
 
 def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float,
-                         hard_gaps: list, tmp_dir: Path) -> list:
+                         hard_gaps: list, baseline_dur: float, tmp_dir: Path) -> list:
     """Finds extra pause points at REAL clause boundaries the text itself implies, for voices
     (see SOFT_POINT_VOICES) whose real audible pauses (hard_gaps) are too few to absorb slow-
     wpm padding without each one dragging. Candidate locations come from
-    _estimate_clause_boundaries (text-driven), each confirmed/corrected by _snap_soft_point
-    (a narrow, text-justified local search) -- never from a blind signal-only search across
-    the whole clip. A boundary already covered by a hard gap, or with no confirmable quiet
-    moment nearby, is skipped rather than forced -- see SOFT_POINT_VOICES' comment for the two
-    earlier signal-only versions this replaces and why both broke on real content."""
+    _estimate_clause_boundaries (text-driven, hard-gap-anchored -- see its own docstring for
+    the drift bug this fixes), each confirmed/corrected by _snap_soft_point (a narrow, text-
+    justified local search) -- never from a blind signal-only search across the whole clip.
+    A boundary already covered by a hard gap, or with no confirmable quiet moment nearby, is
+    skipped rather than forced -- see SOFT_POINT_VOICES' comment for the earlier signal-only
+    versions this replaces and why they broke on real content."""
     soft_points = []
-    for t in _estimate_clause_boundaries(text, voice, floor_rate, tmp_dir):
+    for t in _estimate_clause_boundaries(text, voice, floor_rate, tmp_dir, hard_gaps, baseline_dur):
         snapped = _snap_soft_point(wav_path, t, hard_gaps)
         if snapped is not None:
             soft_points.append(snapped)
@@ -560,7 +595,7 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
 
     stretched_path = tmp_dir / "stretched.wav"
     if voice in SOFT_POINT_VOICES:
-        soft_points = _detect_soft_points(baseline_path, text, voice, floor_rate, gaps, tmp_dir)
+        soft_points = _detect_soft_points(baseline_path, text, voice, floor_rate, gaps, baseline_dur, tmp_dir)
         print(f"[kokoro_pacing] {len(gaps)} real pauses + {len(soft_points)} text-anchored soft "
               f"points, {padding_needed:.2f}s to distribute (proportionally weighted)")
         ratio = SOFT_TO_HARD_RATIO.get(voice, 0.4)
