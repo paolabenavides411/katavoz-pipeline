@@ -54,6 +54,15 @@ FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_bella": 0.55}
 # Fewer, longer pauses fit the actual gap better than forcing that many short chunks.
 KOKORO_COMFORTABLE_GAP = 1.5
 
+# How long the clip-ending trailing silence is allowed to stay, AFTER the fix that stops it
+# from being stretched further (see _stretch_gaps_weighted/_stretch_gaps). Confirmed by ear
+# 2026-10-28 (af_nova): even its own NATURAL, un-stretched length (~1.5-1.6s for this voice/
+# passage) still reads as noticeable dead air at the end of a practice clip -- not a padding
+# bug, just more tail than a dictation exercise needs. synthesize_kokoro_paused trims the
+# final output down to this if the natural trailing gap exceeds it. First-pass value, not yet
+# independently re-confirmed as the RIGHT length (only that the old ~1.5-1.6s was too much).
+MAX_TRAILING_SILENCE = 0.5
+
 # Internal-gap silence-detection threshold (seconds), per voice -- confirmed 2026-10-27 this
 # is NOT safely reusable across voices. af_heart's real comma/period pauses cleanly separate
 # from word-boundary noise above 0.15s. am_fenrir's voice produces audible plosive stop-
@@ -473,11 +482,25 @@ def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float
     return soft_points
 
 
-def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Path, tmp_dir: Path):
+def _stretch_gaps(wav_path: Path, gaps: list, padding_needed: float, baseline_dur: float,
+                   out_path: Path, tmp_dir: Path):
     """Rebuilds `wav_path` with extra silence inserted at each existing gap's midpoint --
     cutting at the midpoint (not the gap's start/end) means both halves already include part
     of Kokoro's own real pause, so nothing about the voice itself is touched or re-synthesized,
-    only pure silence is added on top of an already-clean single continuous recording."""
+    only pure silence is added on top of an already-clean single continuous recording.
+
+    CONFIRMED BUG, 2026-10-28 (shared code, flagged by a peer session after fixing the same
+    problem in _stretch_gaps_weighted for af_nova): the TRAILING gap (clip-ending silence
+    after the last word) was getting an equal share of padding like every other gap, same as
+    every voice's equal-weighted path -- for a voice with few real gaps and a lot of padding
+    needed, that's dead air after the content ends, not a meaningful pause. Fixed the same way
+    as the weighted path: the trailing gap (whichever gap's own end sits within 1.5s of
+    baseline_dur) gets ZERO extra, and the needed padding splits evenly across the REMAINING
+    gaps only."""
+    trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
+    non_trailing_count = len(gaps) - (1 if trailing_idx is not None else 0)
+    extra_per_gap = padding_needed / non_trailing_count if non_trailing_count else 0.0
+
     midpoints = [(s + e) / 2 for s, e in gaps]
     segments, prev = [], 0.0
     for i, mid in enumerate(midpoints):
@@ -498,6 +521,8 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
     for i, seg in enumerate(segments):
         sequence.append(seg)
         if i < len(segments) - 1:
+            if i == trailing_idx:
+                continue  # trailing gap gets no extra -- see docstring
             sequence.append(extra_wav)
     ttsgen.concat_wav(sequence, out_path)
 
@@ -609,12 +634,31 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
                                soft_to_hard_ratio=ratio)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
-              f"{padding_needed:.2f}s to distribute among them")
-        extra_per_gap = padding_needed / len(gaps)
-        _stretch_gaps(baseline_path, gaps, extra_per_gap, stretched_path, tmp_dir)
+              f"{padding_needed:.2f}s to distribute among them (trailing gap excluded)")
+        _stretch_gaps(baseline_path, gaps, padding_needed, baseline_dur, stretched_path, tmp_dir)
 
     final_dur = ttsgen.get_duration_seconds(stretched_path)
     print(f"[kokoro_pacing] stretched: {final_dur:.2f}s (target {target_duration:.2f}s)")
+
+    # Neither stretch path lengthens the trailing gap, but its NATURAL length (whatever
+    # Kokoro happened to render after the last word) is left untouched -- confirmed 2026-10-28
+    # (af_nova) that natural length alone (~1.5-1.6s here) still reads as noticeable dead air
+    # at the end of a practice clip, even after the earlier fix stopped it from being
+    # stretched further. Trim it down to MAX_TRAILING_SILENCE if it's longer than that --
+    # this is the one place output duration is allowed to land UNDER target_duration, since
+    # cutting pure post-content silence doesn't change how the actual speech was paced.
+    trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
+    if trailing_idx is not None:
+        trailing_natural = gaps[trailing_idx][1] - gaps[trailing_idx][0]
+        if trailing_natural > MAX_TRAILING_SILENCE:
+            trimmed_path = tmp_dir / "trimmed.wav"
+            new_total = final_dur - (trailing_natural - MAX_TRAILING_SILENCE)
+            subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(stretched_path), "-t", str(new_total),
+                            str(trimmed_path)], capture_output=True, text=True)
+            print(f"[kokoro_pacing] trimmed trailing silence {trailing_natural:.2f}s -> "
+                  f"{MAX_TRAILING_SILENCE:.2f}s (final: {ttsgen.get_duration_seconds(trimmed_path):.2f}s)")
+            return trimmed_path
+
     return stretched_path
 
 
