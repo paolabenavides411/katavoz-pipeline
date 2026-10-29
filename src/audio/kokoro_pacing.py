@@ -159,6 +159,18 @@ PRONUNCIATION_OVERRIDES = {
 # emphasis issue (CALIBRATED_RATES comment below). Not chased further per the same
 # non-blocking-edge-case precedent as Castillo -- revisit only if it actually matters for real
 # af_sky dictation content, same as that one.
+#
+# KNOWN NON-BLOCKING ISSUE #2, af_sky, 2026-10-28: at 60wpm specifically, "cannot" (in "...a
+# healthy reef cannot really picture it...") sounds slightly glitchy/clipped by ear -- NOT
+# present at 80wpm or any direct-rate speed. Objectively traced (gap-to-word mapping): "cannot
+# really" sits almost exactly between two of the real floor-rate pause gaps (the one landing
+# near "...healthy reef cannot really..." and the next near "...cannot really picture it...
+# They could..."), so at 60wpm -- where PROPORTIONAL_PADDING_VOICES stretches every gap the
+# most -- this short word ends up sandwiched between two now-longer silences on both sides.
+# Confirmed clean at 80wpm (same gaps, far less padding stretched into them), consistent with
+# this being a stretch-proximity/isolation effect rather than a splice defect (the fade fix
+# above already addresses actual discontinuities). Accepted as non-blocking per explicit user
+# decision 2026-10-28, same precedent as "biologist" -- not chased further.
 
 # SCOPE: every rate below was measured against ONE line of flowing, continuous narration
 # (literary_coral_biologist's line1 -- Literary/Jury-Charge-style content), not short QA
@@ -232,10 +244,20 @@ CALIBRATED_RATES = {
         # non-monotonic region both prior voices hit (a small speed nudge swinging duration
         # far more than a straight-line correction predicts) and needed 2-3 rounds of
         # bracketed interpolation between known straddling points to converge; the other 8
-        # converged in 1-2 rounds. All 10 confirmed under ~1% off target duration. By-ear
-        # confirmation of this full ladder (plus the floor-rate-confirmed 60/80wpm) sent to
-        # the user 2026-10-27 -- PENDING as of this writing, same discipline as every other
-        # rate finding in this file: treat as provisional until confirmed.
+        # converged in 1-2 rounds. All 10 confirmed under ~1% off target duration.
+        #
+        # ALL 12 LOCKED SPEEDS (60-300wpm) NOW CONFIRMED BY EAR BY THE USER, 2026-10-28 --
+        # af_sky is FULLY CALIBRATED, same bar af_heart/am_fenrir cleared. Two real bugs were
+        # found and fixed along the way (not just confirmed clean on the first try, see HANDOFF
+        # for the full story if resuming this voice): (1) a lead-in-cut bug at 0.46/300wpm that
+        # left "Well," audible and miscounted its own pause as real (LEAD_IN_BASE_DURATION
+        # fix), (2) equal-split 60/80wpm padding flattening the comma/period pause hierarchy
+        # (PROPORTIONAL_PADDING_VOICES + the fade smoothing in _stretch_gaps_proportional).
+        # 300wpm's rate was re-measured after the trim fix (1.5692 -> 1.4290) since the old
+        # value was tuned against mistrimmed audio. Two accepted non-blocking word-level
+        # quirks, same precedent as af_heart's Castillo/am_fenrir's patiently: "biologist" at
+        # every speed, and "cannot" specifically at 60wpm (see the KNOWN NON-BLOCKING ISSUE
+        # comments above PRONUNCIATION_OVERRIDES).
         100: 0.5244,  # +0.19%
         120: 0.6277,  # +0.22%
         140: 0.7243,  # +1.00%
