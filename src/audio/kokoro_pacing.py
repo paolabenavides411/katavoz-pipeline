@@ -467,11 +467,25 @@ def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float
     return soft_points
 
 
-def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Path, tmp_dir: Path):
+def _stretch_gaps(wav_path: Path, gaps: list, padding_needed: float, baseline_dur: float,
+                   out_path: Path, tmp_dir: Path):
     """Rebuilds `wav_path` with extra silence inserted at each existing gap's midpoint --
     cutting at the midpoint (not the gap's start/end) means both halves already include part
     of Kokoro's own real pause, so nothing about the voice itself is touched or re-synthesized,
-    only pure silence is added on top of an already-clean single continuous recording."""
+    only pure silence is added on top of an already-clean single continuous recording.
+
+    CONFIRMED BUG, 2026-10-28 (shared code, flagged by a peer session after fixing the same
+    problem in _stretch_gaps_weighted for af_nova): the TRAILING gap (clip-ending silence
+    after the last word) was getting an equal share of padding like every other gap, same as
+    every voice's equal-weighted path -- for a voice with few real gaps and a lot of padding
+    needed, that's dead air after the content ends, not a meaningful pause. Fixed the same way
+    as the weighted path: the trailing gap (whichever gap's own end sits within 1.5s of
+    baseline_dur) gets ZERO extra, and the needed padding splits evenly across the REMAINING
+    gaps only."""
+    trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
+    non_trailing_count = len(gaps) - (1 if trailing_idx is not None else 0)
+    extra_per_gap = padding_needed / non_trailing_count if non_trailing_count else 0.0
+
     midpoints = [(s + e) / 2 for s, e in gaps]
     segments, prev = [], 0.0
     for i, mid in enumerate(midpoints):
@@ -492,6 +506,8 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
     for i, seg in enumerate(segments):
         sequence.append(seg)
         if i < len(segments) - 1:
+            if i == trailing_idx:
+                continue  # trailing gap gets no extra -- see docstring
             sequence.append(extra_wav)
     ttsgen.concat_wav(sequence, out_path)
 
@@ -660,9 +676,8 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
                                baseline_dur, soft_to_hard_ratio=ratio)
     else:
         print(f"[kokoro_pacing] {len(gaps)} natural internal pauses found, "
-              f"{padding_needed:.2f}s to distribute among them")
-        extra_per_gap = padding_needed / len(gaps)
-        _stretch_gaps(baseline_path, gaps, extra_per_gap, stretched_path, tmp_dir)
+              f"{padding_needed:.2f}s to distribute among them (trailing gap excluded)")
+        _stretch_gaps(baseline_path, gaps, padding_needed, baseline_dur, stretched_path, tmp_dir)
 
     final_dur = ttsgen.get_duration_seconds(stretched_path)
     print(f"[kokoro_pacing] stretched: {final_dur:.2f}s (target {target_duration:.2f}s)")
