@@ -504,7 +504,7 @@ def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float
 
 
 def _stretch_gaps(wav_path: Path, gaps: list, padding_needed: float, baseline_dur: float,
-                   out_path: Path, tmp_dir: Path):
+                   out_path: Path, tmp_dir: Path, max_pause: float = KOKORO_COMFORTABLE_GAP):
     """Rebuilds `wav_path` with extra silence inserted at each existing gap's midpoint --
     cutting at the midpoint (not the gap's start/end) means both halves already include part
     of Kokoro's own real pause, so nothing about the voice itself is touched or re-synthesized,
@@ -517,10 +517,53 @@ def _stretch_gaps(wav_path: Path, gaps: list, padding_needed: float, baseline_du
     needed, that's dead air after the content ends, not a meaningful pause. Fixed the same way
     as the weighted path: the trailing gap (whichever gap's own end sits within 1.5s of
     baseline_dur) gets ZERO extra, and the needed padding splits evenly across the REMAINING
-    gaps only."""
+    gaps only.
+
+    SECOND CONFIRMED BUG, 2026-10-29 (coordinator session, found while investigating a user
+    report of 3-4s pauses on af_sky -- that turned out to live in the separate
+    _stretch_gaps_proportional function, but checking this shared equal-split path for the
+    same class of problem found it here too): equal-split had no ceiling either. Confirmed on
+    af_bella's own already-by-ear-approved 60wpm clip: several gaps landed at 2.4-3.4s because
+    her passage only has a handful of real gaps to absorb all the needed padding. Fixed with
+    the SAME cap + water-filling + even-overflow-spread pattern _stretch_gaps_weighted already
+    uses for af_nova/am_fenrir (reusing KOKORO_COMFORTABLE_GAP, not inventing a new number):
+    every non-trailing gap's TOTAL length (natural + extra) is capped at `max_pause` via
+    water-filling -- gaps that would exceed it under equal sharing are clamped there, and the
+    padding they didn't take is redistributed evenly among the still-open gaps, repeated until
+    stable. If total demand still exceeds capacity even with every gap at the cap (a real
+    text/speed constraint, not a bug -- see _stretch_gaps_weighted's own comment on this), the
+    unavoidable leftover spreads evenly across every non-trailing gap instead of concentrating
+    on one. THIS CHANGES af_heart's and af_bella's already-approved 60/80wpm output wherever
+    their own uncapped padding happened to exceed max_pause per gap -- treat both as needing a
+    fresh by-ear pass, don't carry over the old approval."""
     trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
-    non_trailing_count = len(gaps) - (1 if trailing_idx is not None else 0)
-    extra_per_gap = padding_needed / non_trailing_count if non_trailing_count else 0.0
+    naturals = {i: e - s for i, (s, e) in enumerate(gaps)}
+    extras = {trailing_idx: 0.0} if trailing_idx is not None else {}
+
+    remaining = padding_needed
+    while True:
+        open_idxs = [i for i in range(len(gaps)) if i not in extras]
+        if not open_idxs:
+            break
+        share = remaining / len(open_idxs)
+        newly_capped = False
+        for i in open_idxs:
+            if naturals[i] + share > max_pause:
+                extras[i] = max(0.0, max_pause - naturals[i])
+                remaining -= extras[i]
+                newly_capped = True
+        if not newly_capped:
+            for i in open_idxs:
+                extras[i] = share
+            remaining = 0.0
+            break
+
+    if remaining > 1e-6:
+        non_trailing = [i for i in range(len(gaps)) if i != trailing_idx]
+        if non_trailing:
+            share = remaining / len(non_trailing)
+            for i in non_trailing:
+                extras[i] = extras.get(i, 0.0) + share
 
     midpoints = [(s + e) / 2 for s, e in gaps]
     segments, prev = [], 0.0
@@ -535,15 +578,15 @@ def _stretch_gaps(wav_path: Path, gaps: list, padding_needed: float, baseline_du
                     capture_output=True, text=True)
     segments.append(last_path)
 
-    extra_wav = tmp_dir / "extra_gap.wav"
-    ttsgen.generate_silence_wav(max(0.0, extra_per_gap), extra_wav)
-
     sequence = []
     for i, seg in enumerate(segments):
         sequence.append(seg)
         if i < len(segments) - 1:
-            if i == trailing_idx:
-                continue  # trailing gap gets no extra -- see docstring
+            extra = extras.get(i, 0.0)
+            if extra <= 1e-6:
+                continue
+            extra_wav = tmp_dir / f"extra_gap_{i}.wav"
+            ttsgen.generate_silence_wav(extra, extra_wav)
             sequence.append(extra_wav)
     ttsgen.concat_wav(sequence, out_path)
 
