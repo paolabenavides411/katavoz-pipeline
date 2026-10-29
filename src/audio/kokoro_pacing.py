@@ -229,6 +229,28 @@ CALIBRATED_RATES = {
 }
 
 
+# Post-synthesis pitch-preserving time-stretch (ffmpeg atempo), applied AFTER a direct-rate
+# render -- for a (voice, wpm) where pushing Kokoro's own "speed" parameter higher to hit the
+# target duration would cross into real content loss (see af_bella/300's CALIBRATED_RATES
+# comment: a hard cliff around speed~1.78-1.79 drops ~30% of the actual spoken content, not
+# just pauses). The fix, suggested by the user 2026-10-28: synthesize at the slower, SAFE
+# speed (complete, clean audio), then uniformly time-compress the finished recording by a
+# small, fixed factor -- this operates on already-correct audio, so there is no risk of
+# losing words, unlike pushing the TTS model itself past its breaking point. Keyed by
+# (voice, wpm); only used when CALIBRATED_RATES' direct-rate audio needs it.
+POST_STRETCH_FACTOR = {
+    ("af_bella", 300): 1.04048,  # 13.11s -> 12.58s, -0.16% off a 12.60s target, confirmed
+    # clean by ear 2026-10-28 (a 4% uniform stretch is mild enough to be inaudible).
+}
+
+
+def _apply_tempo_stretch(src_path: Path, factor: float, out_path: Path):
+    """Uniformly time-compresses (factor > 1) or stretches (factor < 1) `src_path` by
+    `factor` using ffmpeg's atempo filter (pitch-preserving), writing to `out_path`."""
+    subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(src_path), "-filter:a", f"atempo={factor}",
+                    str(out_path)], capture_output=True, text=True)
+
+
 def rate_for_wpm(voice: str, wpm: int) -> float:
     """Looks up a measured-accurate rate for (voice, wpm) if one exists; falls back to the
     naive NATIVE_WPM-ratio formula otherwise (untested territory -- treat with the same
@@ -609,6 +631,11 @@ def synthesize_kokoro_for_wpm(text: str, wpm: int, voice: str, tmp_dir: Path) ->
     if direct_rate is not None:
         out_path = tmp_dir / "direct.wav"
         synthesize_kokoro(text, voice, direct_rate, out_path, tmp_dir, tag="direct")
+        stretch = POST_STRETCH_FACTOR.get((voice, wpm))
+        if stretch is not None:
+            stretched_path = tmp_dir / "direct_stretched.wav"
+            _apply_tempo_stretch(out_path, stretch, stretched_path)
+            return stretched_path
         return out_path
     return synthesize_kokoro_paused(text, wpm, voice, tmp_dir)
 
