@@ -540,7 +540,8 @@ def _stretch_gaps(wav_path: Path, gaps: list, extra_per_gap: float, out_path: Pa
 
 
 def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float, baseline_dur: float,
-                                out_path: Path, tmp_dir: Path, fade_ms: float = 15.0):
+                                out_path: Path, tmp_dir: Path, max_pause: float = KOKORO_COMFORTABLE_GAP,
+                                fade_ms: float = 15.0):
     """Same mechanism as _stretch_gaps (insert extra silence at each real gap's midpoint,
     touching nothing else), but distributes the padding proportional to each gap's OWN
     natural length instead of splitting it equally.
@@ -584,12 +585,65 @@ def _stretch_gaps_proportional(wav_path: Path, gaps: list, padding_needed: float
     something a pause-insertion fix can touch.
 
     af_heart's existing equal-split path (_stretch_gaps) is untouched by this -- this is an
-    additional, opt-in method (see PROPORTIONAL_PADDING_VOICES), not a replacement."""
+    additional, opt-in method (see PROPORTIONAL_PADDING_VOICES), not a replacement.
+
+    CONFIRMED BUG #2, 2026-10-28, found by the coordinator session re-running silencedetect
+    on the WHOLE clip (not just the trailing portion checked for bug #1 above): the flat
+    multiplicative factor has no ceiling on any individual gap, so on af_sky's own real
+    60/80wpm output several non-trailing gaps ballooned to 2.3-5.4s (60wpm) / 1.9-2.4s
+    (80wpm) -- whichever gaps started out longest (period pauses) grew the most in absolute
+    terms, straight past "comfortable" into multi-second territory. Same general shape as the
+    trailing-gap bug (unweighted proportional sharing over-rewards whichever gap is already
+    large) just surfacing mid-clip instead of at the very end.
+
+    Fix: replaced the flat factor with the same per-gap ceiling + water-filling approach
+    af_nova's branch already proved for _stretch_gaps_weighted (see that function and
+    HANDOFF.md's 2026-10-28 "water-filling" entries) -- every non-trailing gap's BASE share
+    still scales proportionally to its own natural length (preserving the original comma/
+    period hierarchy this function exists for), but no single gap's total (natural + extra)
+    may exceed `max_pause` (default KOKORO_COMFORTABLE_GAP, 1.5s): whichever gaps would
+    exceed that under plain proportional sharing get clamped, and their un-absorbed share
+    redistributes among the still-open gaps. If every gap is capped and padding still
+    remains (expected at 60wpm, same as af_nova's case -- ~10 real gaps can't always absorb
+    a 60wpm target's full padding need under a 1.5s ceiling), the unavoidable excess spreads
+    EVENLY (flat) across all non-trailing gaps rather than silently vanishing or concentrating
+    on one gap."""
     trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
-    total_natural = sum(e - s for i, (s, e) in enumerate(gaps) if i != trailing_idx)
-    factor = 1.0 + (padding_needed / total_natural) if total_natural > 0 else 1.0
-    extras = [0.0 if i == trailing_idx else max(0.0, (e - s) * (factor - 1.0))
-              for i, (s, e) in enumerate(gaps)]
+
+    points = []
+    for i, (s, e) in enumerate(gaps):
+        natural = e - s
+        is_trailing = (i == trailing_idx)
+        points.append({"natural": natural, "weight": natural, "is_trailing": is_trailing,
+                       "extra": 0.0 if is_trailing else None})
+
+    remaining = padding_needed
+    while True:
+        open_points = [p for p in points if p["extra"] is None]
+        if not open_points:
+            break
+        total_w = sum(p["weight"] for p in open_points) or 1.0
+        newly_capped = False
+        for p in open_points:
+            tentative = remaining * p["weight"] / total_w
+            if p["natural"] + tentative > max_pause:
+                p["extra"] = max(0.0, max_pause - p["natural"])
+                remaining -= p["extra"]
+                newly_capped = True
+        if not newly_capped:
+            for p in open_points:
+                p["extra"] = remaining * p["weight"] / total_w
+            remaining = 0.0
+            break
+
+    if remaining > 1e-6:
+        non_trailing = [p for p in points if not p["is_trailing"]]
+        if non_trailing:
+            share = remaining / len(non_trailing)
+            for p in non_trailing:
+                p["extra"] += share
+
+    extras = [p["extra"] for p in points]
 
     with wave.open(str(wav_path), "rb") as w:
         sr = w.getframerate()
