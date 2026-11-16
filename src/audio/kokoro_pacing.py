@@ -48,6 +48,14 @@ FLOOR_RATE = {"af_heart": 0.5, "am_fenrir": 0.46, "af_nova": 0.5}
 # Fewer, longer pauses fit the actual gap better than forcing that many short chunks.
 KOKORO_COMFORTABLE_GAP = 1.5
 
+# Minimum width (seconds) a quiet region must span before _snap_soft_point trusts it as a
+# real clause-boundary pause rather than a mid-word consonant closure -- see that function's
+# 2026-11-15 bug note. Every real pause already measured anywhere in this project (hard gaps
+# across every voice, af_nova's own by-ear-approved soft points) runs at least ~0.19s wide; a
+# plosive/stop-consonant closure is reliably under 0.15-0.2s. 0.12 sits safely below the
+# former and above the ~0.05s closure that triggered this fix, with margin on both sides.
+MIN_PAUSE_WIDTH = 0.12
+
 # How long the clip-ending trailing silence is allowed to stay, AFTER the fix that stops it
 # from being stretched further (see _stretch_gaps_weighted/_stretch_gaps). Confirmed by ear
 # 2026-10-28 (af_nova): even its own NATURAL, un-stretched length (~1.5-1.6s for this voice/
@@ -122,6 +130,7 @@ SOFT_TO_HARD_RATIO = {}
 # found -- don't wait for every name to be pre-tested, this is a reactive list.
 PRONUNCIATION_OVERRIDES = {
     "Castillo": "Casteeyo",  # confirmed by ear 2026-10-27: keeps the "y" sound, no glitch
+    "rattled": "rattuhled",  # af_nova: confirmed by ear 2026-11-04, "rattled" otherwise heard as "riled"
 }
 
 # SCOPE: every rate below was measured against ONE line of flowing, continuous narration
@@ -414,7 +423,9 @@ def _estimate_clause_boundaries(text: str, voice: str, floor_rate: float, tmp_di
     sentence_end_indices = [i for i, f in enumerate(is_sentence_end) if f]
 
     if len(sentence_end_indices) != len(internal_hard_mids):
-        return raw_cum  # no reliable anchor mapping -- see docstring
+        return raw_cum  # no reliable anchor mapping -- see docstring; _snap_soft_point's own
+        # width check (added 2026-11-15, see its docstring) is the real safety net now, not
+        # this fallback choice -- do not re-narrow this without re-checking that fix first.
 
     anchor_raw = [0.0] + [raw_cum[i] for i in sentence_end_indices]
     anchor_real = [0.0] + internal_hard_mids
@@ -480,12 +491,34 @@ def _snap_soft_point(wav_path: Path, estimated_time: float, hard_gaps: list,
         idx = np.where(mask)[0]
         best = idx[np.argmin(rms[idx])]
         if rms[best] <= quality_threshold:
-            return float(times[best])
+            # CONFIRMED BUG, 2026-11-15: being quiet enough isn't enough on its own --
+            # confirmed directly on literary_snowy_owl_photographer line1/am_fenrir, a
+            # single-sentence line whose commas each produce their own hard gap (so
+            # _estimate_clause_boundaries' anchor-count check never matches and it falls back
+            # to its raw, drift-prone estimate). That drift landed on a genuinely near-silent
+            # dip -- but one only ~0.05s wide, right in the middle of "returned": a normal
+            # voiceless-stop-consonant closure before "-turned", not a real clause pause.
+            # Every real pause already measured in this project (hard gaps, af_nova's own
+            # accepted soft points) runs at least ~0.19s wide; a plosive/stop closure is
+            # reliably under 0.15-0.2s (the same ceiling this project's own 2026-10-28 bug
+            # report used for the analogous hard-gap version of this problem). Measure how
+            # wide the quiet region around `best` actually is and require it to clear
+            # MIN_PAUSE_WIDTH before trusting it -- a real pause is comfortably wider; a
+            # mid-word closure isn't. Cheap (reuses the already-computed rms/times arrays).
+            left = best
+            while left > 0 and rms[left - 1] <= quality_threshold:
+                left -= 1
+            right = best
+            while right < len(rms) - 1 and rms[right + 1] <= quality_threshold:
+                right += 1
+            if times[right] - times[left] >= MIN_PAUSE_WIDTH:
+                return float(times[best])
     return None
 
 
 def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float,
-                         hard_gaps: list, baseline_dur: float, tmp_dir: Path) -> list:
+                         hard_gaps: list, baseline_dur: float, tmp_dir: Path,
+                         exclusion_margin: float = 0.3) -> list:
     """Finds extra pause points at REAL clause boundaries the text itself implies, for voices
     (see SOFT_POINT_VOICES) whose real audible pauses (hard_gaps) are too few to absorb slow-
     wpm padding without each one dragging. Candidate locations come from
@@ -494,12 +527,32 @@ def _detect_soft_points(wav_path: Path, text: str, voice: str, floor_rate: float
     justified local search) -- never from a blind signal-only search across the whole clip.
     A boundary already covered by a hard gap, or with no confirmable quiet moment nearby, is
     skipped rather than forced -- see SOFT_POINT_VOICES' comment for the earlier signal-only
-    versions this replaces and why they broke on real content."""
+    versions this replaces and why they broke on real content.
+
+    CONFIRMED BUG, 2026-11-15: this is the real root cause of the "two 3.06s pauses on owl
+    line1 @60wpm" item in kokoro-shared-bugs.md -- NOT the per-gap ceiling itself, which was
+    already fixed (water-filling + cap is working correctly in _stretch_gaps_weighted). Direct
+    trace of this exact line confirmed two soft points estimated >0.3s from their nearest hard
+    gap (so _snap_soft_point's own pre-snap exclusion check passed) then had their local
+    RMS-argmin search drag them to within 0.13s and 0.015s of that hard gap's own midpoint --
+    the snap target and the hard gap are effectively the SAME quiet moment in the recording.
+    Each point still obeys its own per-point cap individually, but two independently-capped
+    insertions landing almost on top of each other in time produce ONE combined pause close to
+    DOUBLE the cap, which is exactly what silencedetect reported. Fixed by re-checking the
+    SNAPPED (not just the pre-snap estimated) position against every hard gap and every
+    already-accepted soft point, and dropping it if still inside `exclusion_margin` -- cheap
+    and safe since a dropped point just means one fewer (now-redundant) insertion point, not a
+    missing one."""
     soft_points = []
     for t in _estimate_clause_boundaries(text, voice, floor_rate, tmp_dir, hard_gaps, baseline_dur):
-        snapped = _snap_soft_point(wav_path, t, hard_gaps)
-        if snapped is not None:
-            soft_points.append(snapped)
+        snapped = _snap_soft_point(wav_path, t, hard_gaps, exclusion_margin=exclusion_margin)
+        if snapped is None:
+            continue
+        if any(abs(snapped - (s + e) / 2) < exclusion_margin for s, e in hard_gaps):
+            continue
+        if any(abs(snapped - p) < exclusion_margin for p in soft_points):
+            continue
+        soft_points.append(snapped)
     return soft_points
 
 
