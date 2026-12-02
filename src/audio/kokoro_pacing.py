@@ -87,7 +87,15 @@ MAX_TRAILING_SILENCE = 0.5
 # to 11 by counting its own trailing pause as if it were a real transcript pause -- the
 # correctly-trimmed baseline has 10 real gaps, matching the passage's actual punctuation count
 # more closely once the bogus one is excluded).
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_sky": 0.28}
+GAP_THRESHOLD = {
+    "af_heart": 0.15,
+    "am_fenrir": 0.18,
+    "af_sky": 0.40,  # raised 0.28->0.40, 2026-11-23/2026-12-01: a genuine ~0.34s stop-closure
+    # inside "briefly" cleared the old threshold and got misread as a real comma-pause, splitting
+    # the word. Verified directly: re-running _detect_internal_gaps at 0.40 drops exactly that
+    # bad gap and leaves every real gap's duration on the test line unchanged. Confirmed clean
+    # by ear on owl-dictation line 17, 2026-12-01.
+}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
@@ -160,6 +168,13 @@ PROPORTIONAL_PADDING_VOICES = {"af_sky"}
 # found -- don't wait for every name to be pre-tested, this is a reactive list.
 PRONUNCIATION_OVERRIDES = {
     "Castillo": "Casteeyo",  # confirmed by ear 2026-10-27: keeps the "y" sound, no glitch
+    "photographers": "fotographers",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova
+    # (af_sky's own ORIGINAL unfixed audio was separately confirmed already clean on this word --
+    # she never actually needed this, but applying it anyway was confirmed harmless). Only the
+    # "photo" half is respelled; a whole-word respell ("fotografers") made it sound WORSE.
+    "waiting": "wait-ing",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova: two
+    # letter-substitution attempts ("wayting", "waitting") either sounded worse or still added
+    # an extra syllable ("waitering"); a hyphen with no letters changed worked.
 }
 
 # KNOWN NON-BLOCKING ISSUE, af_sky, 2026-10-27: the word "biologist" (same test passage) came
