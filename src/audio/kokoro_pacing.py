@@ -78,7 +78,15 @@ MAX_TRAILING_SILENCE = 0.5
 # up through ~0.38-0.39s, then one sharp jump straight to 0.52-0.57s for the voice's real
 # punctuation pauses -- by far the largest jump anywhere in the sorted distribution (confirmed
 # at two different speeds, so not a one-off). 0.45 sits cleanly in that gap.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_nova": 0.45}
+GAP_THRESHOLD = {
+    "af_heart": 0.30,  # raised 0.15->0.30, 2026-11-23: at 0.15, a genuine ~0.17-0.25s stop-closure
+    # inside "apparent" (and a smaller 0.277s one inside "without") cleared the threshold and got
+    # misread as a real comma-pause, splitting the word ("Ap... parent."). Verified directly:
+    # re-running _detect_internal_gaps at 0.30 drops exactly those bad gaps and leaves every real
+    # gap's duration on the test line unchanged. Confirmed clean by ear.
+    "am_fenrir": 0.18,
+    "af_nova": 0.45,
+}
 
 # Voices where the padding needed at 60/80wpm can't be comfortably absorbed by real
 # comma/period pauses alone. Confirmed 2026-10-27: am_fenrir's voice only produces 6 real
@@ -131,6 +139,12 @@ SOFT_TO_HARD_RATIO = {}
 PRONUNCIATION_OVERRIDES = {
     "Castillo": "Casteeyo",  # confirmed by ear 2026-10-27: keeps the "y" sound, no glitch
     "rattled": "rattuhled",  # af_nova: confirmed by ear 2026-11-04, "rattled" otherwise heard as "riled"
+    "photographers": "fotographers",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova:
+    # only respell the "photo" half (the half actually reported wrong); a whole-word respell
+    # ("fotografers") made it sound WORSE.
+    "waiting": "wait-ing",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova: two
+    # letter-substitution attempts ("wayting", "waitting") either sounded worse or still added
+    # an extra syllable ("waitering"); a hyphen with no letters changed worked.
 }
 
 # SCOPE: every rate below was measured against ONE line of flowing, continuous narration
@@ -311,7 +325,31 @@ def _detect_lead_in_cut(wav_path: Path) -> float:
     candidates = [(s, e) for s, e in zip(starts[1:], ends[1:]) if s <= preroll_end + window]
     if not candidates:
         candidates = [(starts[1], ends[1])]  # fallback: old behavior, better than crashing
-    s_real, e_real = max(candidates, key=lambda x: x[1] - x[0])
+
+    # CONFIRMED BUG, 2026-11-16 (Claude Code, from Paola's by-ear report on literary_snowy_owl_
+    # photographer's floor-rate samples): "pick the single largest candidate" breaks when TWO
+    # candidates are close in size -- a micro-gap genuinely INSIDE "Well," (e.g. between its
+    # onset consonant and vowel) can be marginally LARGER than the real trailing pause that
+    # comes after it, so the old code confidently picked the wrong, earlier one. Confirmed on
+    # line9 (am_fenrir, floor_rate=0.46): candidates (0.419-0.632, dur 0.213s) vs the real pause
+    # at (1.451-1.650, dur 0.198s) -- a 93% tie, decided by 14ms. Cutting at the early one left
+    # ~1.1s of "Well,"'s own tail (the back half of the word plus its trailing decay) audible
+    # right before the real content -- exactly what Paola heard as an extra "well, it" leaking
+    # into line9's start. Same signature found on line17 (0.063s vs a later 0.074s candidate,
+    # an 85% tie) -- her "static"/garbled report on that line's early words ("trouble") is
+    # consistent with the same leaked tail throwing off _estimate_clause_boundaries' uniform-
+    # pace assumption for everything downstream, not a separate bug.
+    # Fix: among candidates within TIE_RATIO of the largest, prefer the LATEST one -- a real
+    # inter-word pause reliably comes after any micro-gap inside "Well," itself, never before
+    # it, so when two candidates are close in size the later one is the safer bet. Checked
+    # against every other flagged line (1, 7, 8, 22, 27) plus the original 2026-10-28 fix's own
+    # case (micro-gaps at 18%/32% of the real pause) before picking 0.8 as the threshold -- none
+    # of those have a second candidate within 80% of the max, so this only changes line9/line17's
+    # outcome, nothing already working.
+    TIE_RATIO = 0.8
+    max_dur = max(e - s for s, e in candidates)
+    tied = [(s, e) for s, e in candidates if (e - s) >= TIE_RATIO * max_dur]
+    s_real, e_real = max(tied, key=lambda x: x[1])
     return (s_real + e_real) / 2
 
 

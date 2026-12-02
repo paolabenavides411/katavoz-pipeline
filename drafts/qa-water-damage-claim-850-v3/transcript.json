@@ -1,0 +1,302 @@
+[
+ {
+  "line_num": 1,
+  "speaker": "attorney",
+  "text": "Is this the first time you've given a deposition?"
+ },
+ {
+  "line_num": 2,
+  "speaker": "witness",
+  "text": "Yes, ma'am. This is my first deposition."
+ },
+ {
+  "line_num": 3,
+  "speaker": "attorney",
+  "text": "When did you first notice that a pipe had burst inside your house?"
+ },
+ {
+  "line_num": 4,
+  "speaker": "witness",
+  "text": "On the morning of January 9, I heard an incessant dripping sound in the kitchen ceiling, and I went down to the -- no. I went upstairs to find water on the bathroom floor."
+ },
+ {
+  "line_num": 5,
+  "speaker": "attorney",
+  "text": "Had the temperature dropped below freezing before you found the leak?"
+ },
+ {
+  "line_num": 6,
+  "speaker": "witness",
+  "text": "Yes. According to the weather service, it fell well below zero during the nighttime hours."
+ },
+ {
+  "line_num": 7,
+  "speaker": "attorney",
+  "text": "Where exactly was the pipe that failed?"
+ },
+ {
+  "line_num": 8,
+  "speaker": "witness",
+  "text": "It was inside an exterior wall with little insulation."
+ },
+ {
+  "line_num": 9,
+  "speaker": "attorney",
+  "text": "Had you taken any steps to protect that pipe from the cold?"
+ },
+ {
+  "line_num": 10,
+  "speaker": "witness",
+  "text": "We kept the heat at 68 degrees, and on the coldest nights we left the -- we let the bathroom faucet drip."
+ },
+ {
+  "line_num": 11,
+  "speaker": "attorney",
+  "text": "Did anyone leave that faucet dripping on the night of January 8?"
+ },
+ {
+  "line_num": 12,
+  "speaker": "witness",
+  "text": "I honestly can't say for certain."
+ },
+ {
+  "line_num": 13,
+  "speaker": "attorney",
+  "text": "So nobody was specifically responsible for the faucet that night; is that correct?"
+ },
+ {
+  "line_num": 14,
+  "speaker": "witness",
+  "text": "That's fair to say, and a more prudent homeowner might have been more vigilant. My husband usually handled the faucet, but he was away that week."
+ },
+ {
+  "line_num": 15,
+  "speaker": "attorney",
+  "text": "Would you agree a frozen pipe is a foreseeable risk in houses like yours?"
+ },
+ {
+  "line_num": 16,
+  "speaker": "witness",
+  "text": "Yes, ma'am, it's foreseeable in general, but our heat was on, and we had never had a problem before."
+ },
+ {
+  "line_num": 17,
+  "speaker": "attorney",
+  "text": "What did you do once you realized water was coming through?"
+ },
+ {
+  "line_num": 18,
+  "speaker": "witness",
+  "text": "I shut off the main valve, called a plumber, and started moving furniture out of the kitchen."
+ },
+ {
+  "line_num": 19,
+  "speaker": "attorney",
+  "text": "The plumber gave you an invoice for that visit; is that correct?"
+ },
+ {
+  "line_num": 20,
+  "speaker": "witness",
+  "text": "Yes, ma'am. He gave me an invoice for $640."
+ },
+ {
+  "line_num": 21,
+  "speaker": "attorney",
+  "text": "I'm handing you what's been marked as Exhibit 4. Do you recognize this document?"
+ },
+ {
+  "line_num": 22,
+  "speaker": "witness",
+  "text": "That's the homeowner's policy we purchased, and it was renewed about four months before the pipe burst."
+ },
+ {
+  "line_num": 23,
+  "speaker": "attorney",
+  "text": "Did you read the policy's water damage provisions before you signed the renewal?"
+ },
+ {
+  "line_num": 24,
+  "speaker": "witness",
+  "text": "No, ma'am. I skimmed it, but I'll admit that I didn't read every page meticulously. The language is very dense, and the renewal packet arrived with other forms."
+ },
+ {
+  "line_num": 25,
+  "speaker": "attorney",
+  "text": "The policy excludes damage that results from a failure to maintain heat; correct?"
+ },
+ {
+  "line_num": 26,
+  "speaker": "witness",
+  "text": "I'm aware of that provision now."
+ },
+ {
+  "line_num": 27,
+  "speaker": "attorney",
+  "text": "Do you have any documentation showing the furnace was operating that night?"
+ },
+ {
+  "line_num": 28,
+  "speaker": "witness",
+  "text": "Our thermostat keeps an hourly log, and my attorneys produced it in response to the subpoena duces tecum."
+ },
+ {
+  "line_num": 29,
+  "speaker": "attorney",
+  "text": "After the leak was stopped, what steps did you take to mitigate the damage?"
+ },
+ {
+  "line_num": 30,
+  "speaker": "witness",
+  "text": "We rented two industrial fans, pulled up the wet carpet, and hired a restoration company to dry the walls. The company worked for five days, and it removed the damaged drywall."
+ },
+ {
+  "line_num": 31,
+  "speaker": "attorney",
+  "text": "Your complaint alleges a breach of contract. Is that your understanding as the plaintiff?"
+ },
+ {
+  "line_num": 32,
+  "speaker": "witness",
+  "text": "That's my understanding, and I believe the company didn't honor the promises written into our policy."
+ },
+ {
+  "line_num": 33,
+  "speaker": "attorney",
+  "text": "An adjuster from the insurance company inspected the house during the repairs; is that right?"
+ },
+ {
+  "line_num": 34,
+  "speaker": "witness",
+  "text": "Yes, ma'am. An adjuster came on the fourth day, measured the moisture that had accumulated in the walls, and photographed every room."
+ },
+ {
+  "line_num": 35,
+  "speaker": "attorney",
+  "text": "What did the adjuster tell you after that inspection?"
+ },
+ {
+  "line_num": 36,
+  "speaker": "witness",
+  "text": "She said the adjustment process usually takes weeks."
+ },
+ {
+  "line_num": 37,
+  "speaker": "attorney",
+  "text": "When did you receive the written decision on your claim?"
+ },
+ {
+  "line_num": 38,
+  "speaker": "witness",
+  "text": "The denial letter arrived in late February, which was almost six weeks after the inspection. It surprised everyone in my family, and my husband called the company."
+ },
+ {
+  "line_num": 39,
+  "speaker": "attorney",
+  "text": "What reason did the company give for denying the claim?"
+ },
+ {
+  "line_num": 40,
+  "speaker": "witness",
+  "text": "The letter cited the heating exclusion, and it alleged that we had breached our duty of care."
+ },
+ {
+  "line_num": 41,
+  "speaker": "attorney",
+  "text": "Do you dispute that allegation?"
+ },
+ {
+  "line_num": 42,
+  "speaker": "witness",
+  "text": "I dispute it adamantly, and I believe the denial is erroneous. The thermostat log shows the house never fell below 66 degrees, and our furnace ran the entire night."
+ },
+ {
+  "line_num": 43,
+  "speaker": "attorney",
+  "text": "You had to move out of your home while the repairs were being done; correct?"
+ },
+ {
+  "line_num": 44,
+  "speaker": "witness",
+  "text": "The kitchen and the upstairs bathroom were both unusable, and we stayed with my sister for -- I think it was nearly a month."
+ },
+ {
+  "line_num": 45,
+  "speaker": "attorney",
+  "text": "Did anyone in your family suffer physical effects from the water damage?"
+ },
+ {
+  "line_num": 46,
+  "speaker": "witness",
+  "text": "Within a week my son developed a persistent cough, and his doctor suspected mold was affecting his respiration."
+ },
+ {
+  "line_num": 47,
+  "speaker": "attorney",
+  "text": "Did your son receive any treatment for that cough?"
+ },
+ {
+  "line_num": 48,
+  "speaker": "witness",
+  "text": "He used an inhaler for two weeks."
+ },
+ {
+  "line_num": 49,
+  "speaker": "attorney",
+  "text": "Have you personally had any trouble sleeping since the pipe burst?"
+ },
+ {
+  "line_num": 50,
+  "speaker": "witness",
+  "text": "I've had some insomnia lately. I keep worrying about the costs and how uncertain everything still feels."
+ },
+ {
+  "line_num": 51,
+  "speaker": "attorney",
+  "text": "What is the total amount of the damages you're claiming in this lawsuit?"
+ },
+ {
+  "line_num": 52,
+  "speaker": "witness",
+  "text": "The contractor's final bill came to $18,400, and that doesn't include new kitchen cabinets."
+ },
+ {
+  "line_num": 53,
+  "speaker": "attorney",
+  "text": "Have you paid any portion of that amount yourself?"
+ },
+ {
+  "line_num": 54,
+  "speaker": "witness",
+  "text": "We've paid about half from our savings, and we're making monthly payments on the balance."
+ },
+ {
+  "line_num": 55,
+  "speaker": "attorney",
+  "text": "Before filing this lawsuit, did you try to negotiate with the insurance company directly?"
+ },
+ {
+  "line_num": 56,
+  "speaker": "witness",
+  "text": "My attorneys requested mediation twice, but the company declined both times without any explanation."
+ },
+ {
+  "line_num": 57,
+  "speaker": "attorney",
+  "text": "Looking back, is there anything you would have done differently that night?"
+ },
+ {
+  "line_num": 58,
+  "speaker": "witness",
+  "text": "I would have wrapped that pipe with insulation, but I still believe the policy should cover this loss. We believed the heat was enough, and nobody expected the pipe to burst."
+ },
+ {
+  "line_num": 59,
+  "speaker": "attorney",
+  "text": "Thank you for your patience today. I have no further questions at this time."
+ },
+ {
+  "line_num": 60,
+  "speaker": "witness",
+  "text": "I appreciate that, and I hope the jury understands how hard these months have been."
+ }
+]

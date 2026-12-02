@@ -1,0 +1,950 @@
+{
+  "0": [
+    {
+      "tokenIndex": 5,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "1": [
+    {
+      "tokenIndex": 9,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "2": [
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "3": [
+    {
+      "tokenIndex": 4,
+      "explain": "Months of the year are capitalized.",
+      "rule": "CAPITALIZATION.9",
+      "page": 294
+    },
+    {
+      "tokenIndex": 5,
+      "explain": "Dates are written as figures.",
+      "rule": "NUMBER.16",
+      "page": 330
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "\"On the morning of January 9\" is a long prepositional phrase opening the sentence, so it takes a comma.",
+      "rule": "SEPARATING COMMA.49",
+      "page": 211
+    },
+    {
+      "tokenIndex": 17,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"I went\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 30,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "4": [
+    {
+      "tokenIndex": 11,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "5": [
+    {
+      "tokenIndex": 5,
+      "explain": "\"According to the weather service\" is a long prepositional phrase opening the sentence, so it takes a comma.",
+      "rule": "SEPARATING COMMA.49",
+      "page": 211
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "6": [
+    {
+      "tokenIndex": 7,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "7": [
+    {
+      "tokenIndex": 9,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "8": [
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "9": [
+    {
+      "tokenIndex": 5,
+      "explain": "Numbers 11 and up are written as figures, not spelled out.",
+      "rule": "NUMBER.1",
+      "page": 323
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"we left\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "10": [
+    {
+      "tokenIndex": 10,
+      "explain": "Months of the year are capitalized.",
+      "rule": "CAPITALIZATION.9",
+      "page": 294
+    },
+    {
+      "tokenIndex": 11,
+      "explain": "Dates are written as figures.",
+      "rule": "NUMBER.16",
+      "page": 330
+    },
+    {
+      "tokenIndex": 12,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "11": [
+    {
+      "tokenIndex": 2,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "12": [
+    {
+      "tokenIndex": 10,
+      "explain": "The tag clause \"is that correct\" contains the word correct, so a semicolon goes in front of it.",
+      "rule": "TAG CLAUSE.4",
+      "page": 387
+    },
+    {
+      "tokenIndex": 14,
+      "explain": "A sentence that contains a tag clause ends with a question mark.",
+      "rule": "TAG CLAUSE.1",
+      "page": 383
+    }
+  ],
+  "13": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 4,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"a more prudent homeowner might have been\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "A comma precedes \"but\" because there is an independent subject and verb (\"he was\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 29,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "14": [
+    {
+      "tokenIndex": 14,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "15": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 4,
+      "explain": "A comma precedes \"but\" because there is an independent subject and verb (\"our heat was\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 10,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"we had never had\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "16": [
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "17": [
+    {
+      "tokenIndex": 6,
+      "explain": "Comma between the first two items of a three-item series (\"shut off / called / started\"); no conjunction stands between them, so a comma separates them.",
+      "rule": "SEPARATING COMMA.15",
+      "page": 186
+    },
+    {
+      "tokenIndex": 10,
+      "explain": "Comma before the final \"and\" in that same series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "18": [
+    {
+      "tokenIndex": 14,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "19": [
+    {
+      "tokenIndex": 6,
+      "explain": "An even dollar amount is written as figures with the dollar sign.",
+      "rule": "NUMBER.24",
+      "page": 333
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "20": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 3,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 8,
+      "explain": "An exhibit number is a sequential reference, so it is written as a figure.",
+      "rule": "NUMBER.30",
+      "page": 337
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "21": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 2,
+      "explain": "A singular possessive takes apostrophe-s.",
+      "rule": "APOSTROPHE.1",
+      "page": 253
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"it was renewed\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "22": [
+    {
+      "tokenIndex": 4,
+      "explain": "A singular possessive takes apostrophe-s.",
+      "rule": "APOSTROPHE.1",
+      "page": 253
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "23": [
+    {
+      "tokenIndex": 3,
+      "explain": "A comma precedes \"but\" because there is an independent subject and verb (\"I'll admit\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 5,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 14,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 20,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"the renewal packet arrived\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 32,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "24": [
+    {
+      "tokenIndex": 15,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "25": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "26": [
+    {
+      "tokenIndex": 12,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "27": [
+    {
+      "tokenIndex": 6,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"my attorneys produced\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "28": [
+    {
+      "tokenIndex": 5,
+      "explain": "\"After the leak was stopped\" is an adverb clause that begins the sentence, so a comma follows it.",
+      "rule": "SEPARATING COMMA.55",
+      "page": 214
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "29": [
+    {
+      "tokenIndex": 5,
+      "explain": "Comma between the first two items of a three-item series (\"rented / pulled up / hired\"); no conjunction stands between them, so a comma separates them.",
+      "rule": "SEPARATING COMMA.15",
+      "page": 186
+    },
+    {
+      "tokenIndex": 11,
+      "explain": "Comma before the final \"and\" in that same series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 21,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 28,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"it removed\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 38,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "30": [
+    {
+      "tokenIndex": 7,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "31": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 3,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"I believe\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 10,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "32": [
+    {
+      "tokenIndex": 12,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "33": [
+    {
+      "tokenIndex": 7,
+      "explain": "Comma between the first two items of a three-item series (\"came / measured / photographed\"); no conjunction stands between them, so a comma separates them.",
+      "rule": "SEPARATING COMMA.15",
+      "page": 186
+    },
+    {
+      "tokenIndex": 17,
+      "explain": "Comma before the final \"and\" in that same series.",
+      "rule": "SEPARATING COMMA.16",
+      "page": 186
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "34": [
+    {
+      "tokenIndex": 12,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "35": [
+    {
+      "tokenIndex": 8,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "36": [
+    {
+      "tokenIndex": 10,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "37": [
+    {
+      "tokenIndex": 6,
+      "explain": "Months of the year are capitalized.",
+      "rule": "CAPITALIZATION.9",
+      "page": 294
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "A comma goes before the nonessential adjective clause that begins with \"which\"; it adds information about \"late February\" but is not needed to identify it.",
+      "rule": "SEPARATING COMMA.30",
+      "page": 195
+    },
+    {
+      "tokenIndex": 16,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 23,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"my husband called\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 33,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "38": [
+    {
+      "tokenIndex": 11,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "39": [
+    {
+      "tokenIndex": 6,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"it alleged\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "40": [
+    {
+      "tokenIndex": 5,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "41": [
+    {
+      "tokenIndex": 4,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"I believe\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 12,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 22,
+      "explain": "Numbers 11 and up are written as figures, not spelled out.",
+      "rule": "NUMBER.1",
+      "page": 323
+    },
+    {
+      "tokenIndex": 24,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"our furnace ran\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 35,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "42": [
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "43": [
+    {
+      "tokenIndex": 9,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"we stayed\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 20,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "44": [
+    {
+      "tokenIndex": 12,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "45": [
+    {
+      "tokenIndex": 9,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"his doctor suspected\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 19,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "46": [
+    {
+      "tokenIndex": 9,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "47": [
+    {
+      "tokenIndex": 7,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "48": [
+    {
+      "tokenIndex": 11,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "49": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 5,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "50": [
+    {
+      "tokenIndex": 8,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "51": [
+    {
+      "tokenIndex": 1,
+      "explain": "A singular possessive takes apostrophe-s.",
+      "rule": "APOSTROPHE.1",
+      "page": 253
+    },
+    {
+      "tokenIndex": 6,
+      "explain": "An even dollar amount is written as figures with the dollar sign.",
+      "rule": "NUMBER.24",
+      "page": 333
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "Figures in the thousands take a comma.",
+      "rule": "NUMBER.3",
+      "page": 324
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"that doesn't include\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 12,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 17,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "52": [
+    {
+      "tokenIndex": 9,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "53": [
+    {
+      "tokenIndex": 0,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 7,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"we're making\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 9,
+      "explain": "The apostrophe marks the letters left out of the contraction.",
+      "rule": "APOSTROPHE.16",
+      "page": 263
+    },
+    {
+      "tokenIndex": 16,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "54": [
+    {
+      "tokenIndex": 4,
+      "explain": "\"Before filing this lawsuit\" is a prepositional phrase containing a verbal at the start of the sentence, so a comma follows it.",
+      "rule": "SEPARATING COMMA.53",
+      "page": 212
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "55": [
+    {
+      "tokenIndex": 5,
+      "explain": "A comma precedes \"but\" because there is an independent subject and verb (\"the company declined\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "56": [
+    {
+      "tokenIndex": 2,
+      "explain": "\"Looking back\" is a verbal phrase at the beginning of the sentence, so a comma follows it.",
+      "rule": "SEPARATING COMMA.47",
+      "page": 210
+    },
+    {
+      "tokenIndex": 13,
+      "explain": "A direct question ends with a question mark.",
+      "rule": "QUESTION MARK.1",
+      "page": 85
+    }
+  ],
+  "57": [
+    {
+      "tokenIndex": 8,
+      "explain": "A comma precedes \"but\" because there is an independent subject and verb (\"I still believe\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 21,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    },
+    {
+      "tokenIndex": 28,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"nobody expected\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 36,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "58": [
+    {
+      "tokenIndex": 6,
+      "explain": "\"Thank you for your patience today\" is not a grammatically complete sentence, but it stands for a complete thought, so it takes a period.",
+      "rule": "PERIOD.4",
+      "page": 67
+    },
+    {
+      "tokenIndex": 15,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ],
+  "59": [
+    {
+      "tokenIndex": 3,
+      "explain": "A comma precedes \"and\" because there is an independent subject and verb (\"I hope\") after it.",
+      "rule": "SEPARATING COMMA.2",
+      "page": 170
+    },
+    {
+      "tokenIndex": 18,
+      "explain": "A plain declarative statement ends with a period.",
+      "rule": "PERIOD.1",
+      "page": 63
+    }
+  ]
+}
