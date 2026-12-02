@@ -12,7 +12,9 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
+import wave
 from pathlib import Path
 
 import requests
@@ -112,7 +114,14 @@ def synthesize(text: str, voice_name: str, speaking_rate: float, api_key: str, s
     return base64.b64decode(audio_b64)
 
 
-def get_duration_seconds(path: Path) -> float:
+def get_duration_seconds_metadata(path: Path) -> float:
+    """OLD method, kept only for A/B comparison -- do not use for new pass/fail
+    measurements. Reads the container's metadata `Duration:` line, which for mp3
+    overstates the TRUE decoded length by ~50-70ms, confirmed NOT constant (varies
+    with end-of-stream padding) across a 60-file survey spanning 5 dictations --
+    see handoff/master-plan-2026-11-16-engine-split-and-outlier-tightening.md §4.
+    This is the mp3/LAME encoder-delay artifact: the container's duration estimate
+    doesn't subtract the encoder's own priming samples that real decoding trims."""
     result = subprocess.run([FFMPEG_BIN, "-i", str(path)], capture_output=True, text=True)
     for line in result.stderr.splitlines():
         line = line.strip()
@@ -120,6 +129,25 @@ def get_duration_seconds(path: Path) -> float:
             h, m, s = line.split("Duration:")[1].split(",")[0].strip().split(":")
             return int(h) * 3600 + int(m) * 60 + float(s)
     raise RuntimeError(f"Could not read duration for {path}")
+
+
+def get_duration_seconds(path: Path) -> float:
+    """FIXED 2026-12-01 (Katavoz bot + Claude Code): decodes to PCM and counts
+    real sample frames, instead of trusting container metadata (see
+    get_duration_seconds_metadata's docstring for why that was wrong). This is
+    the length the student actually hears -- browsers trim the same encoder
+    delay via the LAME/Xing header when they play the file."""
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        result = subprocess.run([FFMPEG_BIN, "-y", "-i", str(path), str(tmp_path)],
+                                 capture_output=True, text=True)
+        if result.returncode != 0:
+            raise RuntimeError(f"ffmpeg decode failed for {path}: {result.stderr[-500:]}")
+        with wave.open(str(tmp_path), "rb") as w:
+            return w.getnframes() / w.getframerate()
+    finally:
+        tmp_path.unlink(missing_ok=True)
 
 
 def split_into_n_chunks(words: list, num_chunks: int) -> list:

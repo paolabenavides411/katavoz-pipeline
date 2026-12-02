@@ -71,7 +71,15 @@ MAX_TRAILING_SILENCE = 0.5
 # audibly splitting the word in two. Re-measuring fenrir's own gap-duration histogram found a
 # clean break at 0.17-0.22s (stable across that whole range, not a knife-edge value); 0.18 used.
 # Always re-derive from the real histogram for any future voice, never assume 0.15 transfers.
-GAP_THRESHOLD = {"af_heart": 0.15, "am_fenrir": 0.18, "af_bella": 0.2}
+GAP_THRESHOLD = {
+    "af_heart": 0.15,
+    "am_fenrir": 0.18,
+    "af_bella": 0.26,  # raised 0.2->0.26, 2026-11-23: at 0.2, a genuine ~0.17-0.25s stop-closure
+    # inside "apparent" cleared the threshold and got misread as a real comma-pause, splitting
+    # the word ("Ap... parent."). Verified directly: re-running _detect_internal_gaps at 0.26
+    # drops exactly that bad gap and leaves every real gap's duration on the test line unchanged.
+    # Confirmed clean by ear.
+}
 # af_bella: measured 2026-10-27 on the same literary_coral_biologist line1 passage (speed=1.0
 # baseline) -- real gap-duration histogram showed a clean break between ~0.12s (word-boundary
 # noise, nothing above that up to 0.12) and ~0.315s+ (9 real punctuation-level pauses), wider
@@ -142,6 +150,12 @@ SOFT_TO_HARD_RATIO = {}
 # found -- don't wait for every name to be pre-tested, this is a reactive list.
 PRONUNCIATION_OVERRIDES = {
     "Castillo": "Casteeyo",  # confirmed by ear 2026-10-27: keeps the "y" sound, no glitch
+    "photographers": "fotographers",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova:
+    # only respell the "photo" half (the half actually reported wrong); a whole-word respell
+    # ("fotografers") made it sound WORSE.
+    "waiting": "wait-ing",  # confirmed by ear 2026-11-23 on af_heart/af_bella/af_sky/af_nova: two
+    # letter-substitution attempts ("wayting", "waitting") either sounded worse or still added
+    # an extra syllable ("waitering"); a hyphen with no letters changed worked.
 }
 
 # SCOPE: every rate below was measured against ONE line of flowing, continuous narration
@@ -595,6 +609,33 @@ def _stretch_gaps_weighted(wav_path: Path, hard_gaps: list, soft_points: list, p
         w.writeframes(out.tobytes())
 
 
+def _trim_trailing_silence(path: Path, voice: str, tmp_dir: Path) -> Path:
+    """Shared end-of-clip trim: whatever natural silence Kokoro renders after the last word,
+    independent of whether any padding/stretch touched the rest of the clip, trimmed down to
+    MAX_TRAILING_SILENCE if it exceeds that. First confirmed needed on the padded
+    (synthesize_kokoro_paused) path (af_nova, 2026-10-28), then confirmed to ALSO apply to the
+    direct-rate path with no padding at all -- af_bella's 100/120wpm (no stretch, no gap
+    distribution, nothing else touching the clip) still had ~1s of it, confirmed by ear by the
+    user. Detects the trailing gap fresh on `path` itself (robust to whatever produced it, and
+    to any padding shifting its absolute position earlier in the clip -- its own natural
+    duration is unaffected either way). Returns `path` unchanged if there's nothing to trim."""
+    dur = ttsgen.get_duration_seconds(path)
+    gaps = _detect_internal_gaps(path, threshold=GAP_THRESHOLD.get(voice, 0.15))
+    trailing_idx = next((i for i, (s, e) in enumerate(gaps) if dur - e <= 1.5), None)
+    if trailing_idx is None:
+        return path
+    trailing_natural = gaps[trailing_idx][1] - gaps[trailing_idx][0]
+    if trailing_natural <= MAX_TRAILING_SILENCE:
+        return path
+    trimmed_path = tmp_dir / f"{path.stem}_trimmed.wav"
+    new_total = dur - (trailing_natural - MAX_TRAILING_SILENCE)
+    subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(path), "-t", str(new_total),
+                    str(trimmed_path)], capture_output=True, text=True)
+    print(f"[kokoro_pacing] trimmed trailing silence {trailing_natural:.2f}s -> "
+          f"{MAX_TRAILING_SILENCE:.2f}s (final: {ttsgen.get_duration_seconds(trimmed_path):.2f}s)")
+    return trimmed_path
+
+
 def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> Path:
     """Below-floor speeds (currently 60/80/100wpm for am_fenrir, 60/80wpm for af_heart):
     synthesize the WHOLE passage as a single continuous recording at FLOOR_RATE[voice] (no
@@ -644,22 +685,11 @@ def synthesize_kokoro_paused(text: str, wpm: int, voice: str, tmp_dir: Path) -> 
     # Kokoro happened to render after the last word) is left untouched -- confirmed 2026-10-28
     # (af_nova) that natural length alone (~1.5-1.6s here) still reads as noticeable dead air
     # at the end of a practice clip, even after the earlier fix stopped it from being
-    # stretched further. Trim it down to MAX_TRAILING_SILENCE if it's longer than that --
-    # this is the one place output duration is allowed to land UNDER target_duration, since
-    # cutting pure post-content silence doesn't change how the actual speech was paced.
-    trailing_idx = next((i for i, (s, e) in enumerate(gaps) if baseline_dur - e <= 1.5), None)
-    if trailing_idx is not None:
-        trailing_natural = gaps[trailing_idx][1] - gaps[trailing_idx][0]
-        if trailing_natural > MAX_TRAILING_SILENCE:
-            trimmed_path = tmp_dir / "trimmed.wav"
-            new_total = final_dur - (trailing_natural - MAX_TRAILING_SILENCE)
-            subprocess.run([ttsgen.FFMPEG_BIN, "-y", "-i", str(stretched_path), "-t", str(new_total),
-                            str(trimmed_path)], capture_output=True, text=True)
-            print(f"[kokoro_pacing] trimmed trailing silence {trailing_natural:.2f}s -> "
-                  f"{MAX_TRAILING_SILENCE:.2f}s (final: {ttsgen.get_duration_seconds(trimmed_path):.2f}s)")
-            return trimmed_path
-
-    return stretched_path
+    # stretched further. _trim_trailing_silence cuts it down to MAX_TRAILING_SILENCE if it's
+    # longer than that -- this is the one place output duration is allowed to land UNDER
+    # target_duration, since cutting pure post-content silence doesn't change how the actual
+    # speech was paced.
+    return _trim_trailing_silence(stretched_path, voice, tmp_dir)
 
 
 def synthesize_kokoro_for_wpm(text: str, wpm: int, voice: str, tmp_dir: Path) -> Path:
@@ -679,8 +709,15 @@ def synthesize_kokoro_for_wpm(text: str, wpm: int, voice: str, tmp_dir: Path) ->
         if stretch is not None:
             stretched_path = tmp_dir / "direct_stretched.wav"
             _apply_tempo_stretch(out_path, stretch, stretched_path)
-            return stretched_path
-        return out_path
+            # Trimmed AFTER the tempo stretch -- stretching compresses the trailing gap's
+            # natural duration along with everything else, so trim against its post-stretch
+            # length, not the pre-stretch one.
+            return _trim_trailing_silence(stretched_path, voice, tmp_dir)
+        # Confirmed 2026-10-28 (af_bella, by ear on 100/120wpm): the direct-rate path has no
+        # padding at all, but Kokoro's own natural render tail after the last word can still
+        # be too long on its own -- same root cause as the padded path below, just without any
+        # stretch to have caused it. _trim_trailing_silence handles both cases identically.
+        return _trim_trailing_silence(out_path, voice, tmp_dir)
     return synthesize_kokoro_paused(text, wpm, voice, tmp_dir)
 
 
